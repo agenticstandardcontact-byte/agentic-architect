@@ -9,6 +9,15 @@
 
 
 
+
+    <item>
+      <title>Rule 28: Keyed Services Over Factory Switches</title>
+      <link>https://agentic-architect.dev/blog/#2026-11-29</link>
+      <guid isPermaLink="false">daily-rule-2026-11-29</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+      <description>Since .NET 8 you can register several implementations of one interface with AddKeyedSingleton&lt;IStorage, BlobStorage&gt;("blob") and inject the right one with [FromKeyedServices("blob")]. Stop letting the AI generate a factory class with a switch on a string or enum that news up dependencies by hand. Keyed registration keeps lifetimes managed by the container.</description>
+    </item>
+
     <item>
       <title>Rule 27: TypedResults in Minimal APIs</title>
       <link>https://agentic-architect.dev/blog/#2026-11-28</link>
