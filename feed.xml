@@ -10,6 +10,15 @@
 
 
 
+
+    <item>
+      <title>Rule 29: ValidateOnStart for Options</title>
+      <link>https://agentic-architect.dev/blog/#2026-11-30</link>
+      <guid isPermaLink="false">daily-rule-2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+      <description>Bind settings with AddOptions&lt;SmtpOptions&gt;().BindConfiguration("Smtp").ValidateDataAnnotations().ValidateOnStart(). A missing connection string or an invalid port then stops the app at boot, not on the first request that needs it at 3am. Cursor wires options without validation; require ValidateOnStart for every options class that has required values.</description>
+    </item>
+
     <item>
       <title>Rule 28: Keyed Services Over Factory Switches</title>
       <link>https://agentic-architect.dev/blog/#2026-11-29</link>
