@@ -11,6 +11,15 @@
 
 
 
+
+    <item>
+      <title>Rule 30: Separate Liveness and Readiness Checks</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-02</link>
+      <guid isPermaLink="false">daily-rule-2026-12-02</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Liveness answers "is the process alive?" and should check nothing external. Readiness answers "can I take traffic?" and checks the database, cache and broker. Map them to different endpoints with tag predicates. When the AI puts a database check in the liveness probe, a brief database blip makes the orchestrator restart every healthy instance.</description>
+    </item>
+
     <item>
       <title>Rule 29: ValidateOnStart for Options</title>
       <link>https://agentic-architect.dev/blog/#2026-11-30</link>
