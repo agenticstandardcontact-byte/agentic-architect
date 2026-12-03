@@ -12,6 +12,15 @@
 
 
 
+
+    <item>
+      <title>Rule 31: Standard Resilience Handler for Outbound HTTP</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-03</link>
+      <guid isPermaLink="false">daily-rule-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Add Microsoft.Extensions.Http.Resilience and chain AddStandardResilienceHandler() onto each typed HttpClient. You get a total timeout, retries with jitter, a circuit breaker and per-attempt timeouts with sensible defaults. Refuse hand-written retry loops around HttpClient calls; the AI's version usually retries forever, without backoff, and on errors that will never succeed.</description>
+    </item>
+
     <item>
       <title>Rule 30: Separate Liveness and Readiness Checks</title>
       <link>https://agentic-architect.dev/blog/#2026-12-02</link>

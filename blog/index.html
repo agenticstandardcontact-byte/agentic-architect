@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-03" data-date="2026-12-03">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-03">December 03, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 31: Standard Resilience Handler for Outbound HTTP</h2>
+              <p>Add Microsoft.Extensions.Http.Resilience and chain AddStandardResilienceHandler() onto each typed HttpClient. You get a total timeout, retries with jitter, a circuit breaker and per-attempt timeouts with sensible defaults. Refuse hand-written retry loops around HttpClient calls; the AI's version usually retries forever, without backoff, and on errors that will never succeed.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-02" data-date="2026-12-02">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">
