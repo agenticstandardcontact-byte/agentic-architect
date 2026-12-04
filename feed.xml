@@ -13,6 +13,15 @@
 
 
 
+
+    <item>
+      <title>Rule 32: Output Caching for Server-Side Caching</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-04</link>
+      <guid isPermaLink="false">daily-rule-2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <description>For caching responses on the server, use AddOutputCache, UseOutputCache and .CacheOutput() on the endpoint. The older response caching middleware only follows HTTP cache headers and client directives, so it rarely does what the AI claims. Output caching is controlled by the server, supports tags for eviction, and skips authenticated requests by default.</description>
+    </item>
+
     <item>
       <title>Rule 31: Standard Resilience Handler for Outbound HTTP</title>
       <link>https://agentic-architect.dev/blog/#2026-12-03</link>
