@@ -14,6 +14,15 @@
 
 
 
+
+    <item>
+      <title>Rule 33: Built-In Rate Limiting at the Edge</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-05</link>
+      <guid isPermaLink="false">daily-rule-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+      <description>ASP.NET Core ships rate limiting: AddRateLimiter with fixed window, sliding window, token bucket or concurrency limiters, then RequireRateLimiting("policy") per endpoint group. Set RejectionStatusCode to 429, because the default rejection status is 503 and clients will treat it as an outage. Never let Cursor hand-roll a ConcurrentDictionary of request counters.</description>
+    </item>
+
     <item>
       <title>Rule 32: Output Caching for Server-Side Caching</title>
       <link>https://agentic-architect.dev/blog/#2026-12-04</link>
