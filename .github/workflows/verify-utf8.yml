@@ -1,0 +1,34 @@
+name: verify-utf8
+
+# Guards two different failure modes, both of which shipped silently:
+#   1. encoding damage - invalid UTF-8, CP1252 range bytes, mojibake, stray BOM
+#   2. a bare "?" authored where the &rarr; entity belongs in a CTA label
+# The second is invisible to the first, which is why both run here.
+# See affiliate-engine #41 (22 lost arrows) and PR #11 in this repo.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: UTF-8 and CTA arrows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Strict UTF-8 and mojibake sweep
+        run: python .github/checks/verify_utf8.py .
+
+      - name: CTA arrows intact
+        run: python .github/checks/check_cta_arrows.py .
