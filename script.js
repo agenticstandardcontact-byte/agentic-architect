@@ -354,6 +354,7 @@
     const inHardware = /\/hardware(\/|$)/.test(path);
     const inLearn = /\/learn(\/|$)/.test(path);
     const inSubdir = inBlog || inHardware || inLearn;
+    const atRoot = path === '/' || path === '/index.html';
     const prefix = inSubdir ? '../' : '';
     const onAbout = /\/about\.html$/.test(path);
     const onContact = /\/contact\.html$/.test(path);
@@ -365,13 +366,14 @@
     else if (onAbout) section = 'about';
     else if (onContact) section = 'contact';
 
-    const hash = (id) => (inSubdir ? `${prefix}#${id}` : `#${id}`);
+    const rootish = inSubdir ? '../' : '/';
+    const hash = (id) => (atRoot ? `#${id}` : `${rootish}#${id}`);
 
     return {
       section,
       prefix,
-      brandHref: inSubdir ? '../' : '#top',
-      freeKitHref: inSubdir ? '../#free-kit-signup' : '#free-kit-signup',
+      brandHref: atRoot ? '#top' : rootish,
+      freeKitHref: atRoot ? '#free-kit-signup' : `${rootish}#free-kit-signup`,
       blogHref: section === 'root' ? 'blog/' : inBlog ? './' : `${prefix}blog/`,
       hardwareHref: section === 'root' ? 'hardware/' : inHardware ? './' : `${prefix}hardware/`,
       learnHref: section === 'root' ? 'learn/' : inLearn ? './' : `${prefix}learn/`,
