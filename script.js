@@ -355,11 +355,15 @@
     const inLearn = /\/learn(\/|$)/.test(path);
     const inSubdir = inBlog || inHardware || inLearn;
     const prefix = inSubdir ? '../' : '';
+    const onAbout = /\/about\.html$/.test(path);
+    const onContact = /\/contact\.html$/.test(path);
 
     let section = 'root';
     if (inBlog) section = 'blog';
     else if (inHardware) section = 'hardware';
     else if (inLearn) section = 'learn';
+    else if (onAbout) section = 'about';
+    else if (onContact) section = 'contact';
 
     const hash = (id) => (inSubdir ? `${prefix}#${id}` : `#${id}`);
 
@@ -371,6 +375,8 @@
       blogHref: section === 'root' ? 'blog/' : inBlog ? './' : `${prefix}blog/`,
       hardwareHref: section === 'root' ? 'hardware/' : inHardware ? './' : `${prefix}hardware/`,
       learnHref: section === 'root' ? 'learn/' : inLearn ? './' : `${prefix}learn/`,
+      aboutHref: `${prefix}about.html`,
+      contactHref: `${prefix}contact.html`,
       hash,
     };
   };
@@ -396,6 +402,8 @@
       link(ctx.hardwareHref, 'Hardware', ctx.section === 'hardware'),
       link(ctx.learnHref, 'Quick Fixes', ctx.section === 'learn'),
       link(ctx.hash('resources'), 'Guides', false),
+      link(ctx.aboutHref, 'About', ctx.section === 'about'),
+      link(ctx.contactHref, 'Contact', ctx.section === 'contact'),
     ].join('\n        ');
 
     mount.innerHTML =
@@ -416,7 +424,30 @@
       '<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>';
   };
 
+  /* ---------- Trust links in the shared footer (About / Contact) ---------- */
+  const mountFooterTrustLinks = () => {
+    const footer = document.querySelector('footer.footer');
+    if (!footer) return;
+    const cols = footer.querySelector('.foot-cols');
+    if (!cols) return;
+    const support = Array.from(cols.querySelectorAll('div')).find(
+      (col) => (col.querySelector('h4') || {}).textContent === 'Support'
+    );
+    if (!support || support.querySelector('a[href$="about.html"]')) return;
+    const { prefix } = getNavContext();
+    const about = document.createElement('a');
+    about.href = prefix + 'about.html';
+    about.textContent = 'About';
+    const contact = document.createElement('a');
+    contact.href = prefix + 'contact.html';
+    contact.textContent = 'Contact';
+    const first = support.querySelector('a');
+    if (first) first.before(about, contact);
+    else support.append(about, contact);
+  };
+
   mountSiteNav();
+  mountFooterTrustLinks();
 
   /* ---------- Mobile nav (overlay panel + auto-close) ---------- */
   const navToggle = document.querySelector('.nav-toggle');

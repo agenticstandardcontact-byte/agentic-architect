@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Agentic Architect</title>
+  <meta name="description" content="Who runs Agentic Architect, why the Cursor persistence kit exists, how the rules and essays are produced, and how we handle corrections, affiliates and money.">
+  <link rel="canonical" href="https://agentic-architect.dev/about.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="trust.css" />
+  <script src="uet-head.js"></script>
+  <script src="google-ads-head.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav></div>
+</header>
+
+<main class="trust-page">
+
+  <nav class="trust-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://agentic-architect.dev/">Home</a> <span>/</span> About
+  </nav>
+
+  <header class="trust-header">
+    <h1>About Agentic Architect</h1>
+    <p class="trust-meta">Last reviewed: 6 December 2026</p>
+  </header>
+
+  <p class="trust-lede">Agentic Architect is an independent publisher and small software studio for senior C#/.NET engineers. We make directory-scoped Cursor rules and a persistence workflow, write about where AI coding tools actually break on production .NET, and sell the kit once for &pound;9 with a 30-day refund.</p>
+
+  <p>The site exists because of one recurring problem: the AI forgets your architecture every time you close the chat, and you pay for it in re-explaining, re-reviewing and re-fixing the same class of mistakes.</p>
+
+  <h2>Who is behind it</h2>
+
+  <p>Agentic Architect is built and run by a <strong>senior .NET developer with many years of commercial experience</strong> building and maintaining production systems, plus the tooling around them. It is an independent project based in the United Kingdom: not an agency, not a content farm, and not a reseller of other people's rules.</p>
+
+  <p>We deliberately do not publish a personal name on the site. That is a privacy decision, not a lack of accountability: every product, essay and rule here is ours, and the support inbox reaches the person who writes the code. If you need business details for an invoice, a contract or a procurement form, email us and we will provide them.</p>
+
+  <h2>Why the kit exists</h2>
+
+  <p>Most public Cursor rule collections are one large file loaded on every prompt. They burn context, they contradict each other, and they do nothing about the real failure mode: every new chat starts with no memory of the decisions you already made.</p>
+
+  <p>Agentic Architect takes the opposite approach:</p>
+
+  <ul>
+    <li><strong>Scope rules to directories.</strong> A rule only loads when you are editing a file it applies to. Domain code does not get EF Core suggestions; controllers do not get their own DbContext.</li>
+    <li><strong>Keep a committed log.</strong> <code>LEARNING_LOG.md</code> carries decisions, constraints and known traps forward, so the next session starts hydrated instead of blank.</li>
+    <li><strong>Break the loop.</strong> The circuit-breaker rule stops the model doubling down on a hallucinated API and forces a re-read before the next attempt.</li>
+  </ul>
+
+  <p>Nine rules ship in the kit. Four do the structural work: layer boundaries, DI lifetimes, loop breaking and persistence. The rest cover the .NET patterns that generate the most expensive review comments: Result versus exceptions, EF Core tracking and query shape, API boundaries, testing and migration safety.</p>
+
+  <h2>How the rules and essays are produced</h2>
+
+  <p>Everything here comes from first-hand work on real .NET codebases: Clean Architecture solutions, MediatR pipelines, EF Core, Result patterns, ASP.NET APIs. A rule earns its place when it prevents a failure we have actually seen, not when it sounds good in a prompt.</p>
+
+  <p>We use AI tools to draft, restructure and edit, in the same way we use them to write code. Every published page is reviewed and edited by a human before it goes live. We do not publish fabricated benchmarks, invented customer numbers or testimonials we cannot attribute. If a claim needs a source, it gets one or it gets cut.</p>
+
+  <p>The <strong>Daily Senior Rule</strong> is one short, specific rule published each weekday to the <a href="https://agentic-architect.dev/blog/">blog</a> and the <a href="https://agentic-architect.dev/feed.xml">RSS feed</a>. Each one is written from a pattern we hit in real code, and duplicates are removed automatically rather than padded out to keep a streak going.</p>
+
+  <h2>Corrections and updates</h2>
+
+  <p>Technical content ages. When a rule, a version number or a recommendation changes, we update the page and move its "last reviewed" date. If you find something wrong, email us with the URL and what is incorrect; confirmed corrections are published with an updated date, not quietly deleted. The kit gets lifetime updates: buy once, and later versions of the rules are yours.</p>
+
+  <h2>Money, affiliates and independence</h2>
+
+  <table class="trust-table">
+    <thead>
+      <tr><th>What</th><th>How it works</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>The kit</strong></td>
+        <td>&pound;9 one-time via Payhip, instant download, 30-day refund, MIT-licensed rules. No subscription and no upsell ladder.</td>
+      </tr>
+      <tr>
+        <td><strong>Free sample</strong></td>
+        <td><a href="https://agentic-architect.dev/arch-core-lite.mdc">arch-core-lite.mdc</a> is the real boundary rule. No email required, no drip sequence.</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware pages</strong></td>
+        <td>Some links are Amazon affiliate links, tagged and disclosed on every hardware page and in the <a href="affiliate-disclosure.html">affiliate disclosure</a>. Commission never changes a recommendation; where the cheaper machine is the better buy, we say so.</td>
+      </tr>
+      <tr>
+        <td><strong>Advertising</strong></td>
+        <td>The site carries Google AdSense display ads on editorial pages. Advertisers have no say in what we write, and we do not sell sponsored posts or paid placement.</td>
+      </tr>
+      <tr>
+        <td><strong>No paid traffic</strong></td>
+        <td>We do not run paid ads for the kit and we do not buy reviews, links or followers.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What we do not do</h2>
+
+  <p>No fake countdown timers, no invented "limited seats", no scraping other people's content, no AI-generated pages published without review, no selling your email address. The newsletter is a plain list used for new posts and the occasional release note, and you can leave in one click.</p>
+
+  <h2>Contact</h2>
+
+  <p>Questions about the kit, a refund, a rule request, a correction or a privacy request all go to the same inbox: <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>. We aim to reply within two working days. The <a href="contact.html">contact page</a> explains what to include so you get a useful answer first time.</p>
+
+  <div class="trust-callout">
+    <p><strong>Start here:</strong> <a href="https://agentic-architect.dev/arch-core-lite.mdc">try the free rule</a>, read <a href="https://agentic-architect.dev/blog/01-the-context-tax.html">why sessions reset</a>, or <a href="https://payhip.com/b/98aSq?utm_source=site&amp;utm_medium=about&amp;utm_campaign=paid_kit">get the kit for &pound;9</a>.</p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="https://agentic-architect.dev/#pricing">Pricing</a>
+        <a href="https://agentic-architect.dev/#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Buy</h4>
+        <a href="https://payhip.com/b/98aSq?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=paid_kit" target="_blank" rel="noopener">Buy now - &pound;9.00</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect. MIT-licensed rules &middot; One-time payment</span>
+    <span>MIT-licensed rules &middot; One-time payment &middot; No subscription</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://agentic-architect.dev/#organization",
+      "name": "Agentic Architect",
+      "url": "https://agentic-architect.dev/",
+      "logo": "https://agentic-architect.dev/og-image.jpg",
+      "email": "agenticstandardcontact@gmail.com",
+      "description": "Independent publisher and software studio building directory-scoped Cursor rules and a persistence workflow for senior C#/.NET engineers.",
+      "address": { "@type": "PostalAddress", "addressCountry": "GB" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agentic-architect.dev/#website",
+      "url": "https://agentic-architect.dev/",
+      "name": "Agentic Architect",
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" }
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://agentic-architect.dev/about.html#webpage",
+      "url": "https://agentic-architect.dev/about.html",
+      "name": "About - Agentic Architect",
+      "description": "Who runs Agentic Architect, why the Cursor persistence kit exists, and how content, corrections and affiliates are handled.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "about": { "@id": "https://agentic-architect.dev/#organization" },
+      "dateModified": "2026-12-06"
+    }
+  ]
+}
+</script>
+
+<script src="script.js" defer></script>
+</body>
+</html>

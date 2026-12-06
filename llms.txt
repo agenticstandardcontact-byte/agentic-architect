@@ -15,6 +15,8 @@ Important notes:
 - [Cursor rules for .NET (learn hub)](https://agentic-architect.dev/learn/cursor-rules-dotnet.html): .mdc rule types, AGENTS.md, migrating .cursorrules
 - [Free arch-core-lite.mdc](https://agentic-architect.dev/arch-core-lite.mdc): layer-boundary rule sample
 - [RSS feed](https://agentic-architect.dev/feed.xml): daily rules and new essays
+- [About](https://agentic-architect.dev/about.html): who runs the site, how content is produced, how corrections are handled
+- [Contact](https://agentic-architect.dev/contact.html): support, refunds, corrections - one email address, no form
 
 ## Best essays (citation-ready)
 - [The context tax](https://agentic-architect.dev/blog/01-the-context-tax.html.md): why Cursor forgets your stack every session
