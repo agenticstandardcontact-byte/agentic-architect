@@ -114,6 +114,22 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertNotIn("\r", first)
 
+    def test_check_accepts_a_crlf_checkout_of_the_csv(self):
+        # git checks the CSV out with CRLF on Windows; the recorded hash must
+        # describe the content, not the clone's line endings.
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            csv_path = target / "sessions.csv"
+            csv_path.write_bytes(FIXTURE_CSV.read_bytes())
+            out = target / "summary.json"
+            out.write_text(
+                summarise.render(summarise.summarise(csv_path)), encoding="utf-8", newline="\n"
+            )
+            self.assertEqual(summarise.main(["--csv", str(csv_path), "--out", str(out), "--check"]), 0)
+            crlf = FIXTURE_CSV.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            csv_path.write_bytes(crlf)
+            self.assertEqual(summarise.main(["--csv", str(csv_path), "--out", str(out), "--check"]), 0)
+
     def test_check_flags_a_hand_edited_summary(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)

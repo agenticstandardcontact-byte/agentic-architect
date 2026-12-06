@@ -118,11 +118,15 @@ def split_paths(text: str) -> list[str]:
 
 
 def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(65536), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    """SHA-256 of the file's logical content, with CRLF read as LF.
+
+    Git stores these files with LF and checks them out with CRLF on Windows,
+    so hashing the raw bytes makes every recorded hash depend on the
+    operator's clone settings rather than on the content. That is what made
+    ``summarise.py --check`` a false alarm on a Windows checkout.
+    """
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def read_csv(path: Path) -> tuple[list[str], list[dict]]:
