@@ -55,6 +55,25 @@ def resolve_data_dir(override: str | None) -> Path:
     return data_dir
 
 
+OPERATOR_ALIAS = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+
+
+def validate_operator(value: object) -> str:
+    """Refuse anything that is not a pseudonymous alias.
+
+    The dataset lives in a public repo, so a real name here would be published.
+    """
+    alias = str(value).strip()
+    if not OPERATOR_ALIAS.match(alias):
+        raise Refused(
+            "config.json operator must be a pseudonymous alias: 1-32 characters "
+            "from letters, digits, \"_\" or \"-\" (for example \"op-1\"). The "
+            "dataset is public, so a real name cannot be recorded. Edit "
+            "config.json, then run again."
+        )
+    return alias
+
+
 def load_config(data_dir: Path) -> dict:
     path = data_dir / "config.json"
     if not path.exists():
@@ -66,6 +85,7 @@ def load_config(data_dir: Path) -> dict:
     missing = [key for key in ("operator", "machine_id", "repo_path") if not config.get(key)]
     if missing:
         raise Refused(f"config.json is missing {missing}")
+    config["operator"] = validate_operator(config["operator"])
     config.setdefault("defaults", {})
     return config
 

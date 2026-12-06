@@ -38,6 +38,11 @@ Prerequisites, once per machine:
 3. `config.json` copied from `config.example.json` with `operator`, `machine_id`
    and `repo_path` filled in. That is the only setup step.
 
+`operator` is recorded as a pseudonymous alias by policy (`op-1`, `op-2`), never a
+real name: this directory is public and the dataset is published. `config.json` is
+gitignored because it carries a machine path, and `run_session.py` refuses any
+`operator` value that is not alias-shaped.
+
 Then, for each session, one command:
 
 ```
@@ -87,6 +92,14 @@ python blog/data/context-tax/harness/prepare.py check
 
 `prepare.py check` validates the task list, the order, every CSV row, the
 summary and the config. It must pass before the first timed session.
+
+Before every commit that touches this directory, run the name scan. It reads a
+local deny-list from `AA_NAME_DENYLIST` (one name per line, never committed) and
+fails if any tracked file matches:
+
+```
+python blog/data/context-tax/harness/check_names.py
+```
 
 Tests for the harness itself:
 

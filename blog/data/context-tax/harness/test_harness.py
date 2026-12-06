@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ import unittest
 from pathlib import Path
 
 HARNESS = Path(__file__).resolve().parent
+SITE_DATA = HARNESS.parent
 sys.path.insert(0, str(HARNESS))
 
 import prepare  # noqa: E402
@@ -30,7 +32,7 @@ def copy_fixture_set(target: Path) -> None:
     (target / "sessions.csv").write_bytes(FIXTURE_CSV.read_bytes())
     (target / "tasks.json").write_text(MINIMAL_TASKS.read_text(encoding="utf-8"), encoding="utf-8")
     (target / "config.json").write_text(
-        json.dumps({"operator": "Test Operator", "machine_id": "test-box", "repo_path": "."}),
+        json.dumps({"operator": "op-test", "machine_id": "test-box", "repo_path": "."}),
         encoding="utf-8",
     )
 
@@ -248,7 +250,7 @@ class CaptureTests(unittest.TestCase):
             (data / "config.json").write_text(
                 json.dumps(
                     {
-                        "operator": "Test Operator",
+                        "operator": "op-test",
                         "machine_id": "test-box",
                         "repo_path": str(repo),
                         "defaults": {"cursor_version": "2.1.0", "model": "test-model"},
@@ -292,6 +294,74 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(row["discarded"], "false")
             self.assertEqual(row["cursor_version"], "2.1.0")
             self.assertEqual(schema.validate_row(row), [])
+
+class OperatorAliasTests(unittest.TestCase):
+    """The dataset is public: config.json may only carry a pseudonymous alias."""
+
+    def load(self, operator: str) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            (data / "sessions.csv").write_text("", encoding="utf-8")
+            (data / "config.json").write_text(
+                json.dumps({"operator": operator, "machine_id": "test-box", "repo_path": "."}),
+                encoding="utf-8",
+            )
+            return run_session.load_config(data)
+
+    def test_alias_is_accepted(self):
+        self.assertEqual(self.load("op-1")["operator"], "op-1")
+
+    def test_personal_name_is_refused(self):
+        for value in ("Test " + "Operator", "A " + "Person", "john.doe" + "@example.com"):
+            with self.assertRaises(run_session.Refused, msg=value) as caught:
+                self.load(value)
+            self.assertIn("pseudonymous alias", str(caught.exception))
+        with self.assertRaises(run_session.Refused):
+            self.load("")
+
+    def test_example_config_uses_an_alias(self):
+        example = json.loads(
+            (SITE_DATA / "config.example.json").read_text(encoding="utf-8")
+        )
+        self.assertRegex(example["operator"], run_session.OPERATOR_ALIAS)
+
+
+class CheckNamesTests(unittest.TestCase):
+    """check_names.py reads a local deny-list and never prints the matched name."""
+
+    def run_scan(self, names: list[str]) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as tmp:
+            deny = Path(tmp) / "deny.txt"
+            deny.write_text("\n".join(names), encoding="utf-8")
+            env = {"AA_NAME_DENYLIST": str(deny), "PATH": os.environ.get("PATH", "")}
+            return subprocess.run(
+                [sys.executable, str(HARNESS / "check_names.py")],
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+
+    def test_clean_list_passes(self):
+        absent = "zqx" + "-no-such-name-" + "zqx"
+        result = self.run_scan([absent])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_present_name_fails_without_echoing_it(self):
+        present = "Agentic " + "Architect"
+        result = self.run_scan([present])
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("index.html", result.stdout)
+        self.assertNotIn(present, result.stdout + result.stderr)
+
+    def test_missing_denylist_is_a_refusal(self):
+        result = subprocess.run(
+            [sys.executable, str(HARNESS / "check_names.py")],
+            capture_output=True,
+            text=True,
+            env={"PATH": os.environ.get("PATH", "")},
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("AA_NAME_DENYLIST", result.stdout)
 
 
 if __name__ == "__main__":
