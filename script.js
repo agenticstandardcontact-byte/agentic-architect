@@ -13,6 +13,15 @@
      EEA/UK/CH visitors get Google's certified CMP (TCF v2.2, loaded by adsbygoogle.js),
      which owns Google consent mode there; our banner must stay hidden and silent for them.
      Everyone else gets our banner. */
+  /* Only pages that actually carry a marketing tag have anything to consent to.
+     Trust and utility pages ship no Microsoft UET, no Google Ads consent defaults and no
+     AdSense/gtag loader, so the banner, the footer "Cookie settings" link and every
+     gtag/UET push must stay dormant there. The signal is read from the emitted markup
+     rather than a hand-added attribute, so it cannot drift from what the generator wrote. */
+  const hasMarketingHead = () => !!document.querySelector(
+    'script[src*="uet-head.js"], script[src*="google-ads-head.js"], script[src*="adsbygoogle.js"]'
+  );
+
   const COOKIE_KEY = 'aa_cookie_consent_v1';
   const PREFS_KEY = 'aa_cookie_prefs_v1';
   const REGIME_KEY = 'aa_consent_regime_v1';
@@ -285,15 +294,22 @@
     window.__tcfapi('addEventListener', 2, onTcfData);
   };
 
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-  window.googlefc.callbackQueue.push({ CONSENT_API_READY: listenToTcf });
-  listenToTcf();
+  /* Page-level guard (#29): with no marketing head there is nothing to consent to, so the
+     consent engine never boots. mountSiteNav() and mountFooterTrustLinks() below stay
+     unconditional - the nav is why script.js is on these pages at all. */
+  const consentApplies = hasMarketingHead();
 
-  /* Returning non-CMP visitors keep their choice without waiting; others wait for the CMP verdict
-     so EEA/UK/CH visitors never see our banner flash before Google's message. */
-  if (lsGet(COOKIE_KEY) && lsGet(REGIME_KEY) === 'site') enterSiteRegime();
-  setTimeout(enterSiteRegime, TCF_DECIDE_MS);
+  if (consentApplies) {
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({ CONSENT_API_READY: listenToTcf });
+    listenToTcf();
+
+    /* Returning non-CMP visitors keep their choice without waiting; others wait for the CMP verdict
+       so EEA/UK/CH visitors never see our banner flash before Google's message. */
+    if (lsGet(COOKIE_KEY) && lsGet(REGIME_KEY) === 'site') enterSiteRegime();
+    setTimeout(enterSiteRegime, TCF_DECIDE_MS);
+  }
 
   const openCookieSettings = () => {
     if (consentRegime === 'tcf') {
@@ -324,13 +340,15 @@
     if (privacyLink) privacyLink.after(link);
   };
 
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest && e.target.closest('[data-cookie-settings]');
-    if (!trigger) return;
-    e.preventDefault();
-    openCookieSettings();
-  });
-  mountCookieSettingsLink();
+  if (consentApplies) {
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest && e.target.closest('[data-cookie-settings]');
+      if (!trigger) return;
+      e.preventDefault();
+      openCookieSettings();
+    });
+    mountCookieSettingsLink();
+  }
 
   /* ---------- Year stamp ---------- */
   const yearEl = document.getElementById('year');
