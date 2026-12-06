@@ -410,7 +410,7 @@ p  { margin: 0 0 1em; color: var(--text-dim); max-width: 62ch; }
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1100px) {
   :root { --nav-h: 60px; }
 
   /* backdrop-filter traps fixed children — use solid bar like OneTrust */
@@ -492,7 +492,7 @@ p  { margin: 0 0 1em; color: var(--text-dim); max-width: 62ch; }
   body.nav-open { overflow: hidden; }
 }
 
-@media (min-width: 821px) {
+@media (min-width: 1101px) {
   .nav-inner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -515,7 +515,7 @@ p  { margin: 0 0 1em; color: var(--text-dim); max-width: 62ch; }
     justify-content: center;
     flex-wrap: nowrap;
     align-items: center;
-    gap: clamp(14px, 1.8vw, 22px);
+    gap: clamp(9px, 1.1vw, 13px);
     min-width: 0;
     max-width: 100%;
     overflow: visible;
@@ -548,10 +548,9 @@ p  { margin: 0 0 1em; color: var(--text-dim); max-width: 62ch; }
   .nav-menu-ctas { display: none !important; }
 }
 
-@media (min-width: 821px) and (max-width: 1100px) {
+@media (min-width: 1101px) and (max-width: 1240px) {
   .nav-inner { column-gap: 14px; }
-  .nav-links-panel { gap: 12px; }
-  .nav-links-panel > a { font-size: 0.8125rem; }
+  .nav-links-panel { gap: 11px; }
 }
 
 /* =========================================================
