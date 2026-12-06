@@ -11,7 +11,7 @@ The arrow is emitted as the ENTITY, never a raw U+2192: the entity is ASCII
 on the wire and cannot be lost by a cp1252/ASCII encode on the way out.
 
 Usage:
-  python scripts/check_cta_arrows.py [ROOT]
+  python .github/checks/check_cta_arrows.py [ROOT]
 
 Checks:
   1. no "?" immediately before </a>, </span>, </b> or </strong>, except the
@@ -42,6 +42,9 @@ ALLOWED_QUESTIONS = (
 
 # Minimum "&rarr;" count per file after the #41 restore (22 lost arrows
 # restored; 36 entity occurrences in total, including pre-existing ones).
+# Lowering a value here is a deliberate decision, never a fix: each number
+# is the count measured after the #41 restore, so lowering one silences the
+# check for exactly that file and lets a lost arrow ship again.
 ARROW_MIN = {
     "blog/index.html": 14,
     "blog/01-the-context-tax.html": 5,

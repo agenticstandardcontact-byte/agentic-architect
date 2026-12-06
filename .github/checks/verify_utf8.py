@@ -5,7 +5,7 @@ B3 guard: prevents the 2026-06-07 CP1252 (byte 0x97) CI incident from
 repeating when workflows decode site HTML as UTF-8.
 
 Usage:
-  python scripts/verify_utf8.py [ROOT]
+  python .github/checks/verify_utf8.py [ROOT]
   ROOT defaults to cwd.
 
 Scope: this sweep catches encoding damage (invalid UTF-8, CP1252 range
