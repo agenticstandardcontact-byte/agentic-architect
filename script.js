@@ -17,7 +17,12 @@
      Trust and utility pages ship no Microsoft UET, no Google Ads consent defaults and no
      AdSense/gtag loader, so the banner, the footer "Cookie settings" link and every
      gtag/UET push must stay dormant there. The signal is read from the emitted markup
-     rather than a hand-added attribute, so it cannot drift from what the generator wrote. */
+     rather than a hand-added attribute, so it cannot drift from what the generator wrote.
+
+     Load-bearing: the marketing tags are static markup in the page head and this file is
+     loaded with defer, so they are already parsed when this runs. Keep it deferred. As a
+     blocking script in the head it would run before those tags exist, return false on the
+     30 pages that do carry one, and silently switch the consent engine off site-wide. */
   const hasMarketingHead = () => !!document.querySelector(
     'script[src*="uet-head.js"], script[src*="google-ads-head.js"], script[src*="adsbygoogle.js"]'
   );
