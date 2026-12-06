@@ -32,3 +32,8 @@ package-lock.json
 playwright*.config.*
 *.mjs
 !comparison-demo.js
+# Context-tax harness: local config carries the operator machine path
+blog/data/context-tax/config.json
+blog/data/context-tax/config.local.json
+# The name deny-list used by harness/check_names.py is never committed either
+name-denylist.txt
