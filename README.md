@@ -93,7 +93,6 @@ That's it. Next session, the AI starts hydrated.
 | | |
 |---|---|
 | **Founder's Edition** | **£9.00** one-time |
-| Original price | ~~£49~~ |
 | Subscription | None. Pay once, own forever. |
 | Updates | Lifetime, free |
 | Licence | MIT |
