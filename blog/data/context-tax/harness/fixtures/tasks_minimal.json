@@ -1,0 +1,30 @@
+[
+  {
+    "id": "T01",
+    "title": "Add request validation to one endpoint",
+    "prompt": "Add FluentValidation-style validation to POST /orders: reject an empty line item list with a 400 and a ProblemDetails body. Keep the handler's existing Result<T> contract.",
+    "done_criteria": [
+      "invalid payload returns 400 with a ProblemDetails body",
+      "existing happy-path tests still pass"
+    ],
+    "in_scope": [
+      "src/Api",
+      "tests/Api.Tests"
+    ],
+    "verify": "dotnet test tests/Api.Tests --nologo"
+  },
+  {
+    "id": "T02",
+    "title": "Fix a captive dependency",
+    "prompt": "A singleton service captures a scoped DbContext. Fix the lifetime error without widening any other service's lifetime, and make the failing test pass.",
+    "done_criteria": [
+      "no singleton depends on a scoped service in the container validation",
+      "the failing test passes"
+    ],
+    "in_scope": [
+      "src/Infrastructure",
+      "tests/Infrastructure.Tests"
+    ],
+    "verify": "dotnet test tests/Infrastructure.Tests --nologo"
+  }
+]

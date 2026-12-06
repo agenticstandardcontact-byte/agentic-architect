@@ -1,0 +1,9 @@
+session_id,arm,task_id,order_index,operator,machine_id,repo_commit,start_utc,end_utc,wall_clock_s,prompts_sent,files_changed,files_out_of_scope,build_runs,build_failures,test_runs,test_failures,tests_passed,tests_failed,rework_incidents,reanchor_prompts,rules_attached_observed,cursor_version,model,dotnet_version,kit_commit,discarded,discard_reason,notes
+s001,plain,T01,1,Marco,op-workstation,3f9c2a1,2026-12-08T09:10:00Z,2026-12-08T09:20:00Z,600,14,3,,2,1,1,0,12,0,1,2,,2.1.4,claude-sonnet-4.5,10.0.404,,false,,first session
+s002,plain,T02,2,Marco,op-workstation,3f9c2a1,2026-12-08T09:35:00Z,2026-12-08T09:47:00Z,720,17,4,docs/notes.md,3,0,1,0,12,0,2,3,,2.1.4,claude-sonnet-4.5,10.0.404,,false,,
+s003,plain,T03,3,Marco,op-workstation,3f9c2a1,2026-12-08T10:05:00Z,2026-12-08T10:14:00Z,540,11,2,,1,0,0,0,,,0,1,,2.1.4,claude-sonnet-4.5,10.0.404,,false,,task has no verify command
+s004,plain,T04,4,Marco,op-workstation,3f9c2a1,2026-12-08T10:30:00Z,2026-12-08T10:43:00Z,780,22,5,docs/notes.md;src/Legacy/Old.cs,4,2,1,0,12,0,3,4,,2.1.4,claude-sonnet-4.5,10.0.404,,false,,
+s005,kit,T01,5,Marco,op-workstation,3f9c2a1,2026-12-08T11:15:00Z,2026-12-08T11:23:00Z,480,9,2,,1,0,1,0,12,0,0,1,yes,2.1.4,claude-sonnet-4.5,10.0.404,a1b2c3d,false,,
+s006,kit,T02,6,Marco,op-workstation,3f9c2a1,2026-12-08T11:40:00Z,2026-12-08T11:49:00Z,540,10,3,,2,0,1,0,12,0,1,1,yes,2.1.4,claude-sonnet-4.5,10.0.404,a1b2c3d,false,,
+s007,kit,T03,7,Marco,op-workstation,3f9c2a1,2026-12-08T12:05:00Z,2026-12-08T12:15:00Z,600,12,3,docs/notes.md,2,1,1,0,11,1,1,2,yes,2.1.4,claude-sonnet-4.5,10.0.404,a1b2c3d,false,,
+s008,kit,T04,8,Marco,op-workstation,3f9c2a1,2026-12-08T12:30:00Z,2026-12-08T12:31:40Z,100,3,1,,0,0,0,0,,,0,0,no,2.1.4,claude-sonnet-4.5,10.0.404,a1b2c3d,true,operator interrupted; Cursor restarted,

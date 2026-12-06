@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "kit": {
+      "build_failures_total": 0,
+      "files_changed_total": 0,
+      "n_discarded": 0,
+      "n_sessions": 0,
+      "out_of_scope_files": {
+        "median": null,
+        "total": 0
+      },
+      "prompts_sent_total": 0,
+      "reanchor_prompts_total": 0,
+      "rework_incidents_total": 0,
+      "test_failure_runs_total": 0,
+      "tests_failed_total": 0,
+      "tests_passed_total": 0,
+      "wall_clock_s": {
+        "max": null,
+        "median": null,
+        "min": null,
+        "values": []
+      }
+    },
+    "plain": {
+      "build_failures_total": 0,
+      "files_changed_total": 0,
+      "n_discarded": 0,
+      "n_sessions": 0,
+      "out_of_scope_files": {
+        "median": null,
+        "total": 0
+      },
+      "prompts_sent_total": 0,
+      "reanchor_prompts_total": 0,
+      "rework_incidents_total": 0,
+      "test_failure_runs_total": 0,
+      "tests_failed_total": 0,
+      "tests_passed_total": 0,
+      "wall_clock_s": {
+        "max": null,
+        "median": null,
+        "min": null,
+        "values": []
+      }
+    }
+  },
+  "coverage": {
+    "completed_pairs": 0,
+    "expected_pairs": 0,
+    "missing": []
+  },
+  "csv_sha256": "aa57a12ac2b16223fee4fab8fa80e721688b2dc37d5610818ccf26a040cd6296",
+  "deltas": null,
+  "discarded_rows": [],
+  "generated_by": "blog/data/context-tax/harness/summarise.py",
+  "limitations": [
+    "Single operator, who is also the author of the claim being measured.",
+    "Unblinded: the operator knows which arm is running.",
+    "One codebase, one machine, one Cursor version per session as recorded.",
+    "The kit arm is not reproducible by the public, because the paid .mdc rules stay private; the plain arm is.",
+    "Small n by design (pilot). Medians and ranges only; no p-values and no significance claim.",
+    "Token counts and cost per session are not measured: Cursor does not expose them to us."
+  ],
+  "pilot": true,
+  "schema_version": 1,
+  "significance_claimed": false,
+  "source_csv": "sessions.csv",
+  "source_rows": 0,
+  "tasks": {}
+}

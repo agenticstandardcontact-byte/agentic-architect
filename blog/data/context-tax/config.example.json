@@ -1,0 +1,13 @@
+{
+  "operator": "Marco",
+  "machine_id": "op-workstation",
+  "repo_path": "%USERPROFILE%\\context-tax-lab",
+  "repo_commit": "",
+  "defaults": {
+    "cursor_version": "",
+    "model": "",
+    "dotnet_version": "10.0.404",
+    "kit_commit": "",
+    "verify_timeout_s": 900
+  }
+}

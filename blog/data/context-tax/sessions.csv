@@ -1,0 +1,1 @@
+session_id,arm,task_id,order_index,operator,machine_id,repo_commit,start_utc,end_utc,wall_clock_s,prompts_sent,files_changed,files_out_of_scope,build_runs,build_failures,test_runs,test_failures,tests_passed,tests_failed,rework_incidents,reanchor_prompts,rules_attached_observed,cursor_version,model,dotnet_version,kit_commit,discarded,discard_reason,notes
