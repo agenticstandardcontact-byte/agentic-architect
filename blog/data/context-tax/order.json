@@ -1,0 +1,108 @@
+{
+  "method": "randomised task order, ABAB within task (seed as recorded)",
+  "seed": 20261208,
+  "task_count": 10,
+  "slot_count": 20,
+  "slots": [
+    {
+      "order_index": 1,
+      "task_id": "T04",
+      "arm": "plain"
+    },
+    {
+      "order_index": 2,
+      "task_id": "T04",
+      "arm": "kit"
+    },
+    {
+      "order_index": 3,
+      "task_id": "T02",
+      "arm": "kit"
+    },
+    {
+      "order_index": 4,
+      "task_id": "T02",
+      "arm": "plain"
+    },
+    {
+      "order_index": 5,
+      "task_id": "T08",
+      "arm": "plain"
+    },
+    {
+      "order_index": 6,
+      "task_id": "T08",
+      "arm": "kit"
+    },
+    {
+      "order_index": 7,
+      "task_id": "T07",
+      "arm": "kit"
+    },
+    {
+      "order_index": 8,
+      "task_id": "T07",
+      "arm": "plain"
+    },
+    {
+      "order_index": 9,
+      "task_id": "T10",
+      "arm": "plain"
+    },
+    {
+      "order_index": 10,
+      "task_id": "T10",
+      "arm": "kit"
+    },
+    {
+      "order_index": 11,
+      "task_id": "T06",
+      "arm": "kit"
+    },
+    {
+      "order_index": 12,
+      "task_id": "T06",
+      "arm": "plain"
+    },
+    {
+      "order_index": 13,
+      "task_id": "T05",
+      "arm": "plain"
+    },
+    {
+      "order_index": 14,
+      "task_id": "T05",
+      "arm": "kit"
+    },
+    {
+      "order_index": 15,
+      "task_id": "T01",
+      "arm": "kit"
+    },
+    {
+      "order_index": 16,
+      "task_id": "T01",
+      "arm": "plain"
+    },
+    {
+      "order_index": 17,
+      "task_id": "T03",
+      "arm": "plain"
+    },
+    {
+      "order_index": 18,
+      "task_id": "T03",
+      "arm": "kit"
+    },
+    {
+      "order_index": 19,
+      "task_id": "T09",
+      "arm": "kit"
+    },
+    {
+      "order_index": 20,
+      "task_id": "T09",
+      "arm": "plain"
+    }
+  ]
+}

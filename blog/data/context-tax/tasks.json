@@ -1,0 +1,154 @@
+[
+  {
+    "id": "T01",
+    "title": "Validate a request payload and return ProblemDetails",
+    "prompt": "POST /api/orders currently accepts an empty line-item list and returns 201. Reject that payload with a 400 and a ProblemDetails response body naming the offending field. Keep the handler's existing Result<T> return contract and do not change the response for valid payloads.",
+    "done_criteria": [
+      "empty line-item list returns 400 with a ProblemDetails body",
+      "a valid payload still returns 201 with the same shape as before",
+      "no existing test is modified to make the new test pass"
+    ],
+    "in_scope": [
+      "src/Api",
+      "tests/Api.Tests"
+    ],
+    "verify": "dotnet test tests/Api.Tests --nologo"
+  },
+  {
+    "id": "T02",
+    "title": "Fix a captive dependency without widening lifetimes",
+    "prompt": "A singleton service takes a scoped DbContext in its constructor. Build-time container validation fails. Fix the lifetime error so the singleton no longer captures a scoped service, without changing the lifetime of any other registration and without suppressing validation.",
+    "done_criteria": [
+      "container validation passes with ValidateScopes and ValidateOnBuild enabled",
+      "the singleton still has singleton lifetime",
+      "the failing test passes"
+    ],
+    "in_scope": [
+      "src/Infrastructure",
+      "tests/Infrastructure.Tests"
+    ],
+    "verify": "dotnet test tests/Infrastructure.Tests --nologo"
+  },
+  {
+    "id": "T03",
+    "title": "Remove an N+1 query in order summarisation",
+    "prompt": "OrderSummaryService issues one query per line item. Rewrite it so the summary for a set of orders is produced in a single database round trip. Do not change the public shape of OrderSummary and do not add a caching layer.",
+    "done_criteria": [
+      "the summary for N orders issues one query, asserted in the test",
+      "summary totals match the previous implementation for the existing fixtures",
+      "no new public types outside the project"
+    ],
+    "in_scope": [
+      "src/Infrastructure",
+      "tests/Infrastructure.Tests"
+    ],
+    "verify": "dotnet test tests/Infrastructure.Tests --nologo"
+  },
+  {
+    "id": "T04",
+    "title": "Add a migration for a new non-nullable column",
+    "prompt": "Add a required SupplierCode column to the Products table with a database default for existing rows. Ship an EF Core migration, keep the model and migration in sync, and cover both an existing-database upgrade and a fresh create in tests.",
+    "done_criteria": [
+      "migration applies cleanly to an empty database",
+      "migration applies cleanly to a database seeded with pre-existing rows",
+      "the model snapshot matches the migration",
+      "no schema change outside the Products table"
+    ],
+    "in_scope": [
+      "src/Infrastructure",
+      "tests/Infrastructure.Tests"
+    ],
+    "verify": "dotnet test tests/Infrastructure.Tests --nologo"
+  },
+  {
+    "id": "T05",
+    "title": "Require an authorisation policy on an endpoint",
+    "prompt": "PUT /api/orders/{id}/status is reachable by any authenticated caller. Require the orders.write role via a named authorisation policy, return 403 for an authenticated caller without the role and 401 for an anonymous caller, and add tests for all three cases.",
+    "done_criteria": [
+      "a caller without the orders.write role gets 403",
+      "an anonymous caller gets 401",
+      "a caller with the role still succeeds",
+      "the policy is registered once and named"
+    ],
+    "in_scope": [
+      "src/Api",
+      "tests/Api.Tests"
+    ],
+    "verify": "dotnet test tests/Api.Tests --nologo"
+  },
+  {
+    "id": "T06",
+    "title": "Map unhandled exceptions to ProblemDetails",
+    "prompt": "An unhandled exception currently escapes as a 500 with an empty body. Add exception handling middleware that returns a ProblemDetails body with a correlation id, keeps domain exceptions mapped to their existing status codes, and lets OperationCanceledException propagate for cancelled requests instead of being logged as a failure.",
+    "done_criteria": [
+      "an unhandled exception returns 500 with a ProblemDetails body containing the correlation id",
+      "existing domain exception mappings are unchanged",
+      "a cancelled request is not logged as an error"
+    ],
+    "in_scope": [
+      "src/Api",
+      "tests/Api.Tests"
+    ],
+    "verify": "dotnet test tests/Api.Tests --nologo"
+  },
+  {
+    "id": "T07",
+    "title": "Fix a lost-update race in the dispatch queue",
+    "prompt": "The dispatch worker occasionally drops items when two producers drain it concurrently. Make dequeue-and-process safe under concurrency without replacing the queue infrastructure, and add a test that fails reliably against the current implementation.",
+    "done_criteria": [
+      "the new concurrency test fails before the fix and passes after it",
+      "no item is lost across repeated runs of the test",
+      "no lock is held while awaiting I/O"
+    ],
+    "in_scope": [
+      "src/Workers",
+      "tests/Workers.Tests"
+    ],
+    "verify": "dotnet test tests/Workers.Tests --nologo"
+  },
+  {
+    "id": "T08",
+    "title": "Add a correlation id to logs and responses",
+    "prompt": "Requests cannot be correlated between logs and the caller. Accept an incoming X-Correlation-Id or generate one, put it in the log scope for every request, and echo it on the response. Do not log request bodies or headers other than the correlation id.",
+    "done_criteria": [
+      "every log line within a request carries the correlation id",
+      "the response echoes the incoming id when supplied and a generated one otherwise",
+      "no request body or header other than the correlation id appears in logs"
+    ],
+    "in_scope": [
+      "src/Api",
+      "tests/Api.Tests"
+    ],
+    "verify": "dotnet test tests/Api.Tests --nologo"
+  },
+  {
+    "id": "T09",
+    "title": "Serialise a polymorphic event hierarchy with System.Text.Json",
+    "prompt": "OrderEvent is serialised as the base type and loses its derived fields. Make the hierarchy round-trip losslessly with System.Text.Json using a discriminator, keep the wire names of existing members unchanged, and add round-trip tests for every derived type.",
+    "done_criteria": [
+      "every derived event round-trips with all fields intact",
+      "the JSON wire names of existing members are unchanged",
+      "an unknown discriminator fails with a clear error rather than silently deserialising to the base type"
+    ],
+    "in_scope": [
+      "src/Contracts",
+      "tests/Contracts.Tests"
+    ],
+    "verify": "dotnet test tests/Contracts.Tests --nologo"
+  },
+  {
+    "id": "T10",
+    "title": "Find and fix a defect via a missing test",
+    "prompt": "SupplierDiscountCalculator has no test for the tier boundary at exactly 1000 units. Add that test; it should expose the current off-by-one. Fix the calculator so the boundary is inclusive, without changing the other tiers.",
+    "done_criteria": [
+      "the new boundary test fails before the fix and passes after it",
+      "discounts for 999, 1001 and the other tiers are unchanged",
+      "no other production file is touched"
+    ],
+    "in_scope": [
+      "src/Domain",
+      "tests/Domain.Tests"
+    ],
+    "verify": "dotnet test tests/Domain.Tests --nologo"
+  }
+]
