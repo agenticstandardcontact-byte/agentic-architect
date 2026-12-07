@@ -44,7 +44,9 @@ ALLOWED_QUESTIONS = (
 # restored; 36 entity occurrences in total, including pre-existing ones).
 # Lowering a value here is a deliberate decision, never a fix: each number
 # is the count measured after the #41 restore, so lowering one silences the
-# check for exactly that file and lets a lost arrow ship again.
+# check for exactly that file and lets a lost arrow ship again. If a card is
+# deliberately rolled off the index and its CTA goes with it, lower this
+# value in the same PR and say why.
 ARROW_MIN = {
     "blog/index.html": 14,
     "blog/01-the-context-tax.html": 5,
