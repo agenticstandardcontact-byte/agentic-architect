@@ -14,6 +14,14 @@ jobs:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
+    # Three pushes inside 20 s on 2026-12-07 gave two red runs (33d5b94, 6ab7250):
+    # each new push cancelled the in-flight Azure Static Web Apps deployment and the
+    # action reports that as 'Deployment Failure Reason: Deployment Canceled'. A
+    # cancelled deploy is not a broken site, but it emails as a failed run. One
+    # group per ref: superseded runs cancel (grey) and only the newest deploys.
+    concurrency:
+      group: swa-deploy-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v3
         with:
