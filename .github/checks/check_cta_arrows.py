@@ -16,6 +16,10 @@ Usage:
 Checks:
   1. no "?" immediately before </a>, </span>, </b> or </strong>, except the
      legitimate question marks listed in ALLOWED_QUESTIONS;
+  1b. no "?" where a label STARTS, i.e. straight after a tag's ">" and before
+     the first word (">? Read:" for ">&rarr; Read:"). #12 shipped with the
+     trailing rule only, so re-authoring "? Read:" passed green; the label
+     start is where the same loss actually happened four times in #41;
   2. the restored arrows are still there: per-file "&rarr;" counts are at
      least ARROW_MIN (minimums, so adding new CTAs never fails the check);
   3. no raw U+2192 in those files.
@@ -30,6 +34,13 @@ from pathlib import Path
 # inline and anchor closes so prose ending in a question mark before </p> or
 # </h2> does not fire.
 LABEL_QUESTION = re.compile(r"\? ?</(?:a|span|b|strong)>")
+
+# A "?" where the label starts: immediately after the ">" that closes a tag
+# (anchor, span, b, strong - any tag, since the defect is "? Read:" inside the
+# text node), optionally spaced, then a word character. The ">" anchor is what
+# keeps a mid-label hit such as "Scoped?Singleton" out: that is a different
+# defect, tracked separately, and needs its own rule.
+LABEL_QUESTION_START = re.compile(r">\s*\?(?=\s*[A-Za-z0-9])")
 
 # Legitimate question marks that do end text adjacent to a close tag. Matched
 # as a suffix of the words before the "?", so moving a line does not break the
@@ -47,19 +58,29 @@ ALLOWED_QUESTIONS = (
 # check for exactly that file and lets a lost arrow ship again. If a card is
 # deliberately rolled off the index and its CTA goes with it, lower this
 # value in the same PR and say why.
+#
+# The four learn pages sit at 3/3/3/4, not the 2/2/2/3 first measured: #14
+# restored a leading arrow that had been lost on each of them, and the
+# earlier floors were set one below the live content, so deleting a restored
+# arrow still passed (QA, negative test on #12). Every floor here is now the
+# measured count, so one lost arrow is a failure.
 ARROW_MIN = {
     "blog/index.html": 14,
     "blog/01-the-context-tax.html": 5,
     "learn/index.html": 8,
-    "learn/cursor-context-tax.html": 2,
-    "learn/cursor-hallucinating-dotnet-methods.html": 2,
-    "learn/cursor-result-pattern-csharp.html": 2,
-    "learn/cursor-scoped-singleton-bug.html": 3,
+    "learn/cursor-context-tax.html": 3,
+    "learn/cursor-hallucinating-dotnet-methods.html": 3,
+    "learn/cursor-result-pattern-csharp.html": 3,
+    "learn/cursor-scoped-singleton-bug.html": 4,
 }
 
 
 def _before(text: str, index: int, width: int = 60) -> str:
     return text[max(0, index - width):index]
+
+
+def _line(text: str, index: int) -> int:
+    return text.count("\n", 0, index) + 1
 
 
 def check_labels(root: Path) -> list[str]:
@@ -73,11 +94,16 @@ def check_labels(root: Path) -> list[str]:
             context = _before(text, match.start())
             if any(context.endswith(allowed) for allowed in ALLOWED_QUESTIONS):
                 continue
-            line = text.count("\n", 0, match.start()) + 1
             snippet = (context[-40:] + "?").replace("\n", " ").strip()
             errors.append(
                 "%s:%d: bare '?' before a closing tag where '&rarr;' belongs: ...%s"
-                % (rel, line, snippet)
+                % (rel, _line(text, match.start()), snippet)
+            )
+        for match in LABEL_QUESTION_START.finditer(text):
+            snippet = text[match.start():match.start() + 40].replace("\n", " ").strip()
+            errors.append(
+                "%s:%d: bare '?' at the start of a label where '&rarr;' belongs: ...%s"
+                % (rel, _line(text, match.start()), snippet)
             )
     return errors
 
@@ -120,8 +146,8 @@ def main(argv: list[str]) -> int:
 
     total = sum(ARROW_MIN.values())
     print(
-        "OK: no bare '?' in CTA labels; %d files hold at least %d '&rarr;' "
-        "entities (%s)" % (len(ARROW_MIN), total, root)
+        "OK: no bare '?' in CTA labels (start or end); %d files hold at least "
+        "%d '&rarr;' entities (%s)" % (len(ARROW_MIN), total, root)
     )
     return 0
 

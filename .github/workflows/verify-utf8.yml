@@ -32,3 +32,8 @@ jobs:
 
       - name: CTA arrows intact
         run: python .github/checks/check_cta_arrows.py .
+
+      # Proves the guard above fails on each defect it exists to catch,
+      # so a rule that has gone blind cannot pass by being quiet.
+      - name: CTA arrow guard self-test
+        run: python .github/checks/test_check_cta_arrows.py
