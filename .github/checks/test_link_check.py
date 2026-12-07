@@ -5,7 +5,10 @@ Proves two things that matter more than a green run:
 
   1. the guard goes red on a dead internal link, and names it in the log;
   2. the allowlist tolerates a status without silencing a host, and every
-     entry carries a reason.
+     entry carries a reason;
+  3. the retry is bounded and narrow - a 5xx or a 429 gets three attempts,
+     a definitive answer gets one - and every attempt is printed, because an
+     unlogged retry is a silent one.
 
 CI runs this before the real link check, for the same reason
 test_check_cta_arrows.py exists: a rule that has gone blind must not pass by
@@ -17,6 +20,8 @@ the machine.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import shutil
 import subprocess
@@ -26,6 +31,7 @@ import threading
 import unittest
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "link_check.py")
@@ -160,6 +166,35 @@ class LinkCheckTest(unittest.TestCase):
         self.assertIn("our domain must answer 2xx", result.stdout)
         self.assertIn("from-sitemap.html", result.stdout)  # which page links it
 
+    def test_retry_section_lists_every_attempt_and_the_final_status(self):
+        # An unlogged retry is a silent one: the log is part of the contract.
+        base = self.base
+
+        class StubFetcher(object):
+            attempts = {"https://amzn.to/4eQRbEn": ([503, 503, 503], 503)}
+
+            def __init__(self, *args, **kwargs):
+                pass
+
+            def get(self, url, body=False):
+                return 200, url, b"<html><body>ok</body></html>"
+
+        out = io.StringIO()
+        with mock.patch.object(link_check, "Fetcher", StubFetcher):
+            with contextlib.redirect_stdout(out):
+                link_check.main([
+                    "--origin", base,
+                    "--site", base,
+                    "--own-host", "127.0.0.1",
+                    "--sitemap", os.path.join(self.good, "sitemap.xml"),
+                    "--seed", "/index.html",
+                    "--grace", "0",
+                ])
+        log = out.getvalue()
+        self.assertIn("Retries", log)
+        self.assertIn("503 -> 503 -> 503", log)
+        self.assertIn("(final 503)", log)
+
     def test_browser_user_agent_is_sent(self):
         self.run_check(self.good)
         agents = [ua for ua in Recorder.user_agents if ua]
@@ -219,6 +254,72 @@ class VerdictTest(unittest.TestCase):
             self.assertTrue(statuses, host)
             self.assertGreaterEqual(len(why.strip()), 20, host)
             self.assertFalse(any(s < 400 for s in statuses), host)
+
+
+class RetryTest(unittest.TestCase):
+    """Bounded, narrow, logged: transient failures only, and never a free pass."""
+
+    def fetch(self, statuses):
+        calls = []
+        sleeps = []
+        sequence = list(statuses)
+        fetcher = link_check.Fetcher(
+            "https://agentic-architect.dev",
+            retries=link_check.RETRY_ATTEMPTS,
+            grace=0,
+        )
+
+        def fake_get(url, body=False):
+            calls.append(url)
+            status = sequence.pop(0) if len(sequence) > 1 else sequence[0]
+            return status, url, b""
+
+        with mock.patch.object(fetcher, "_get", side_effect=fake_get):
+            with mock.patch.object(link_check.time, "sleep",
+                                   side_effect=sleeps.append):
+                status, _final, _data = fetcher.get("https://amzn.to/4eQRbEn")
+        return status, calls, sleeps, fetcher
+
+    def test_5xx_is_retried_three_times_waiting_2s_then_4s(self):
+        status, calls, sleeps, fetcher = self.fetch([503, 503, 200])
+        self.assertEqual(status, 200)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleeps, [2.0, 4.0])
+        tried, final = fetcher.attempts["https://amzn.to/4eQRbEn"]
+        self.assertEqual(tried, [503, 503, 200])
+        self.assertEqual(final, 200)
+
+    def test_5xx_that_survives_every_attempt_still_fails_the_job(self):
+        status, calls, sleeps, _fetcher = self.fetch([503])
+        self.assertEqual(status, 503)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(sleeps), 2)
+        state, _note = link_check.verdict("https://example.com/x", status)
+        self.assertEqual(state, "FAIL")
+
+    def test_429_is_retried(self):
+        status, calls, _sleeps, _fetcher = self.fetch([429, 200])
+        self.assertEqual(status, 200)
+        self.assertEqual(len(calls), 2)
+
+    def test_no_answer_is_retried_because_nothing_was_answered(self):
+        status, calls, sleeps, _fetcher = self.fetch(["ERR:URLError", 200])
+        self.assertEqual(status, 200)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [2.0])
+
+    def test_no_answer_that_survives_every_attempt_still_fails(self):
+        status, calls, _sleeps, _fetcher = self.fetch(["ERR:URLError"])
+        self.assertEqual(status, "ERR:URLError")
+        self.assertEqual(len(calls), 3)
+
+    def test_definitive_answers_are_never_retried(self):
+        for status in (301, 302, 403, 404, 410):
+            got, calls, sleeps, fetcher = self.fetch([status])
+            self.assertEqual(got, status)
+            self.assertEqual(len(calls), 1, status)
+            self.assertEqual(sleeps, [], status)
+            self.assertEqual(fetcher.attempts, {}, status)
 
 
 if __name__ == "__main__":

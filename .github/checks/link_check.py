@@ -10,7 +10,11 @@ Rules
   * any other host - 404 and 410 are failures
   * anything else that fails (403, 429, 5xx, DNS, timeout) fails too, unless the
     host is in ALLOWLIST and answers with exactly one of the statuses recorded
-    there. Each entry carries a reason. An entry never silences a host: a 404
+    there.
+  * a 5xx, a 429, or no answer at all is retried - 3 attempts, 2s then 4s, every
+    attempt printed - because a busy origin is not a dead page. A definitive
+    answer (any 3xx or 4xx, including 404 and 403) is never retried. If the last
+    attempt still fails, the job fails on it. Each entry carries a reason. An entry never silences a host: a 404
     from payhip.com still fails, because 404 is not what the entry tolerates.
 
 Own-domain URLs are fetched from --origin, so one script covers both cases.
@@ -28,6 +32,7 @@ import argparse
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -67,6 +72,17 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+
+# Retry policy. A 5xx or 429 is "ask again", not "dead": Amazon answers 503 to
+# a busy runner on a link that is alive. Anything that answered 3xx or 4xx has
+# answered definitively and is never retried - 404/410 are dead and 403/429-on-
+# an-allowlisted-host are decisions, not noise. A request that produced no
+# status at all (DNS, TLS, timeout) is retried too: nothing was answered, so
+# nothing is being silenced. Every attempt is logged; a 5xx that survives all
+# three still fails the job.
+RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+RETRY_ATTEMPTS = 3
+RETRY_DELAYS = (2.0, 4.0)
 
 HEADERS = {
     "User-Agent": USER_AGENT,
@@ -178,6 +194,8 @@ class Fetcher:
         self.grace = grace
         host = urllib.parse.urlsplit(self.origin).hostname or ""
         self.local = host in ("127.0.0.1", "localhost", "0.0.0.0")
+        self.attempts = {}          # url -> (statuses tried, final status)
+        self._attempts_lock = threading.Lock()
 
     def to_fetch(self, url):
         """Own-domain URLs are fetched from the origin under test."""
@@ -201,19 +219,24 @@ class Fetcher:
 
     @staticmethod
     def _retryable(status):
-        return status in (429, 500, 502, 503, 504) or not isinstance(status, int)
+        # No status at all means no answer, which is worth asking again.
+        return not isinstance(status, int) or status in RETRY_STATUSES
+
+    def _record(self, url, attempts, final):
+        with self._attempts_lock:
+            self.attempts[url] = (attempts, final)
 
     def get(self, url, body=False):
         target = self.to_fetch(url)
         status, final, data = self._get(target, body)
+        attempts = [status]
 
-        delay = 1.0
-        for _ in range(self.retries - 1):
+        for index in range(self.retries - 1):
             if not self._retryable(status):
                 break
-            time.sleep(delay)
-            delay *= 2
+            time.sleep(RETRY_DELAYS[min(index, len(RETRY_DELAYS) - 1)])
             status, final, data = self._get(target, body)
+            attempts.append(status)
 
         # A page that merged seconds ago can still 404 on the live origin
         # while the deploy runs. Recheck once before calling it dead - only on
@@ -226,6 +249,10 @@ class Fetcher:
         ):
             time.sleep(self.grace)
             status, final, data = self._get(target, body)
+            attempts.append(status)
+
+        if len(attempts) > 1:
+            self._record(url, attempts, status)
 
         return status, final, data
 
@@ -351,6 +378,15 @@ def main(argv=None):
     for state, status, url, pages, note in rows:
         print("%-7s %-72s %-28s %s"
               % (status, url, pages[:28], note if state != "OK" else ""))
+
+    if fetcher.attempts:
+        print("")
+        print("Retries (5xx, 429 and no-answer only; waits %s)"
+              % ", ".join("%gs" % d for d in RETRY_DELAYS))
+        for url in sorted(fetcher.attempts):
+            tried, final = fetcher.attempts[url]
+            print("  %-72s %s (final %s)"
+                  % (url, " -> ".join(str(s) for s in tried), final))
 
     allowed = sum(1 for row in rows if row[0] == "ALLOWED")
     failed = sum(1 for row in rows if row[0] == "FAIL")
