@@ -56,9 +56,9 @@ ALLOWLIST = {
         "Cloudflare bot protection answers 403 to non-browser clients",
     ),
     "aboutads.info": (
-        {403, 429},
-        "rate-limits and bot-filters automated clients; DAA opt-out page "
-        "linked from the cookie banner",
+        {429},
+        "rate-limits automated clients with 429 on both the GitHub runner "
+        "and a local IP; DAA opt-out page linked from the cookie banner",
     ),
 }
 

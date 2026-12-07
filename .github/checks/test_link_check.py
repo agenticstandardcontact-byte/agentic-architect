@@ -199,6 +199,13 @@ class VerdictTest(unittest.TestCase):
             self.assertEqual(state, "ALLOWED", url)
             self.assertTrue(note.strip(), url)
 
+    def test_allowlist_does_not_widen_to_an_unrecorded_status(self):
+        # 403 is refused to a browser too: that is a break, not a bot wall.
+        state, _note = link_check.verdict(
+            "https://www.aboutads.info/choices/", 403
+        )
+        self.assertEqual(state, "FAIL")
+
     def test_allowlist_does_not_silence_a_dead_page(self):
         state, note = link_check.verdict("https://payhip.com/b/98aSq", 404)
         self.assertEqual(state, "FAIL")
