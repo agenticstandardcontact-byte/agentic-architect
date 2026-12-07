@@ -16,10 +16,13 @@ Usage:
 Checks:
   1. no "?" immediately before </a>, </span>, </b> or </strong>, except the
      legitimate question marks listed in ALLOWED_QUESTIONS;
-  1b. no "?" where a label STARTS, i.e. straight after a tag's ">" and before
-     the first word (">? Read:" for ">&rarr; Read:"). #12 shipped with the
-     trailing rule only, so re-authoring "? Read:" passed green; the label
-     start is where the same loss actually happened four times in #41;
+  1b. no "?" where a label STARTS, i.e. immediately after the opening tag of
+     an inline label element and before the first word ("<a ...>? Read:" for
+     "<a ...>&rarr; Read:"). #12 shipped with the trailing rule only, so
+     re-authoring "? Read:" passed green; the label start is where the same
+     loss actually happened four times in #41. Restricted to the inline
+     elements that carry label text, so a prose "?" after <p> or a question
+     inside <em> is not this defect;
   2. the restored arrows are still there: per-file "&rarr;" counts are at
      least ARROW_MIN (minimums, so adding new CTAs never fails the check);
   3. no raw U+2192 in those files.
@@ -30,29 +33,41 @@ import re
 import sys
 from pathlib import Path
 
-# A "?" ending a label, immediately followed by a closing tag. Restricted to
+# A "? " ending a label, immediately followed by a closing tag. Restricted to
 # inline and anchor closes so prose ending in a question mark before </p> or
 # </h2> does not fire.
 LABEL_QUESTION = re.compile(r"\? ?</(?:a|span|b|strong)>")
 
-# A "?" where the label starts: immediately after the ">" that closes a tag
-# (anchor, span, b, strong - any tag, since the defect is "? Read:" inside the
-# text node), optionally spaced, then a word character. The ">" anchor is what
-# keeps a mid-label hit such as "Scoped?Singleton" out: that is a different
-# defect, tracked separately, and needs its own rule.
-LABEL_QUESTION_START = re.compile(r">\s*\?(?=\s*[A-Za-z0-9])")
+# A "?" where a label starts: immediately after the opening tag of an inline
+# label element, optionally spaced, then a word character.
+#
+# The element list is the discriminator, so it is deliberately narrow. A bare
+# ">" would fire on any tag: QA's negative probes "<p>? Why not." and
+# "<em>? yes</em>" are both prose, and the second one is why <em> is NOT in
+# this list - a "?" at the start of emphasised prose is not a lost CTA arrow.
+# Measured at 4f9a895: all 40 "&rarr;" entities in the watched pages are
+# carried by <a> (19) or <span> (20); the fortieth sits in a <title>.
+#
+# The tag must be an OPENING tag, so a "?" after ">" from any other source
+# still needs its element to be one of these. The mid-label hit such as
+# "Scoped?Singleton" has no tag before the "?", so this rule does not see it
+# even when that text sits inside a label: that is a different defect, owned
+# by #49, and it needs its own rule.
+LABEL_QUESTION_START = re.compile(
+    r"<(?:abbr|strong|span|small|code|a|b)\b[^>]*>\s*\?(?=\s*[A-Za-z0-9])"
+)
 
 # Legitimate question marks that do end text adjacent to a close tag. Matched
 # as a suffix of the words before the "?", so moving a line does not break the
 # allowlist the way a line number would.
 ALLOWED_QUESTIONS = (
-    "if it is covered",   # contact.html - "Not sure if it is covered?"
+    "if it is covered",   # contact.html - "<strong>Not sure if it is covered?</strong>"
     "next post",          # blog/index.html - "Don't want to wait for the next post?"
     "long-form",          # learn/index.html - "Looking for the long-form?"
 )
 
 # Minimum "&rarr;" count per file after the #41 restore (22 lost arrows
-# restored; 36 entity occurrences in total, including pre-existing ones).
+# restored; 40 entity occurrences in the watched pages).
 # Lowering a value here is a deliberate decision, never a fix: each number
 # is the count measured after the #41 restore, so lowering one silences the
 # check for exactly that file and lets a lost arrow ship again. If a card is
