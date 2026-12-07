@@ -12,7 +12,9 @@ Rules
     host is in ALLOWLIST and answers with exactly one of the statuses recorded
     there.
   * a 5xx, a 429, or no answer at all is retried - 3 attempts, 2s then 4s, every
-    attempt printed - because a busy origin is not a dead page. A definitive
+    attempt printed - because a busy origin is not a dead page. The waits carry bounded jitter,
+and only one request per host is ever in flight, because a burst of
+same-host requests retried in lockstep is what got throttled. A definitive
     answer (any 3xx or 4xx, including 404 and 403) is never retried. If the last
     attempt still fails, the job fails on it. Each entry carries a reason. An entry never silences a host: a 404
     from payhip.com still fails, because 404 is not what the entry tolerates.
@@ -30,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import random
 import re
 import sys
 import threading
@@ -83,6 +86,12 @@ USER_AGENT = (
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 RETRY_ATTEMPTS = 3
 RETRY_DELAYS = (2.0, 4.0)
+
+# Up to this many extra seconds, spread across that span. Bounded on purpose:
+# jitter exists to break lockstep between same-host retries, not to hide a slow
+# origin behind a longer job. It applies to the retry wait only - a definitive
+# answer never waits, so the 404 path has no jitter by construction.
+JITTER = 0.5
 
 HEADERS = {
     "User-Agent": USER_AGENT,
@@ -196,6 +205,8 @@ class Fetcher:
         self.local = host in ("127.0.0.1", "localhost", "0.0.0.0")
         self.attempts = {}          # url -> (statuses tried, final status)
         self._attempts_lock = threading.Lock()
+        self._host_locks = {}       # host -> Lock, one request in flight per host
+        self._host_locks_lock = threading.Lock()
 
     def to_fetch(self, url):
         """Own-domain URLs are fetched from the origin under test."""
@@ -226,7 +237,36 @@ class Fetcher:
         with self._attempts_lock:
             self.attempts[url] = (attempts, final)
 
+    def _host_lock(self, host):
+        """The lock that makes this host strictly one request at a time."""
+        with self._host_locks_lock:
+            lock = self._host_locks.get(host)
+            if lock is None:
+                lock = threading.Lock()
+                self._host_locks[host] = lock
+            return lock
+
+    def _backoff(self, index):
+        """Retry wait: the recorded delay plus bounded jitter.
+
+        Without jitter every retry re-sends a host's requests at the same
+        instant, which is the burst that gets a runner throttled.
+        """
+        base = RETRY_DELAYS[min(index, len(RETRY_DELAYS) - 1)]
+        return base + random.uniform(0.0, JITTER)
+
     def get(self, url, body=False):
+        """Serialise per host, then ask.
+
+        One request in flight per hostname, not one per check: a 503 is often
+        a burst of our own making, and the retries would otherwise re-send that
+        burst in lockstep. Workers still run in parallel across different hosts.
+        """
+        host = urllib.parse.urlsplit(url).hostname or ""
+        with self._host_lock(host):
+            return self._get_serialised(url, body)
+
+    def _get_serialised(self, url, body=False):
         target = self.to_fetch(url)
         status, final, data = self._get(target, body)
         attempts = [status]
@@ -234,7 +274,7 @@ class Fetcher:
         for index in range(self.retries - 1):
             if not self._retryable(status):
                 break
-            time.sleep(RETRY_DELAYS[min(index, len(RETRY_DELAYS) - 1)])
+            time.sleep(self._backoff(index))
             status, final, data = self._get(target, body)
             attempts.append(status)
 
@@ -381,8 +421,9 @@ def main(argv=None):
 
     if fetcher.attempts:
         print("")
-        print("Retries (5xx, 429 and no-answer only; waits %s)"
-              % ", ".join("%gs" % d for d in RETRY_DELAYS))
+        print("Retries (5xx, 429 and no-answer only; waits %s + up to %gs "
+              "jitter; one request per host at a time)"
+              % (", ".join("%gs" % d for d in RETRY_DELAYS), JITTER))
         for url in sorted(fetcher.attempts):
             tried, final = fetcher.attempts[url]
             print("  %-72s %s (final %s)"

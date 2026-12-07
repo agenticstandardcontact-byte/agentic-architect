@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Self-test for link_check.py, offline.
 
-Proves two things that matter more than a green run:
+Proves four things that matter more than a green run:
 
   1. the guard goes red on a dead internal link, and names it in the log;
   2. the allowlist tolerates a status without silencing a host, and every
      entry carries a reason;
   3. the retry is bounded and narrow - a 5xx or a 429 gets three attempts,
      a definitive answer gets one - and every attempt is printed, because an
-     unlogged retry is a silent one.
+     unlogged retry is a silent one;
+  4. only one request per host is in flight at a time, with bounded jitter on
+     the waits - the test fails if either is removed, so neither can rot into
+     untested machinery.
 
 CI runs this before the real link check, for the same reason
 test_check_cta_arrows.py exists: a rule that has gone blind must not pass by
@@ -28,8 +31,10 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
@@ -274,10 +279,14 @@ class RetryTest(unittest.TestCase):
             status = sequence.pop(0) if len(sequence) > 1 else sequence[0]
             return status, url, b""
 
-        with mock.patch.object(fetcher, "_get", side_effect=fake_get):
-            with mock.patch.object(link_check.time, "sleep",
-                                   side_effect=sleeps.append):
-                status, _final, _data = fetcher.get("https://amzn.to/4eQRbEn")
+        # Jitter pinned to zero here so the recorded waits stay exact; the
+        # jitter itself is proved separately in JitterTest.
+        with mock.patch.object(link_check.random, "uniform", return_value=0.0):
+            with mock.patch.object(fetcher, "_get", side_effect=fake_get):
+                with mock.patch.object(link_check.time, "sleep",
+                                       side_effect=sleeps.append):
+                    status, _final, _data = fetcher.get(
+                        "https://amzn.to/4eQRbEn")
         return status, calls, sleeps, fetcher
 
     def test_5xx_is_retried_three_times_waiting_2s_then_4s(self):
@@ -320,6 +329,85 @@ class RetryTest(unittest.TestCase):
             self.assertEqual(len(calls), 1, status)
             self.assertEqual(sleeps, [], status)
             self.assertEqual(fetcher.attempts, {}, status)
+
+class PerHostCapTest(unittest.TestCase):
+    """One request in flight per host. Fails if the cap is removed."""
+
+    def test_only_one_same_host_request_is_in_flight_at_a_time(self):
+        state = {"now": 0, "peak": 0}
+        guard = threading.Lock()
+
+        class Slow(SimpleHTTPRequestHandler):
+            def do_GET(self):
+                with guard:
+                    state["now"] += 1
+                    state["peak"] = max(state["peak"], state["now"])
+                time.sleep(0.15)
+                with guard:
+                    state["now"] -= 1
+                self.send_response(200)
+                self.send_header("Content-Length", "2")
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = "http://127.0.0.1:%d/" % server.server_address[1]
+            fetcher = link_check.Fetcher(base, retries=1, grace=0)
+            urls = [base + "p%d.html" % index for index in range(8)]
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                results = list(pool.map(fetcher.get, urls))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+        self.assertEqual([status for status, _final, _data in results], [200] * 8)
+        self.assertEqual(
+            state["peak"], 1,
+            "per-host cap missing: %d same-host requests were in flight at once"
+            % state["peak"])
+        self.assertEqual(sorted(fetcher._host_locks), ["127.0.0.1"])
+
+
+class JitterTest(unittest.TestCase):
+    """Bounded jitter on the retry waits, and nothing on the 404 path."""
+
+    def test_jitter_stays_inside_its_bound_and_actually_moves(self):
+        fetcher = link_check.Fetcher("https://agentic-architect.dev",
+                                     retries=3, grace=0)
+        first = [fetcher._backoff(0) for _ in range(200)]
+        second = [fetcher._backoff(1) for _ in range(200)]
+        last = [fetcher._backoff(7) for _ in range(50)]
+        for waits, base in ((first, 2.0), (second, 4.0), (last, 4.0)):
+            self.assertGreaterEqual(min(waits), base)
+            self.assertLessEqual(max(waits), base + link_check.JITTER + 1e-9)
+            self.assertGreater(max(waits) - min(waits), 0.0,
+                               "jitter is fixed, so the lockstep is back")
+
+    def test_jitter_applies_to_the_wait_and_never_to_a_definitive_answer(self):
+        fetcher = link_check.Fetcher("https://agentic-architect.dev",
+                                     retries=3, grace=0)
+        with mock.patch.object(link_check.random, "uniform",
+                               return_value=link_check.JITTER):
+            self.assertAlmostEqual(fetcher._backoff(0), 2.0 + link_check.JITTER)
+            self.assertAlmostEqual(fetcher._backoff(1), 4.0 + link_check.JITTER)
+
+        sleeps = []
+
+        def fake_get(url, body=False):
+            return 404, url, b""
+
+        with mock.patch.object(fetcher, "_get", side_effect=fake_get):
+            with mock.patch.object(link_check.time, "sleep",
+                                   side_effect=sleeps.append):
+                status, _final, _data = fetcher.get("https://example.com/gone")
+        self.assertEqual(status, 404)
+        self.assertEqual(sleeps, [], "the 404 path must not wait at all")
 
 
 if __name__ == "__main__":
