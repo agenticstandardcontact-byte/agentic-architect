@@ -16,6 +16,15 @@
 
 
 
+
+    <item>
+      <title>Rule 35: Keyset Pagination for Deep Pages</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-07</link>
+      <guid isPermaLink="false">daily-rule-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Skip(10000).Take(50) makes the database read and discard ten thousand rows, and results shift when rows are inserted between requests. For feeds, exports and infinite scroll, page by key instead: filter on the last seen sort key and Id, order by the same columns, and back it with a matching index. Reserve offset paging for small admin grids.</description>
+    </item>
+
     <item>
       <title>Rule 34: HybridCache Over Hand-Rolled Cache-Aside</title>
       <link>https://agentic-architect.dev/blog/#2026-12-06</link>

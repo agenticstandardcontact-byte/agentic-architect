@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-07" data-date="2026-12-07">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-07">December 07, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 35: Keyset Pagination for Deep Pages</h2>
+              <p>Skip(10000).Take(50) makes the database read and discard ten thousand rows, and results shift when rows are inserted between requests. For feeds, exports and infinite scroll, page by key instead: filter on the last seen sort key and Id, order by the same columns, and back it with a matching index. Reserve offset paging for small admin grids.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-06" data-date="2026-12-06">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">
