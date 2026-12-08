@@ -96,7 +96,7 @@ That's it. Next session, the AI starts hydrated.
 | Subscription | None. Pay once, own forever. |
 | Updates | Lifetime, free |
 | Licence | MIT |
-| Guarantee | 30-day no-questions refund |
+| Refund | 30-day refund |
 
 **[👉 Get the kit — £9.00](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=cta&utm_campaign=paid_kit)**
 
@@ -135,7 +135,7 @@ Most public rules are monolithic — a single rule dumped on every prompt, blowi
 <details>
 <summary><b>What if it doesn't work for me?</b></summary>
 <br />
-30-day no-questions refund. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.
+30-day refund. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.
 </details>
 
 ## 📬 Support
@@ -158,6 +158,6 @@ The site is hosted on **Azure Static Web Apps** at `https://agentic-architect.de
 
 **[Get Agentic Architect — £9.00 →](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=cta&utm_campaign=paid_kit)**
 
-One-time payment · MIT-licensed · 30-day guarantee
+One-time payment · MIT-licensed · 30-day refund
 
 </div>
