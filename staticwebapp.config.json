@@ -17,6 +17,12 @@
       }
     },
     {
+      "route": "/arch-core-lite.mdc",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
       "route": "/404.html",
       "statusCode": 404
     }
