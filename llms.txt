@@ -7,7 +7,7 @@ Important notes:
 - Product: £9 one-time Payhip download — 9 `.mdc` rules, templates, hydrate prompt, MIT license.
 - Free sample: `arch-core-lite.mdc` on the site (no email required).
 - Audience: production .NET (Clean Architecture, MediatR, Result, EF Core).
-- Hardware pages include Amazon affiliate links with on-page disclosure; prices are not stated on-site.
+- Hardware pages are editorial comparisons with no affiliate links; prices are not stated on-site.
 
 ## Start here
 
