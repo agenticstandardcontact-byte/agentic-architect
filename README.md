@@ -123,7 +123,7 @@ The <code>persistence.mdc</code> engine and <code>bug-breaker.mdc</code> are lan
 <details>
 <summary><b>Is it a subscription?</b></summary>
 <br />
-No. One-time £9.00. Lifetime updates. MIT-licensed. We hate subscriptions as much as you do.
+No. One-time £9.00. No subscription. MIT-licensed.
 </details>
 
 <details>
