@@ -56,6 +56,8 @@
 .post-card p {
   color: var(--text-dim); margin-bottom: 12px;
   max-width: none;
+  /* Long unbreakable runs (fluent chains on /blog/) must wrap, not widen the layout viewport */
+  overflow-wrap: anywhere;
 }
 .post-read {
   font-family: var(--mono); font-size: 0.86rem; color: var(--brand); font-weight: 600;
