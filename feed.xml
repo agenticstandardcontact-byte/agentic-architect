@@ -17,6 +17,15 @@
 
 
 
+
+    <item>
+      <title>Rule 36: Project Read Models with Select</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-08</link>
+      <guid isPermaLink="false">daily-rule-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0000</pubDate>
+      <description>For read endpoints, project straight into the DTO with Select instead of loading entities with Include and mapping afterwards. EF Core then fetches only the columns the response needs, and projections into non-entity types are not change-tracked at all. Cursor loads full aggregates for a three-field list view; a rule that prefers projection on read paths fixes it.</description>
+    </item>
+
     <item>
       <title>Rule 35: Keyset Pagination for Deep Pages</title>
       <link>https://agentic-architect.dev/blog/#2026-12-07</link>
