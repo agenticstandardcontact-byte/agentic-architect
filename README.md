@@ -9,7 +9,7 @@
 [![Try the free sample first — arch-core-lite.mdc](https://img.shields.io/badge/Try_the_free_sample_first-arch--core--lite.mdc-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](arch-core-lite.mdc?utm_source=github_readme&utm_medium=badge&utm_campaign=free_sample)
 [![Get the Kit — £9.00](https://img.shields.io/badge/Get_the_Kit-%C2%A39.00-ff8a3d?style=for-the-badge&logo=gumroad&logoColor=white)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE)
-[![Lifetime Updates](https://img.shields.io/badge/Lifetime-Updates-ffb547?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
+[![No subscription, MIT-licensed — £9 one-time](https://img.shields.io/badge/No_Subscription-MIT-ffb547?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
 
 #### 🌐 **[Visit the website →](https://agentic-architect.dev/)**
 
@@ -67,7 +67,7 @@ your-dotnet-project/
 ## 🚀 Quickstart (60 seconds)
 
 ```bash
-# 1. Get the kit from Gumroad
+# 1. Get the kit from Payhip
 #    → https://payhip.com/b/98aSq
 
 # 2. Drop the rules into your project
@@ -123,7 +123,7 @@ The <code>persistence.mdc</code> engine and <code>bug-breaker.mdc</code> are lan
 <details>
 <summary><b>Is it a subscription?</b></summary>
 <br />
-No. One-time £9.00. Lifetime updates. MIT-licensed. We hate subscriptions as much as you do.
+No. One-time £9.00. No subscription. MIT-licensed.
 </details>
 
 <details>
@@ -158,6 +158,6 @@ The site is hosted on **Azure Static Web Apps** at `https://agentic-architect.de
 
 **[Get Agentic Architect — £9.00 →](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=cta&utm_campaign=paid_kit)**
 
-One-time payment · Lifetime updates · 30-day guarantee · MIT-licensed
+One-time payment · MIT-licensed · 30-day guarantee
 
 </div>
