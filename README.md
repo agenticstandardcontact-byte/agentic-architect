@@ -7,7 +7,7 @@
 ### The Persistence Framework for Cursor — built for senior C#/.NET engineers
 
 [![Try the free sample first — arch-core-lite.mdc](https://img.shields.io/badge/Try_the_free_sample_first-arch--core--lite.mdc-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](arch-core-lite.mdc?utm_source=github_readme&utm_medium=badge&utm_campaign=free_sample)
-[![Get the Kit — £9.00](https://img.shields.io/badge/Get_the_Kit-%C2%A39.00-ff8a3d?style=for-the-badge&logo=gumroad&logoColor=white)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
+[![Get the Kit — £9.00](https://img.shields.io/badge/Get_the_Kit-%C2%A39.00-ff8a3d?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE)
 [![No subscription, MIT-licensed — £9 one-time](https://img.shields.io/badge/No_Subscription-MIT-ffb547?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
 
