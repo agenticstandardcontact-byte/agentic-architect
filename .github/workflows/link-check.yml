@@ -1,0 +1,78 @@
+name: link-check
+
+# A header icon pointed at an old github.io URL and returned 404 for months.
+# Nothing tested links, so nothing noticed until the CEO found it on a phone.
+# This walks the whole link surface on a schedule, and on every pull request.
+#
+# Two origins, one script:
+#   pull_request - the checked-out tree served on 127.0.0.1, so a branch that
+#                  adds a dead internal link goes red before merge
+#   push to main - the live site, so a page that deployed wrong goes red
+#   weekly       - the live site, so rot at third parties (a moved doc page, a
+#                  dead affiliate ID) surfaces without anyone clicking
+#
+# The self-test runs first: it proves the guard still fails on a dead link and
+# still tolerates only what the allowlist says, so a guard that has gone blind
+# cannot pass by being quiet.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Every link answers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Proves the guard is not blind before trusting it with the real check.
+      - name: Guard self-test
+        run: python .github/checks/test_link_check.py
+
+      # The server is started, used and stopped inside one step: a background
+      # process does not reliably outlive the step that started it.
+      - name: Check the branch's links (server on 127.0.0.1)
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 --directory . >/dev/null 2>&1 &
+          server=$!
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8080/index.html; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -fsS -o /dev/null http://127.0.0.1:8080/index.html; then
+            echo "local server did not start" >&2
+            kill "$server" || true
+            exit 1
+          fi
+          set +e
+          python .github/checks/link_check.py --origin http://127.0.0.1:8080
+          code=$?
+          set -e
+          kill "$server" || true
+          exit "$code"
+
+      - name: Check the live site's links
+        if: github.event_name != 'pull_request'
+        run: python .github/checks/link_check.py --origin https://agentic-architect.dev
