@@ -56,7 +56,7 @@ your-dotnet-project/
 - 📘 **Quickstart PDF** — zero to hydrated in 60 seconds
 - 🧩 **`LEARNING_LOG.md` template** — pre-seeded for a typical .NET solution
 - 🛠 **Daily Senior Rule updates** — new patterns dropped via [the blog](https://agentic-architect.dev/blog/)
-- ♾ **Lifetime updates** — future rules and protocol upgrades free
+- ♾ **No subscription** — pay once, no recurring charge
 
 ## 🆓 Try one rule, free
 
@@ -93,8 +93,7 @@ That's it. Next session, the AI starts hydrated.
 | | |
 |---|---|
 | **Founder's Edition** | **£9.00** one-time |
-| Subscription | None. Pay once, own forever. |
-| Updates | Lifetime, free |
+| Subscription | None. Pay once. |
 | Licence | MIT |
 | Refund | 30-day refund |
 
