@@ -401,9 +401,41 @@
   }
 }
 
+/* Prose tables: written cells, not spec columns (post 11) */
+.post-table--prose {
+  table-layout: auto;
+  min-width: 680px;
+}
+
+.post-table--prose:has(thead tr > th:nth-child(4)) th:nth-child(1),
+.post-table--prose:has(thead tr > th:nth-child(4)) td:nth-child(1) {
+  width: 20%;
+}
+
+.post-table--prose:has(thead tr > th:nth-child(4)) th:nth-child(2),
+.post-table--prose:has(thead tr > th:nth-child(4)) td:nth-child(2) {
+  width: 14%;
+}
+
+.post-table--prose:has(thead tr > th:nth-child(4)) th:nth-child(3),
+.post-table--prose:has(thead tr > th:nth-child(4)) td:nth-child(3) {
+  width: 33%;
+}
+
+.post-table--prose:has(thead tr > th:nth-child(4)) th:nth-child(4),
+.post-table--prose:has(thead tr > th:nth-child(4)) td:nth-child(4) {
+  width: 33%;
+}
+
+.post-table--prose td {
+  overflow-wrap: break-word;
+}
+
 @media (max-width: 480px) {
   .post-meta { font-size: 0.8rem; gap: 8px; }
   .blog-cta { padding: 24px 16px; }
+  /* keep today's 390 px geometry: the prose table scrolls at 480, not 680 */
+  .post-table--prose { min-width: 480px; }
 }
 
 /* ---------- Comparison page (GLM 5.2 vs Fable 5) ---------- */
