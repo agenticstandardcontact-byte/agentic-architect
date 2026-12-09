@@ -178,16 +178,16 @@ alwaysApply: false
         <p>One detail people miss: a file mention inside a rule (for example <code>@docs/schema/schema.sql</code>) tells the agent <em>where to look</em>; the agent reads the file with its tools when needed, and the contents are not inlined. Anything that must always be in context has to be in the rule body itself.</p>
 
         <h2>A rule layout for a layered .NET solution</h2>
-        <p>For .NET you want separate rules for DI lifetimes, <code>Result&lt;T&gt;</code> discipline, EF reads and layer boundaries. One monolithic "be a good architect" rule does not survive a real MediatR pipeline, and an always-on 400-line rule costs tokens on every prompt while burying the instruction that matters. A layout that maps onto Clean Architecture:</p>
+        <p>For .NET you want separate rules for DI lifetimes, <code>Result&lt;T&gt;</code> discipline, EF reads and layer boundaries. One monolithic "be a good architect" rule does not survive a real MediatR pipeline, and an always-on 400-line rule costs tokens on every prompt while burying the instruction that matters. A layout that maps onto Clean Architecture. The table is an example you write yourself — the filenames are yours to choose — and three rules ship free in the starter (<code>result-pattern.mdc</code>, <code>di-scoping.mdc</code>, <code>ef-core-reads.mdc</code>):</p>
         <div class="post-table-wrap">
         <table class="post-table">
           <thead><tr><th>Rule</th><th>Type</th><th>Scope</th><th>What it enforces</th></tr></thead>
           <tbody>
-          <tr><td><code>arch-core.mdc</code></td><td>Always Apply</td><td>everything</td><td>Layer boundaries, build/test expectations, where the decision log lives. Keep it short.</td></tr>
+          <tr><td><code>boundaries.mdc</code></td><td>Always Apply</td><td>everything</td><td>Layer boundaries, build/test expectations, where the decision log lives. Keep it short.</td></tr>
           <tr><td><code>domain.mdc</code></td><td>Specific files</td><td><code>src/Domain/**/*.cs</code></td><td>No EF Core, HttpClient or IConfiguration; value objects; <code>Result&lt;T&gt;</code> for expected failures</td></tr>
           <tr><td><code>ef-core-reads.mdc</code></td><td>Specific files</td><td><code>src/Infrastructure/**/*.cs</code></td><td>AsNoTracking on reads, no N+1, bounded Include depth, schema digest</td></tr>
           <tr><td><code>di-scoping.mdc</code></td><td>Specific files</td><td><code>**/Program.cs, **/*ServiceCollection*.cs</code></td><td>No Scoped service captured by a Singleton; DbContext stays Scoped</td></tr>
-          <tr><td><code>api-conventions.mdc</code></td><td>Specific files</td><td><code>src/Api/**/*.cs</code></td><td>Map <code>Result&lt;T&gt;</code> to ProblemDetails; no DbContext in endpoints</td></tr>
+          <tr><td><code>api-shape.mdc</code></td><td>Specific files</td><td><code>src/Api/**/*.cs</code></td><td>Map <code>Result&lt;T&gt;</code> to ProblemDetails; no DbContext in endpoints</td></tr>
           <tr><td><code>tests.mdc</code></td><td>Specific files</td><td><code>tests/**/*.cs</code></td><td>Arrange-Act-Assert, builders over magic values, real database for integration tests</td></tr>
           <tr><td><code>migration-checklist.mdc</code></td><td>Manual</td><td><code>@migration-checklist</code></td><td>Step-by-step playbook for schema changes, invoked when needed</td></tr>
           </tbody>
@@ -209,7 +209,7 @@ alwaysApply: false
         <p><code>AGENTS.md</code> is plain Markdown, no frontmatter, picked up automatically from the project root. It's a good fit for a short always-on brief (how to build, how to run tests, which folders are generated) and it's a convention several agent tools read, which helps if your team mixes tools. When you need scoping, choose <code>.cursor/rules</code>: <code>AGENTS.md</code> can't say "only for files under <code>src/Infrastructure</code>". Many .NET repos end up with both: a 20-line <code>AGENTS.md</code> and a handful of scoped <code>.mdc</code> rules.</p>
 
         <h2>Architectural persistence: the LEARNING_LOG</h2>
-        <p>Chat history is not memory. Persistence means a committed <code>LEARNING_LOG.md</code> plus a rule (<code>persistence.mdc</code>) that tells the agent to read the log at session start and append ADR-style entries when you make non-obvious calls.</p>
+        <p>Chat history is not memory. Persistence means a committed <code>LEARNING_LOG.md</code> plus a rule in <code>.cursor/rules/</code> that tells the agent to read the log at session start and append ADR-style entries when you make non-obvious calls.</p>
         <p>Example entry after you reject a suggestion:</p>
         <pre><code>## ADR-009 — Order queries
 - Read paths use AsNoTracking via IOrderReadRepository.
@@ -217,7 +217,7 @@ alwaysApply: false
         <p>Next morning, new chat, same repo: the model reads entry #9 before touching <code>OrderRepository.cs</code>. Rules say how code should look; the log says which decisions are settled and why, which is what stops an agent from "helpfully" undoing them.</p>
 
         <h2>Circuit breaker for hallucination loops</h2>
-        <p>When Cursor invents APIs that do not exist, most engineers become the circuit breaker manually. <code>bug-breaker.mdc</code> automates that: after repeated failed edits on one file, generation stops and the agent must re-read real sources. The full pattern is in <a href="cursor-hallucinating-dotnet-methods.html">Cursor keeps inventing .NET methods</a>.</p>
+        <p>When Cursor invents APIs that do not exist, most engineers become the circuit breaker manually. A circuit-breaker rule automates that: after repeated failed edits on one file, generation stops and the agent must re-read real sources. The full pattern is in <a href="cursor-hallucinating-dotnet-methods.html">Cursor keeps inventing .NET methods</a>.</p>
 
         <h2>Why rules get ignored: five checks</h2>
         <ol>
@@ -252,17 +252,10 @@ alwaysApply: false
 
         <hr class="post-divider" />
 
-        <div class="post-cta post-cta-paid">
-          <h2>Get the full rule pack</h2>
-          <p>Nine scoped <code>.mdc</code> rules, templates, hydrate prompt, Quickstart. <strong>£9.00</strong> one-time via Payhip. No subscription. 30-day refund. MIT for team repos.</p>
-          <a class="btn btn-primary btn-lg" href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_page&utm_campaign=paid_kit" target="_blank" rel="noopener">Buy now — £9.00 →</a>
-          <a class="btn btn-ghost btn-lg" href="../#kit" style="margin-top:12px">See what's included on the product page</a>
-        </div>
-
         <div class="post-cta">
           <h3>Free starter (3 rules)</h3>
-          <p><code>result-pattern</code>, <code>di-scoping</code>, <code>ef-core-reads</code> via email signup.</p>
-          <a class="btn btn-accent btn-lg" href="../#free-kit-signup">Free starter — £0</a>
+          <p><code>result-pattern.mdc</code>, <code>di-scoping.mdc</code> and <code>ef-core-reads.mdc</code>, plus a <code>LEARNING_LOG.md</code> template.</p>
+          <a class="btn btn-accent btn-lg" href="../#free-kit-signup">Free starter &rarr;</a>
         </div>
       </div>
     </article>
@@ -277,7 +270,7 @@ alwaysApply: false
       <div class="foot-cols">
         <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a></div>
         <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
-        <div><h4>Buy</h4><a href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_footer&utm_campaign=paid_kit" target="_blank" rel="noopener">Buy now — £9.00</a></div>
+        <div><h4>Free</h4><a href="../#free-kit-signup">Get the starter rules</a></div>
       </div>
     </div>
     <div class="container foot-bottom">

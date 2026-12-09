@@ -1,5 +1,5 @@
 ﻿---
-description: "Agentic Architect — arch-core-lite. A free, single-rule preview of the Persistence Framework for Cursor (C#/.NET edition). Enforces a small but high-value subset of architectural guardrails: layer boundaries, anti-Big-Ball-of-Mud heuristics, and a lightweight 'pause and ask' protocol when context is missing. For the full 4-rule kit + Learning Log engine, see https://payhip.com/b/98aSq?utm_source=starter&utm_medium=arch_core_lite&utm_campaign=paid_kit"
+description: "Agentic Architect — arch-core-lite. A free single boundary rule for Cursor on C#/.NET: layer boundaries, anti-Big-Ball-of-Mud heuristics, and a pause-and-ask protocol when context is missing. Standalone sample; the free starter (three rules plus a LEARNING_LOG template) is at https://agentic-architect.dev/#free-kit-signup"
 globs:
   - "**/*.cs"
   - "**/*.csproj"
@@ -9,11 +9,11 @@ alwaysApply: false
 
 # arch-core-lite.mdc — Free Preview
 
-> **This is a free single-rule preview of [Agentic Architect](https://agentic-architect.dev/).**
-> The full kit ships four scoped rules plus the **`persistence.mdc`** engine that maintains your project's `LEARNING_LOG.md` across sessions.
-> 👉 **Get the full framework — £9.00 one-time: https://payhip.com/b/98aSq?utm_source=starter&utm_medium=arch_core_lite&utm_campaign=paid_kit**
+> **This is a free single-rule sample from [Agentic Architect](https://agentic-architect.dev/).**
+> It is standalone: not part of the free Starter Guardrails download, and there is nothing to buy.
+> The free starter is three different rules — `result-pattern.mdc`, `di-scoping.mdc`, `ef-core-reads.mdc` — plus a `LEARNING_LOG.md` template: https://agentic-architect.dev/#free-kit-signup
 
-**Companion workflow:** keep a project `LEARNING_LOG.md` beside your code (session memory). The full kit adds the `persistence.mdc` engine and templates.
+**Companion workflow:** keep a project `LEARNING_LOG.md` beside your code and tell the agent to re-read it at session start.
 
 ---
 
@@ -92,19 +92,12 @@ A good response from you in this codebase:
 
 ---
 
-## You're getting 1 of 4 rules
+## What this file is
 
-This file is a **single rule** from the Agentic Architect kit. The full framework ships **four scoped rules** that load only when relevant to the file under edit, plus the **persistence engine** that gives Cursor a long-term memory across sessions.
+A single rule for Cursor's native `.cursor/rules/` system. It has no dependency on anything else in this repository.
 
-| Rule | What it does |
-|------|--------------|
-| `arch-core.mdc` *(this preview is a lite version)* | Enforces SOLID boundaries; prevents "Big Ball of Mud" |
-| `dotnet-di.mdc` | Audits constructor injection, service lifetimes, scoped/singleton conflicts |
-| `bug-breaker.mdc` | Circuit-breaker that stops AI hallucination loops |
-| `persistence.mdc` | Maintains `LEARNING_LOG.md` — the project's stateful "brain" across sessions |
+The free starter is three different rules (`result-pattern.mdc`, `di-scoping.mdc`, `ef-core-reads.mdc`) plus a `LEARNING_LOG.md` template:
 
-### Get the full kit — £9.00 one-time, no subscription, MIT-licensed
+👉 **https://agentic-architect.dev/#free-kit-signup**
 
-👉 **https://payhip.com/b/98aSq?utm_source=starter&utm_medium=arch_core_lite&utm_campaign=paid_kit**
-
-30-day refund. Stop paying the Context Tax.
+Rules are advice. What holds a boundary is a test that fails: **Guardrails**, a .NET suite in development and not on sale.

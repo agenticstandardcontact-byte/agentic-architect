@@ -103,7 +103,7 @@
         <p>When you correct an invented method, the model does not learn from the correction in any structural way. It samples another plausible next token, which is often <em>another</em> invented method with a slightly different name. That is the loop. The longer you stay in it, the further from your real codebase you drift, because each turn is grounded in the previous wrong suggestion, not in your actual repository.</p>
 
         <h2>The circuit-breaker pattern</h2>
-        <p>The fix is to give the AI a forced grounding step. A <code>bug-breaker.mdc</code> rule that says, in plain language:</p>
+        <p>The fix is to give the AI a forced grounding step. A circuit-breaker rule that says, in plain language:</p>
         <ul>
           <li>"Before suggesting any method or property on an external library, confirm it exists. If you cannot, say so."</li>
           <li>"If a suggestion is corrected, do not propose a similar variant. Stop, search the codebase, then propose."</li>
@@ -112,7 +112,7 @@
         <p>The rule is short. It loads on every prompt because hallucination is universal — but it adds maybe 60 tokens. The cost is negligible compared to a single half-hour debugging session.</p>
 
         <h2>The fix in 60 seconds</h2>
-        <p>Commit a single <code>bug-breaker.mdc</code> rule file with the three bullets above and the next time Cursor hallucinates an EF Core method, the next suggestion will be either a real method or "I'm not certain — could you point me to the repository's data-access helpers?" — which is what a junior engineer would say, and is the exact behaviour that ends the loop.</p>
+        <p>Commit a single circuit-breaker rule file with the three bullets above and the next time Cursor hallucinates an EF Core method, the next suggestion will be either a real method or "I'm not certain — could you point me to the repository's data-access helpers?" — which is what a junior engineer would say, and is the exact behaviour that ends the loop.</p>
 
         <h2>Want the full picture?</h2>
         <p>The long-form essay shows the seven exact words that work in the rule, the failure modes of cheaper attempts, and the framing that makes engineers stop blaming the AI for what is, structurally, a rule-writing problem.</p>
@@ -122,14 +122,14 @@
 
         <div class="post-cta">
           <h2>Try the boundary rule for free</h2>
-          <p>The <code>arch-core-lite.mdc</code> rule is the boundary-guardian preview from the kit — a single drop-in rule that catches the cross-layer hallucinations Cursor ships most often. No signup, no email.</p>
+          <p>The <code>arch-core-lite.mdc</code> rule is a free boundary-guardian sample — a single drop-in rule that catches the cross-layer hallucinations Cursor ships most often. No signup, no email.</p>
           <a class="btn btn-primary btn-lg" href="https://agentic-architect.dev/arch-core-lite.mdc?utm_source=site&utm_medium=learn_page&utm_campaign=free_sample" target="_blank" rel="noopener">Download arch-core-lite.mdc &rarr;</a>
         </div>
 
-        <div class="post-cta post-cta-paid">
-          <h3>Or get the full circuit-breaker (and the other three rules).</h3>
-          <p>The complete kit — including the full <code>bug-breaker.mdc</code> hallucination circuit-breaker — is £9.00 one-time. No subscription. MIT-licensed. 30-day refund.</p>
-          <a class="btn btn-primary btn-lg" href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_page&utm_campaign=paid_kit" target="_blank" rel="noopener">Get Agentic Architect — £9.00 &rarr;</a>
+        <div class="post-cta">
+          <h3>Get the three starter rules, free</h3>
+          <p><code>result-pattern.mdc</code>, <code>di-scoping.mdc</code>, <code>ef-core-reads.mdc</code> and a <code>LEARNING_LOG.md</code> template. No card.</p>
+          <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Free starter &rarr;</a>
         </div>
 
       </div>
@@ -146,12 +146,12 @@
         <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
         <div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email</a></div>
         <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
-        <div><h4>Buy</h4><a href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_footer&utm_campaign=paid_kit" target="_blank" rel="noopener">Get the kit — £9.00</a></div>
+        <div><h4>Free</h4><a href="../#free-kit-signup">Get the starter rules</a></div>
       </div>
     </div>
     <div class="container foot-bottom">
       <span>© <span id="year">2026</span> Agentic Architect.</span>
-      <span>MIT-licensed rules · One-time payment</span>
+      <span>MIT-licensed rules · Free starter</span>
     </div>
   </footer>
 
