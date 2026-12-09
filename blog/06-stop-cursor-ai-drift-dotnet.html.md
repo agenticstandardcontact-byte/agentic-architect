@@ -127,9 +127,9 @@ The full kit ships with all 9 production-tested .mdc rules — the 4 described a
 - 9 specialist .mdc rules — directory-scoped, token-efficient
 - Pre-seeded LEARNING_LOG.md template
 - Quickstart PDF — install and hydrate in 60 seconds
-- Lifetime updates — new rules and protocol upgrades free forever
+- No subscription — pay once, no recurring charge
 - MIT-licensed — no subscription, no cloud lock-in, no vendor dependency
-- 30-day no-questions refund — if it doesn't stop the Context Tax, get your money back
+- 30-day refund — if it doesn't stop the Context Tax, you get your £9 back
 
 
 ## Built for senior .NET engineers, not beginners
