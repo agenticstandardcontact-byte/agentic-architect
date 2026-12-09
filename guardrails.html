@@ -211,8 +211,8 @@
             <p><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application. Fail the build, then the fix — <code>TimeProvider</code> — makes your tests deterministic too.</p>
           </div>
           <div class="pain-card">
-            <h3><span class="rule-id">GUARD-0004</span> <span class="rule-id">GUARD-0005</span> <span class="rule-id">GUARD-0006</span> Also in v1</h3>
-            <p>Four boundary tests cover slice isolation, <code>sealed</code> handlers and validators, and public methods that return <code>IQueryable</code>. A curated <code>.editorconfig</code> carries naming and file-scoped rules. Cheap to enforce, and they stop the slow drift that makes a review hard to read.</p>
+            <h3>Also in v1</h3>
+            <p><span class="rule-id">GUARD-0004</span> <span class="rule-id">GUARD-0005</span> <span class="rule-id">GUARD-0006</span> Four boundary tests cover slice isolation, <code>sealed</code> handlers and validators, and public methods that return <code>IQueryable</code>. A curated <code>.editorconfig</code> carries naming and file-scoped rules. Cheap to enforce, and they stop the slow drift that makes a review hard to read.</p>
           </div>
         </div>
       </div>
@@ -382,7 +382,7 @@ agents/claude/CLAUDE.md.snippet
           </details>
           <details>
             <summary>Will it cry wolf?</summary>
-            <p>We do not claim a clean sheet on false positives — nobody can, and the claim would be worth less than the honesty. The seven v1 rules were chosen because they are deterministically detectable. We ship nothing that guesses at intent from a syntax pattern, and we will publish the false-positive rate we measure on the sample solutions rather than claim a clean sheet.</p>
+            <p>We do not claim a clean sheet on false positives — nobody can, and the claim would be worth less than the honesty. The seven v1 rules were chosen because they are deterministically detectable. We ship nothing that guesses at intent from a syntax pattern, and we will publish the false-positive rate we measure on the sample solutions rather than quote a number we have not run.</p>
           </details>
           <details>
             <summary>Is this a substitute for code review?</summary>
