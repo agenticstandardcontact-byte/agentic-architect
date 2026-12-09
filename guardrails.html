@@ -305,10 +305,9 @@ agents/claude/CLAUDE.md.snippet
             <p class="pricing-sub">The map, not the fence. Enough to see whether the loop fits your repo.</p>
             <div class="price-row"><span class="price-now">£0</span><span class="price-once">no card</span></div>
             <ul class="price-list">
-              <li><span class="ok">✓</span> The retired nine-rule <code>.mdc</code> kit — rules explain intent to the agent</li>
-              <li><span class="ok">✓</span> The DI graph test, so captive dependencies fail your build</li>
-              <li><span class="ok">✓</span> One analyzer</li>
-              <li><span class="ok">✓</span> <code>AGENTS.md</code> and the <code>/verify</code> command</li>
+              <li><span class="ok">✓</span> Three <code>.mdc</code> rules — result pattern, DI scoping, EF Core reads — the same three the suite enforces</li>
+              <li><span class="ok">✓</span> <code>LEARNING_LOG.md</code>, the state file the rules write decisions into</li>
+              <li><span class="ok">✓</span> <code>QUICKSTART-FREE.md</code> — one page, no card, no opt-in to read the rules</li>
             </ul>
             <a class="btn btn-accent btn-lg" href="index.html#free-kit-signup">Get the free starter — £0 →</a>
           </div>
@@ -344,7 +343,7 @@ agents/claude/CLAUDE.md.snippet
         <div id="not-yet" class="ml-capture-box" style="margin-top:28px">
           <h3 class="ml-capture-title">Not on sale yet — and here is the test that has to pass first</h3>
           <p class="ml-capture-fine">A fresh Windows clone and a fresh macOS clone, .NET 10 SDK, seven rules firing on <code>samples/before</code>, all passing on <code>samples/after</code>, total under three minutes, no network, no credentials. Until that passes there is no price to pay and no download to buy. Leave an email and you get the free starter now and one message when the acceptance test either passes or does not.</p>
-          <a class="btn btn-accent btn-lg" href="index.html#free-kit-signup">Get the free starter and the update →</a>
+          <a class="btn btn-accent btn-lg" href="index.html#free-kit-signup">Get the free starter now →</a>
         </div>
 
         <p class="pricing-fine">Checkout when it opens: Payhip · Delivery: ZIP with local NuGet packages, works offline · 30-day refund · Commercial licence, no DRM.</p>
@@ -399,11 +398,13 @@ agents/claude/CLAUDE.md.snippet
         <div class="section-head center">
           <span class="kicker">Evidence, with dates</span>
           <h2>Why the problem is real and why the enforcement layer is worth paying for.</h2>
-          <p class="lede">No invented benchmarks. Each link is a page we read, with the date we read it.</p>
+          <p class="lede">No invented benchmarks, no customer quotes. The comments below are verbatim, spelling included, from developers writing about AI agents in Claude Code threads — none of them names .NET, and two are specifically about Claude Code. They are evidence that the problem is real, not testimonials.</p>
         </div>
         <ul class="use-case-list">
-          <li><strong>Agents ignore written rules.</strong> Hacker News, 28 March 2026: “it regularily ignores CLAUDE.md files. It seems these files are not weighted high enough vs. the prompt.” (<a href="https://news.ycombinator.com/item?id=47552149" target="_blank" rel="noopener">id 47552149</a>)</li>
-          <li><strong>The loop, not the prompt, is what people trust.</strong> Hacker News, 26 March 2026: “The linter loop is the only thing that can keep the agent sane in my opinion.” (<a href="https://news.ycombinator.com/item?id=47535500" target="_blank" rel="noopener">id 47535500</a>)</li>
+          <li><strong>The whole argument, from someone with no stake in it.</strong> &ldquo;Enforce architecture decisions (see archunit). But somebody needs to write them down first.&rdquo; &mdash; <code>kkapelon</code>, on &ldquo;AI Has No Wisdom and Neither Will You&rdquo;, 22 September 2026 (<a href="https://news.ycombinator.com/item?id=49802643" target="_blank" rel="noopener">id 49802643</a>).</li>
+          <li><strong>A stranger built our mechanism by hand.</strong> &ldquo;The linter loop is the only thing that can keep the agent sane in my opinion&hellip; I was annoyed at how Claude Code ignores my CLAUDE.md and skills, so I was looking for ways to expand type checking to them. So I wrote a wrapper on top of claude-agents-sdk that reads my CLAUDE.md and skills, and compiles them into rules - could be linter rules or custom checking scripts. Then it hooks up to all tools and runs the checks.&rdquo; &mdash; <code>mifydev</code>, on &ldquo;HyperAgents: Self-referential self-improving agents&rdquo;, 26 March 2026 (<a href="https://news.ycombinator.com/item?id=47535500" target="_blank" rel="noopener">id 47535500</a>).</li>
+          <li><strong>Written rules, unweighted.</strong> &ldquo;Yep, it regularily ignores CLAUDE.md files. It seems these files are not weighted high enough vs. the prompt.&rdquo; &mdash; <code>silverwind</code>, on &ldquo;Anatomy of the .claude/ folder&rdquo;, 28 March 2026 (<a href="https://news.ycombinator.com/item?id=47552149" target="_blank" rel="noopener">id 47552149</a>).</li>
+          <li><strong>The cheapest version of the same failure.</strong> &ldquo;I have encoded rules against this in CLAUDE.md. Claude routinely ignores those rules until I ask "how can this branch be reached?" and it responds "it can’t. So according to &lt;rule&gt; I should crash instead" and goes and does that.&rdquo; &mdash; <code>gpm</code>, on &ldquo;Auto-compact not triggering on Claude.ai despite being marked as fixed&rdquo;, 23 January 2026 (<a href="https://news.ycombinator.com/item?id=46737717" target="_blank" rel="noopener">id 46737717</a>).</li>
           <li><strong>The free baseline is real, and big.</strong> NuGet download totals read 9 December 2026: <code>Microsoft.VisualStudio.Threading.Analyzers</code> 154,237,780; <code>Microsoft.CodeAnalysis.NetAnalyzers</code> 99,620,756; <code>NetArchTest.Rules</code> 22,828,352; <code>TngTech.ArchUnitNET</code> 12,506,275. (<a href="https://azuresearch-usnc.nuget.org/query?q=packageid:NetArchTest.Rules" target="_blank" rel="noopener">NuGet search API</a>)</li>
           <li><strong>Teams already pay for this class of tool.</strong> Sonar lists its Team plan from $34/month for up to 100k lines, with a free private-project tier under 50k lines, read 9 December 2026. (<a href="https://www.sonarsource.com/plans-and-pricing/" target="_blank" rel="noopener">sonarsource.com/plans-and-pricing</a>)</li>
         </ul>
@@ -413,7 +414,7 @@ agents/claude/CLAUDE.md.snippet
     <section class="final-cta">
       <div class="container center">
         <h2>Start with the free starter. Keep the rules. Add the fence when it exists.</h2>
-        <p>The nine-rule <code>.mdc</code> kit is free now, because rules are advice. The build that enforces them is what the paid tiers are for.</p>
+        <p>The three-rule <code>.mdc</code> starter is free now, because rules are advice. The build that enforces them is what the paid tiers are for.</p>
         <a class="btn btn-accent btn-xl" href="index.html#free-kit-signup">Get the free starter — £0 →</a>
       </div>
     </section>
