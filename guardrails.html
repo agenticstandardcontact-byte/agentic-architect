@@ -40,6 +40,8 @@
     .video-caption { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
     .video-slot figcaption { margin-top: 10px; color: var(--text-dim); font-size: 0.86rem; }
     .tier-note { margin-top: 6px; font-size: 0.9rem; color: var(--text-dim); }
+    .rule-id { display: inline-block; font-family: var(--font-mono, monospace); font-size: 0.72rem; letter-spacing: 0.04em; padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-dim); vertical-align: middle; }
+    .rule-id-bundled { font-style: italic; }
     .hero-visual { max-width: 760px; margin: 36px auto 0; }
     @media (max-width: 760px) { .nav-links { display: none; } }
   </style>
@@ -189,27 +191,27 @@
         </div>
         <div class="pain-grid">
           <div class="pain-card">
-            <h3>Captive dependency</h3>
+            <h3><span class="rule-id">GUARD-0007</span> Captive dependency</h3>
             <p>A Scoped <code>DbContext</code> injected into a Singleton. Compiles, then explodes under load or leaks state between requests. Caught by a runtime test that resolves every registration with scope validation on — more reliable than a static rule.</p>
           </div>
           <div class="pain-card">
-            <h3>EF Core past the boundary</h3>
+            <h3><span class="rule-id">GUARD-0003</span> EF Core past the boundary</h3>
             <p><code>DbContext</code> or <code>DbSet</code> referenced from an endpoint, a controller or a Domain type. Caught by an architecture test over the compiled assemblies, with your namespace map.</p>
           </div>
           <div class="pain-card">
-            <h3>Service locator</h3>
+            <h3><span class="rule-id">GUARD-0001</span> Service locator</h3>
             <p><code>IServiceProvider</code> or <code>GetRequiredService</code> called from Application or Domain. Agents reach for it the moment a constructor gets awkward, and that is exactly when you want the build to stop.</p>
           </div>
           <div class="pain-card">
-            <h3><code>async void</code> and fire-and-forget</h3>
-            <p>The request returns before the work finishes and the exception vanishes. Caught twice: bundled analyzers at error severity, plus a reflection test that still fails if someone turns the analyzer off.</p>
+            <h3><span class="rule-id rule-id-bundled">bundled</span> <code>async void</code> and fire-and-forget</h3>
+            <p>The request returns before the work finishes and the exception vanishes. Not our rule and we do not claim it: <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code> ship free from Microsoft. Our work is the preset that pins them at error severity, so the bundled rule stops CI instead of someone's attention.</p>
           </div>
           <div class="pain-card">
-            <h3>Ambient time and randomness</h3>
+            <h3><span class="rule-id">GUARD-0002</span> Ambient time and randomness</h3>
             <p><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application. Fail the build, then the fix — <code>TimeProvider</code> — makes your tests deterministic too.</p>
           </div>
           <div class="pain-card">
-            <h3>Also in v1</h3>
+            <h3><span class="rule-id">GUARD-0004</span> <span class="rule-id">GUARD-0005</span> <span class="rule-id">GUARD-0006</span> Also in v1</h3>
             <p>Four boundary tests cover slice isolation, <code>sealed</code> handlers and validators, and public methods that return <code>IQueryable</code>. A curated <code>.editorconfig</code> carries naming and file-scoped rules. Cheap to enforce, and they stop the slow drift that makes a review hard to read.</p>
           </div>
         </div>
@@ -291,7 +293,7 @@ agents/claude/CLAUDE.md.snippet
           <div class="step">
             <span class="step-num">2</span>
             <h3>Run it once, see it red</h3>
-            <p><code>samples/before</code> is a tiny solution with five planted violations. Run the tests and watch seven rules fire.</p>
+            <p><code>samples/before</code> is a tiny solution that violates all seven rules. Run the tests and watch GUARD-0001 to GUARD-0007 fire.</p>
           </div>
           <div class="step">
             <span class="step-num">3</span>
@@ -347,11 +349,9 @@ agents/claude/CLAUDE.md.snippet
             <ul class="price-list">
               <li><span class="ok">✓</span> Everything in Solo</li>
               <li><span class="ok">✓</span> Up to 10 developers</li>
-              <li><span class="ok">✓</span> Invoice on request</li>
               <li><span class="ok">✓</span> 30-day refund</li>
             </ul>
             <a class="btn btn-ghost btn-lg" href="#not-yet">Get the acceptance-test update →</a>
-            <p class="tier-note">More than 10 seats: email and we will quote.</p>
           </div>
         </div>
 
@@ -374,7 +374,7 @@ agents/claude/CLAUDE.md.snippet
         <div class="faq">
           <details>
             <summary>Isn't this just free analyzers with a wrapper?</summary>
-            <p>Mostly, and we say which half. The bundled analyzers and the architecture-test libraries are free. What you pay for is the preset that pins them at error severity, the four rules nobody ships, the DI graph test, and the diagnostic format an agent can act on. If you have already wired all of that yourself, you do not need this and should not buy it.</p>
+            <p>Mostly, and we say which half. The bundled analyzers and the architecture-test libraries are free. What you pay for is the preset that pins them at error severity, the seven GUARD rules — two analyzers we wrote, four architecture tests, one DI graph test — and the diagnostic format an agent can act on. If you have already wired all of that yourself, you do not need this and should not buy it.</p>
           </details>
           <details>
             <summary>Which AI tools have you actually tested?</summary>
@@ -382,7 +382,7 @@ agents/claude/CLAUDE.md.snippet
           </details>
           <details>
             <summary>Will it cry wolf?</summary>
-            <p>We do not claim a clean sheet on false positives — nobody can, and the claim would be worth less than the honesty. The seven v1 rules were chosen because they are deterministically detectable. The one rule that is syntactically lossy, the <code>Result&lt;T&gt;</code> throw check, ships as a warning, not an error.</p>
+            <p>We do not claim a clean sheet on false positives — nobody can, and the claim would be worth less than the honesty. The seven v1 rules were chosen because they are deterministically detectable. We ship nothing that guesses at intent from a syntax pattern, and we will publish the false-positive rate we measure on the sample solutions rather than claim a clean sheet.</p>
           </details>
           <details>
             <summary>Is this a substitute for code review?</summary>
@@ -402,7 +402,7 @@ agents/claude/CLAUDE.md.snippet
           </details>
           <details>
             <summary>Refunds?</summary>
-            <p>30 days, no questions. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
+            <p>30-day refund. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> and it is processed. That is the whole policy.</p>
           </details>
         </div>
       </div>
