@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+
+  <title>Roslyn Guardrails for .NET Teams Shipping With AI Agents | Agentic Architect</title>
+  <meta name="description" content="A .NET test suite that fails the build when an AI agent breaks your architecture, and prints the failure in a form the agent can fix itself. Free starter, £39 Solo, £119 Team." />
+  <meta name="author" content="Agentic Architect" />
+  <link rel="canonical" href="https://agentic-architect.dev/guardrails.html" />
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml" />
+
+  <meta property="og:site_name" content="Agentic Architect" />
+  <meta property="og:title" content="Your AI agent writes code that compiles and still breaks the architecture" />
+  <meta property="og:description" content="A .NET test suite that makes dotnet test fail when an agent crosses a boundary, with a fix line the agent can read and act on." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agentic-architect.dev/guardrails.html" />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
+  <meta property="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.5/index.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Page-scoped layout only: three-tier grid and the video slot. Fold into styles.css if preferred. -->
+  <style>
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 8px; align-items: stretch; }
+    .tier-grid .pricing-card { max-width: none; padding: 32px 26px; }
+    @media (max-width: 920px) { .tier-grid { grid-template-columns: 1fr; } }
+    .video-slot { margin: 0 0 8px; }
+    .video-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 240px; border: 1px dashed var(--line); border-radius: var(--radius-lg); background: rgba(255,255,255,0.02); }
+    .video-placeholder .play-icon { font-size: 1.4rem; opacity: 0.6; }
+    .video-caption { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+    .video-slot figcaption { margin-top: 10px; color: var(--text-dim); font-size: 0.86rem; }
+    .tier-note { margin-top: 6px; font-size: 0.9rem; color: var(--text-dim); }
+  </style>
+
+  <!-- No Offer in structured data while the suite is not purchasable. Add offers when checkout exists. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Agentic Architect Guardrails",
+    "description": "A .NET solution of Roslyn analyzers, architecture tests and a DI graph test that fails dotnet test when an AI coding agent breaks an architectural rule, with machine-readable diagnostics.",
+    "url": "https://agentic-architect.dev/guardrails.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "brand": { "@type": "Brand", "name": "Agentic Architect" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+      { "@type": "ListItem", "position": 2, "name": "Guardrails", "item": "https://agentic-architect.dev/guardrails.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Agentic Architect home">
+        <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#red-build">The red build</a>
+        <a href="#failures">What it catches</a>
+        <a href="#ours">What is ours</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="blog/">Blog</a>
+        <a href="learn/">Quick Fixes</a>
+      </nav>
+      <div class="nav-ctas">
+        <a href="#free" class="btn btn-ghost btn-sm">Free starter</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="grid-overlay"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="badge-dot"></span> Prompting asks. The compiler enforces.</span>
+          <h1 class="hero-title">Your AI agent writes code that compiles and still breaks the architecture. Make the build say no.</h1>
+          <p class="hero-value">A .NET solution you add to your repo: two analyzers we wrote, four boundary tests, a DI graph test, and a curated analyzer preset pinned at error. When the agent crosses a boundary, <code>dotnet test</code> fails with a rule id and a fix line the agent can read and act on inside its own loop.</p>
+          <p class="hero-audience">For 3–15 person .NET teams on Clean Architecture or Vertical Slice, running Cursor, Claude Code or Copilot on .NET 8–10 with EF Core.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary btn-lg" href="#red-build">See the red build</a>
+            <a class="btn btn-ghost btn-lg" href="#free">Get the free starter — £0</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="video-slot" id="red-build">
+            <!-- PLACEHOLDER: no recording asset exists. Replace this block with the 90-second capture before this page is published. -->
+            <div class="video-placeholder" role="img" aria-label="Placeholder for a 90-second recording of a failing architecture test and the agent's fix">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <p class="video-caption">90 seconds: red build → agent reads GUARD-0007 → green build</p>
+            </div>
+            <figcaption>Unedited capture of <code>dotnet test</code> failing, the agent's fix, and the same test passing. The recording is made from the v1.0 acceptance run and is not captured yet.</figcaption>
+          </figure>
+
+          <div class="terminal">
+            <div class="terminal-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="terminal-title">dotnet test --filter Category=Architecture</span></div>
+            <pre class="terminal-body"><span class="t-cmd">$ dotnet test --filter Category=Architecture</span>
+<span class="t-dim">  AgenticArchitect.Guardrails.ArchitectureTests</span>
+<span class="t-acc">  ✗ CaptiveDependency_IsNotRegistered</span>
+<span class="bad">    GUARD-0007 | Captive dependency</span>
+<span class="bad">    Singleton 'PriceCache' depends on Scoped 'AppDbContext'.</span>
+<span class="bad">    Fix: inject IDbContextFactory&lt;AppDbContext&gt;, or make PriceCache scoped.</span>
+<span class="bad">    See docs/rules/GUARD-0007.md</span>
+<span class="t-dim">  Failed!  Failed: 1, Passed: 6, Total: 7</span></pre>
+          </div>
+          <p class="pricing-fine">Illustrative output in the v1.0 diagnostic format. The exit code, the failure and the fix line are the product.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-section" aria-label="Product facts">
+      <div class="trust-strip">
+        <div class="trust-item"><b>7</b><span>rules in v1</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><b>2</b><span>analyzers we wrote</span></div>
+        <div class="trust-item"><b>0</b><span>network calls</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><b>£0 – £119</b><span>one-time</span></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="before-after">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">The loop that changes</span>
+          <h2>Today the same five review comments. After, the same five failing tests — for about four minutes.</h2>
+          <p class="lede">The point is not fewer defects on day one. The point is that the guardrail moves from your review queue into the agent's own retry loop.</p>
+        </div>
+
+        <div class="before-after">
+          <div class="ba-col ba-before">
+            <span class="ba-label">Before</span>
+            <ul class="use-case-list">
+              <li>The agent writes code that compiles and passes the tests it wrote.</li>
+              <li>A human review catches a <code>DbContext</code> in an endpoint, a captive dependency, a service locator.</li>
+              <li>The comment is posted for the fourth time. The fix is a prompt tweak that holds for two days.</li>
+              <li>The next session starts from the same baseline.</li>
+            </ul>
+          </div>
+          <div class="ba-arrow" aria-hidden="true">→</div>
+          <div class="ba-col ba-after">
+            <span class="ba-label">After</span>
+            <ul class="use-case-list">
+              <li><code>dotnet test</code> fails on the boundary rule: <em>DbContext referenced outside Infrastructure</em>.</li>
+              <li>The failure carries a fix line and a doc path. The agent reads the exit code.</li>
+              <li>It fixes the call inside its own loop, before the PR exists.</li>
+              <li>Review is about business logic and naming, not the same five defects.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="failures">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">What v1 catches</span>
+          <h2>The five .NET mistakes AI agents make most often, chosen because a test can prove them.</h2>
+          <p class="lede">Each one compiles. Each one is expensive when it escapes. None of them needs a human to notice it in review.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card">
+            <h3>Captive dependency</h3>
+            <p>A Scoped <code>DbContext</code> injected into a Singleton. Compiles, then explodes under load or leaks state between requests. Caught by a runtime test that resolves every registration with scope validation on — more reliable than a static rule.</p>
+          </div>
+          <div class="pain-card">
+            <h3>EF Core past the boundary</h3>
+            <p><code>DbContext</code> or <code>DbSet</code> referenced from an endpoint, a controller or a Domain type. Caught by an architecture test over the compiled assemblies, with your namespace map.</p>
+          </div>
+          <div class="pain-card">
+            <h3>Service locator</h3>
+            <p><code>IServiceProvider</code> or <code>GetRequiredService</code> called from Application or Domain. Agents reach for it the moment a constructor gets awkward, and that is exactly when you want the build to stop.</p>
+          </div>
+          <div class="pain-card">
+            <h3><code>async void</code> and fire-and-forget</h3>
+            <p>The request returns before the work finishes and the exception vanishes. Caught twice: bundled analyzers at error severity, plus a reflection test that still fails if someone turns the analyzer off.</p>
+          </div>
+          <div class="pain-card">
+            <h3>Ambient time and randomness</h3>
+            <p><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application. Fail the build, then the fix — <code>TimeProvider</code> — makes your tests deterministic too.</p>
+          </div>
+          <div class="pain-card">
+            <h3>Also in v1</h3>
+            <p>Four boundary tests cover slice isolation, <code>sealed</code> handlers and validators, and public methods that return <code>IQueryable</code>. A curated <code>.editorconfig</code> carries naming and file-scoped rules. Cheap to enforce, and they stop the slow drift that makes a review hard to read.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="ours">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Read this before the price</span>
+          <h2>Half of what this enforces is free. We curated it and pinned it at error. The other half we wrote.</h2>
+          <p class="lede">A buyer who finds that out after paying refunds and says so publicly. So here it is up front.</p>
+        </div>
+        <div class="two-col">
+          <div class="two-col-card">
+            <h3>We wrote</h3>
+            <ul class="use-case-list">
+              <li>Captive-dependency detection, as a runtime DI graph test: <code>ValidateScopes</code> plus resolve-every-registration.</li>
+              <li>Clean and Vertical Slice boundary rules over the compiled assembly, driven by one <code>guardrails.json</code> that maps our layer names to yours.</li>
+              <li>A service-locator analyzer.</li>
+              <li>An ambient clock and randomness analyzer.</li>
+            </ul>
+          </div>
+          <div class="two-col-card">
+            <h3>We bundle and curate, and say so</h3>
+            <ul class="use-case-list">
+              <li><code>async void</code>, unawaited <code>Task</code> and missing <code>CancellationToken</code> from <code>Microsoft.VisualStudio.Threading.Analyzers</code> and the .NET analyzers, pinned at error severity. The rule is free; the pin that makes CI stop is the work.</li>
+              <li>Naming, <code>sealed</code> and file-scoped rules from a curated <code>.editorconfig</code>.</li>
+              <li>The architecture-test mechanics, which rest on the free ArchUnitNET / NetArchTest libraries. Your £39 buys the wiring, not the theory.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pricing-fine">Free does not mean worthless — it means the Open Source community already did the hard part. What no free package does is fail your build in a format an agent can act on without you in the loop.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contract">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">The part that closes the sale</span>
+          <h2>The failure is written for the agent, not for you.</h2>
+          <p class="lede">Stable rule ids, a machine-parseable prefix, a fix instruction, a doc path, and <code>AGENTS.md</code> plus a <code>/verify</code> command so the agent knows what to run and how to read the result.</p>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>The diagnostic</h3>
+            <pre class="example-pre">GUARD-0007 | Captive dependency
+Singleton 'PriceCache' depends on Scoped 'AppDbContext'.
+Fix: inject IDbContextFactory&lt;AppDbContext&gt;, or make PriceCache scoped.
+See docs/rules/GUARD-0007.md</pre>
+            <p>One line you can grep, one fix you can apply, one doc page you can read.</p>
+          </div>
+          <div class="kit-card">
+            <h3>The loop</h3>
+            <pre class="example-pre">agents/AGENTS.md
+agents/cursor/commands/verify.md
+agents/claude/CLAUDE.md.snippet
+
+/verify  →  dotnet test --filter Category=Architecture</pre>
+            <p>The agent runs the check itself, reads the exit code, and fixes it before you see a diff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="limits">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Scope, plainly</span>
+          <h2>What version 1 does not do.</h2>
+          <p class="lede">No code fixes (v1 analyzers are diagnostics only — Roslyn code-fix providers are where a small release becomes a large one). No IDE extension, no dashboard, no hosted service, no licence server, no SARIF upload. Two analyzers and four boundary tests are ours; the rest is curated open-source tooling pinned at error. We do not claim the whole set.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Add it to your solution</h3>
+            <p><code>dotnet new guardrails</code> adds the analyzer, architecture-test and DI-graph projects to an existing solution. One <code>guardrails.json</code> maps your layers.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Run it once, see it red</h3>
+            <p><code>samples/before</code> is a tiny solution with five planted violations. Run the tests and watch seven rules fire.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Point the agent at it</h3>
+            <p>Drop <code>agents/</code> into your repo. The agent runs <code>/verify</code>, reads GUARD ids, and fixes inside its own loop.</p>
+          </div>
+        </div>
+        <p class="pricing-fine">Runs offline. The zip ships <code>packages/*.nupkg</code> with a relative <code>nuget.config</code>: no feed, no credentials, no expiry. Analyzers target <code>netstandard2.0</code> and ship as source, so a Roslyn bump is a documented rebuild, not a support ticket.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Pricing</span>
+          <h2>Free starter, £39 Solo, £119 Team. One-time.</h2>
+          <p class="lede">The bundled analyzers are free and always will be. The preset, the two analyzers we wrote, the boundary tests and the agent-readable failure contract are what you pay for.</p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="pricing-card" id="free">
+            <h3>Free Starter</h3>
+            <p class="pricing-sub">The map, not the fence. Enough to see whether the loop fits your repo.</p>
+            <div class="price-row"><span class="price-now">£0</span><span class="price-once">no card</span></div>
+            <ul class="price-list">
+              <li><span class="ok">✓</span> The retired nine-rule <code>.mdc</code> kit — rules explain intent to the agent</li>
+              <li><span class="ok">✓</span> The DI graph test, so captive dependencies fail your build</li>
+              <li><span class="ok">✓</span> One analyzer</li>
+              <li><span class="ok">✓</span> <code>AGENTS.md</code> and the <code>/verify</code> command</li>
+            </ul>
+            <a class="btn btn-accent btn-lg" href="index.html#free-kit-signup">Get the free starter — £0 →</a>
+          </div>
+
+          <div class="pricing-card">
+            <h3>Solo</h3>
+            <p class="pricing-sub">The full suite for one developer on one codebase.</p>
+            <div class="price-row"><span class="price-now">£39</span><span class="price-once">one-time</span></div>
+            <ul class="price-list">
+              <li><span class="ok">✓</span> Everything in Free Starter</li>
+              <li><span class="ok">✓</span> Both analyzers and all four architecture tests</li>
+              <li><span class="ok">✓</span> The curated analyzer preset at error severity</li>
+              <li><span class="ok">✓</span> <code>dotnet new guardrails</code> template</li>
+              <li><span class="ok">✓</span> Analyzer source, so a Roslyn bump is a rebuild</li>
+              <li><span class="ok">✓</span> 12 months of updates · 30-day refund</li>
+            </ul>
+            <a class="btn btn-primary btn-lg" href="#not-yet">Get the acceptance-test update →</a>
+          </div>
+
+          <div class="pricing-card">
+            <h3>Team</h3>
+            <p class="pricing-sub">For a team where the reviewer is the bottleneck.</p>
+            <div class="price-row"><span class="price-now">£119</span><span class="price-once">one-time</span></div>
+            <ul class="price-list">
+              <li><span class="ok">✓</span> Everything in Solo</li>
+              <li><span class="ok">✓</span> Up to 10 developers</li>
+              <li><span class="ok">✓</span> Invoice on request</li>
+              <li><span class="ok">✓</span> 30-day refund</li>
+            </ul>
+            <a class="btn btn-ghost btn-lg" href="#not-yet">Get the acceptance-test update →</a>
+            <p class="tier-note">More than 10 seats: email and we will quote.</p>
+          </div>
+        </div>
+
+        <div id="not-yet" class="ml-capture-box" style="margin-top:28px">
+          <h3 class="ml-capture-title">Not on sale yet — and here is the test that has to pass first</h3>
+          <p class="ml-capture-fine">A fresh Windows clone and a fresh macOS clone, .NET 10 SDK, seven rules firing on <code>samples/before</code>, all passing on <code>samples/after</code>, total under three minutes, no network, no credentials. Until that passes there is no price to pay and no download to buy. Leave an email and you get the free starter now and one message when the acceptance test either passes or does not.</p>
+          <a class="btn btn-accent btn-lg" href="index.html#free-kit-signup">Get the free starter and the update →</a>
+        </div>
+
+        <p class="pricing-fine">Checkout when it opens: Payhip · Delivery: ZIP with local NuGet packages, works offline · 30-day refund · Commercial licence, teams invoiced, no DRM.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Questions</span>
+          <h2>The ones a senior .NET lead actually asks.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Isn't this just free analyzers with a wrapper?</summary>
+            <p>Mostly, and we say which half. The bundled analyzers and the architecture-test libraries are free. What you pay for is the preset that pins them at error severity, the four rules nobody ships, the DI graph test, and the diagnostic format an agent can act on. If you have already wired all of that yourself, you do not need this and should not buy it.</p>
+          </details>
+          <details>
+            <summary>Which AI tools have you actually tested?</summary>
+            <p>Cursor and Claude Code first, because that is what our own repos run. Enforcement happens in <code>dotnet test</code>, so it is not tied to an IDE, but we will only name tools we have run. We will add others to this list as we test them, and not before.</p>
+          </details>
+          <details>
+            <summary>Will it cry wolf?</summary>
+            <p>We do not claim a clean sheet on false positives — nobody can, and the claim would be worth less than the honesty. The seven v1 rules were chosen because they are deterministically detectable. The one rule that is syntactically lossy, the <code>Result&lt;T&gt;</code> throw check, ships as a warning, not an error.</p>
+          </details>
+          <details>
+            <summary>Is this a substitute for code review?</summary>
+            <p>No. It removes the five comments you are tired of writing. Naming, design and business logic still need a human.</p>
+          </details>
+          <details>
+            <summary>My layer names are not Domain / Application / Infrastructure.</summary>
+            <p><code>guardrails.json</code> maps your namespace names and endpoint suffixes to ours. One config file, documented, no code edit — which is also what stops the suite from drifting when your structure changes.</p>
+          </details>
+          <details>
+            <summary>Does it phone home, need a licence server, or need NuGet credentials?</summary>
+            <p>No. The zip ships <code>packages/*.nupkg</code> and a <code>nuget.config</code> pointing at a relative folder, so restore works offline. There is no licence server, because DRM in source we hand you would be theatre — teams are invoiced instead.</p>
+          </details>
+          <details>
+            <summary>What happens when Roslyn changes between .NET releases?</summary>
+            <p>The analyzers target <code>netstandard2.0</code> against a pinned <code>Microsoft.CodeAnalysis.CSharp</code>, and the analyzer source ships with the suite. A rebuild against a newer Roslyn is a documented five-minute step, not a support queue.</p>
+          </details>
+          <details>
+            <summary>Refunds?</summary>
+            <p>30 days, no questions. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-final" id="evidence">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Evidence, with dates</span>
+          <h2>Why the problem is real and why the enforcement layer is worth paying for.</h2>
+          <p class="lede">No invented benchmarks. Each link is a page we read, with the date we read it.</p>
+        </div>
+        <ul class="use-case-list">
+          <li><strong>Agents ignore written rules.</strong> Hacker News, 28 March 2026: “it regularily ignores CLAUDE.md files. It seems these files are not weighted high enough vs. the prompt.” (<a href="https://news.ycombinator.com/item?id=47552149" target="_blank" rel="noopener">id 47552149</a>)</li>
+          <li><strong>The loop, not the prompt, is what people trust.</strong> Hacker News, 26 March 2026: “The linter loop is the only thing that can keep the agent sane in my opinion.” (<a href="https://news.ycombinator.com/item?id=47535500" target="_blank" rel="noopener">id 47535500</a>)</li>
+          <li><strong>The free baseline is real, and big.</strong> NuGet download totals read 9 December 2026: <code>Microsoft.VisualStudio.Threading.Analyzers</code> 154,237,780; <code>Microsoft.CodeAnalysis.NetAnalyzers</code> 99,620,756; <code>NetArchTest.Rules</code> 22,828,352; <code>TngTech.ArchUnitNET</code> 12,506,275. (<a href="https://azuresearch-usnc.nuget.org/query?q=packageid:NetArchTest.Rules" target="_blank" rel="noopener">NuGet search API</a>)</li>
+          <li><strong>Teams already pay for this class of tool.</strong> Sonar lists its Team plan from $34/month for up to 100k lines, with a free private-project tier under 50k lines, read 9 December 2026. (<a href="https://www.sonarsource.com/plans-and-pricing/" target="_blank" rel="noopener">sonarsource.com/plans-and-pricing</a>)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container center">
+        <h2>Start with the free starter. Keep the rules. Add the fence when it exists.</h2>
+        <p>The nine-rule <code>.mdc</code> kit is free now, because rules are advice. The build that enforces them is what the paid tiers are for.</p>
+        <a class="btn btn-accent btn-xl" href="index.html#free-kit-signup">Get the free starter — £0 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="foot-brand">
+        <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+        <p>Guardrails for .NET teams that ship with AI agents.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Product</h4>
+          <a href="#failures">What it catches</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Read</h4>
+          <a href="blog/">Blog</a>
+          <a href="learn/">Quick Fixes</a>
+          <a href="hardware/">Hardware</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+          <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="mailto:agenticstandardcontact@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© <span id="year">2026</span> Agentic Architect.</span>
+      <span>One-time purchase · 30-day refund · No subscription</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
