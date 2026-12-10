@@ -208,18 +208,18 @@ var active = await _context.Users
           <li>Open any file in your Infrastructure project. Cursor picks up the rule automatically.</li>
           <li>Write your next prompt normally. Watch the AI start adding <code>AsNoTracking()</code> <em>without you asking</em>.</li>
         </ol>
-        <h2>Beyond EF Core: the complete database safety net</h2>
-        <p>The <code>ef-core-reads.mdc</code> rule is one of nine in the free starter. Together they form a complete Cursor persistence framework for .NET:</p>
+        <h2>Beyond EF Core: the whole nine-rule set</h2>
+        <p>The <code>ef-core-reads.mdc</code> rule is one of nine in the free starter. Together they cover the stack a .NET service is actually made of:</p>
         <ul>
           <li><strong><code>result-pattern.mdc</code></strong> — prevents <code>throw</code> inside domain logic, enforces <code>Result<T></code> throughout the pipeline.</li>
           <li><strong><code>di-scoping.mdc</code></strong> — catches captive dependencies, singleton-service-holding-scoped, and the MediatR-injecting-HttpClient anti-pattern.</li>
           <li><strong><code>ef-core-reads.mdc</code></strong> — the database guardrail described above.</li>
           <li><strong><code>api-conventions.mdc</code></strong> — enforces consistent controller patterns, status codes, and ProblemDetails responses.</li>
-          <li><strong><code>testing-patterns.mdc</code></strong> — ensures AAA structure, test-data builder usage, and real-context integration tests.</li>
-          <li><strong><code>domain-model.mdc</code></strong> — prevents anemic domain models, enforces encapsulation and value-object usage.</li>
-          <li><strong><code>logging.mdc</code></strong> — structured logging with semantic names, no string interpolation in log messages.</li>
-          <li><strong><code>null-guard.mdc</code></strong> — nullable reference type discipline, null-guard at API boundaries.</li>
-          <li><strong><code>performance.mdc</code></strong> — async-all-the-way, Span<T> for hot paths, benchmark structure.</li>
+          <li><strong><code>arch-core.mdc</code></strong> — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.</li>
+          <li><strong><code>bug-breaker.mdc</code></strong> — halts Cursor's reactive edit loop: stop, read the learning log, form a hypothesis, deep-trace before the next attempted fix.</li>
+          <li><strong><code>dotnet-di.mdc</code></strong> — audits the composition root: registrations, constructor graphs and service lifetimes across the whole application.</li>
+          <li><strong><code>persistence.mdc</code></strong> — owns the project memory: keeps the architecture log and its Mermaid diagram current as the code changes.</li>
+          <li><strong><code>xunit-conventions.mdc</code></strong> — naming, fixtures and structure for the .NET test project.</li>
         </ul>
         <h2>Why rules beat code review for AI-generated EF Core code</h2>
         <p>The natural instinct is to catch these in code review. But there are two problems with that approach.</p>

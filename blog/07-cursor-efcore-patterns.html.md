@@ -164,21 +164,21 @@ The Agentic Architect kit ships with a ready-to-use ef-core-reads.mdc rule. Here
 4. Write your next prompt normally. Watch the AI start adding AsNoTracking() without you asking.
 
 
-## Beyond EF Core: the complete database safety net
+## Beyond EF Core: the whole nine-rule set
 
 
-The ef-core-reads.mdc rule is one of nine in the free starter. Together they form a complete Cursor persistence framework for .NET:
+The ef-core-reads.mdc rule is one of nine in the free starter. Together they cover the stack a .NET service is actually made of:
 
 
 - result-pattern.mdc — prevents throw inside domain logic, enforces Result throughout the pipeline.
 - di-scoping.mdc — catches captive dependencies, singleton-service-holding-scoped, and the MediatR-injecting-HttpClient anti-pattern.
 - ef-core-reads.mdc — the database guardrail described above.
 - api-conventions.mdc — enforces consistent controller patterns, status codes, and ProblemDetails responses.
-- testing-patterns.mdc — ensures AAA structure, test-data builder usage, and real-context integration tests.
-- domain-model.mdc — prevents anemic domain models, enforces encapsulation and value-object usage.
-- logging.mdc — structured logging with semantic names, no string interpolation in log messages.
-- null-guard.mdc — nullable reference type discipline, null-guard at API boundaries.
-- performance.mdc — async-all-the-way, Span for hot paths, benchmark structure.
+- arch-core.mdc — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.
+- bug-breaker.mdc — halts Cursor's reactive edit loop: stop, read the learning log, form a hypothesis, deep-trace before the next attempted fix.
+- dotnet-di.mdc — audits the composition root: registrations, constructor graphs and service lifetimes across the whole application.
+- persistence.mdc — owns the project memory: keeps the architecture log and its Mermaid diagram current as the code changes.
+- xunit-conventions.mdc — naming, fixtures and structure for the .NET test project.
 
 
 ## Why rules beat code review for AI-generated EF Core code
