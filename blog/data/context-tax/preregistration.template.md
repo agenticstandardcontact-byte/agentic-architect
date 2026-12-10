@@ -12,7 +12,7 @@ Rules for the approved file:
   section that says what changed, why, and which rows it affects.
 - State n up front, and what happens if n is smaller.
 - No p-values, no "proves", no single-number headline.
-- The kit arm's reproducibility limit is stated in the method, not a footnote.
+- Both arms are reproducible from public artefacts, and the method names them: the pinned lab repository for the plain arm, the free starter ZIP for the kit arm. A limitation that has stopped being true is corrected, not carried.
 
 ## 1. Claim and question
 

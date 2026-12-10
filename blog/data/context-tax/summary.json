@@ -58,7 +58,7 @@
     "Single operator, who is also the author of the claim being measured.",
     "Unblinded: the operator knows which arm is running.",
     "One codebase, one machine, one Cursor version per session as recorded.",
-    "The kit arm is not reproducible by the public, because the paid .mdc rules stay private; the plain arm is.",
+    "Both arms are reproducible by anyone: the plain arm from the pinned lab repository, the kit arm from the same nine .mdc rules, which ship free with no email gate in downloads/agentic-architect-starter.zip.",
     "Small n by design (pilot). Medians and ranges only; no p-values and no significance claim.",
     "Token counts and cost per session are not measured: Cursor does not expose them to us."
   ],
