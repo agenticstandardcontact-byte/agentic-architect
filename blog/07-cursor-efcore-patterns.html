@@ -212,7 +212,7 @@ var active = await _context.Users
         <p>The <code>ef-core-reads.mdc</code> rule is one of nine in the free starter. Together they cover the stack a .NET service is actually made of:</p>
         <ul>
           <li><strong><code>result-pattern.mdc</code></strong> — prevents <code>throw</code> inside domain logic, enforces <code>Result<T></code> throughout the pipeline.</li>
-          <li><strong><code>di-scoping.mdc</code></strong> — catches captive dependencies, singleton-service-holding-scoped, and the MediatR-injecting-HttpClient anti-pattern.</li>
+          <li><strong><code>di-scoping.mdc</code></strong> — stops a Scoped service being captured by a Singleton in .NET DI.</li>
           <li><strong><code>ef-core-reads.mdc</code></strong> — the database guardrail described above.</li>
           <li><strong><code>api-conventions.mdc</code></strong> — enforces consistent controller patterns, status codes, and ProblemDetails responses.</li>
           <li><strong><code>arch-core.mdc</code></strong> — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.</li>

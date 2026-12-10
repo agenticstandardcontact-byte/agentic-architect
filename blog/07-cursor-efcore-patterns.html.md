@@ -171,7 +171,7 @@ The ef-core-reads.mdc rule is one of nine in the free starter. Together they cov
 
 
 - result-pattern.mdc — prevents throw inside domain logic, enforces Result throughout the pipeline.
-- di-scoping.mdc — catches captive dependencies, singleton-service-holding-scoped, and the MediatR-injecting-HttpClient anti-pattern.
+- di-scoping.mdc — stops a Scoped service being captured by a Singleton in .NET DI.
 - ef-core-reads.mdc — the database guardrail described above.
 - api-conventions.mdc — enforces consistent controller patterns, status codes, and ProblemDetails responses.
 - arch-core.mdc — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.
