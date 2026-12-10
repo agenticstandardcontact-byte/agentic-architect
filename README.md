@@ -1,162 +1,66 @@
-﻿<div align="center">
+<div align="center">
 
-<img src="og-image.jpg" alt="Agentic Architect — Persistence Framework for Cursor" width="640" />
+<img src="og-image.jpg" alt="Agentic Architect — Cursor rules and build-time guardrails for .NET" width="640" />
 
 # 🏛️ Agentic Architect
 
-### The Persistence Framework for Cursor — built for senior C#/.NET engineers
+### Cursor rules and build-time guardrails for senior C#/.NET engineers
 
-[![Try the free sample first — arch-core-lite.mdc](https://img.shields.io/badge/Try_the_free_sample_first-arch--core--lite.mdc-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](arch-core-lite.mdc?utm_source=github_readme&utm_medium=badge&utm_campaign=free_sample)
-[![Get the Kit — £9.00](https://img.shields.io/badge/Get_the_Kit-%C2%A39.00-ff8a3d?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
+[![Free starter — three rules, no card](https://img.shields.io/badge/Free_starter-3_rules-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](https://agentic-architect.dev/#free-kit-signup)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE)
-[![No subscription, MIT-licensed — £9 one-time](https://img.shields.io/badge/No_Subscription-MIT-ffb547?style=for-the-badge)](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=badge&utm_campaign=paid_kit)
 
-#### 🌐 **[Visit the website →](https://agentic-architect.dev/)**
-
-**Stop re-explaining your architecture to your AI every single morning.**
+#### 🌐 **[agentic-architect.dev →](https://agentic-architect.dev/)**
 
 </div>
 
 ---
 
-## 🧠 The "Context Tax"
+## What this repository is
 
-Every senior developer using Cursor pays a hidden tax: **15+ minutes a day** re-explaining DI patterns, project boundaries, and architectural decisions the AI forgot the moment you closed the last session.
+The source of [agentic-architect.dev](https://agentic-architect.dev/): a static site on Azure Static Web Apps, the essays, the free starter download in `downloads/`, and the CI checks that keep the pages honest.
 
-At a senior billing rate that's **~£4,650 of lost time per engineer, per year**.
+## The free starter
 
-This isn't a Cursor problem. It's a **persistence problem**.
-
-## 🛡 The Solution
-
-Agentic Architect is **not** another prompt pack. It's a **directory-level configuration system** of four scoped `.mdc` rules plus a stateful persistence engine that gives Cursor true long-term memory across sessions.
+Three Cursor rules and a learning-log template. Free, no card:
 
 ```
-your-dotnet-project/
-├── .cursor/
-│   └── rules/
-│       ├── arch-core.mdc         # SOLID boundaries enforcement
-│       ├── dotnet-di.mdc         # DI + service-lifetime auditor
-│       ├── bug-breaker.mdc       # Hallucination-loop circuit breaker
-│       └── persistence.mdc       # The Learning Log engine
-└── LEARNING_LOG.md               # Your project's stateful "brain"
+agentic-architect-starter/
+├── rules/
+│   ├── result-pattern.mdc     # business failures return Result, not exceptions
+│   ├── di-scoping.mdc         # no Scoped service captured by a Singleton
+│   └── ef-core-reads.mdc      # AsNoTracking and projection on read-only queries
+├── LEARNING_LOG.md            # one-line ADRs the agent re-reads each session
+└── QUICKSTART-FREE.md         # setup, about three minutes
 ```
 
-## 📦 What's Inside the Kit
+- **[Download the starter zip](downloads/agentic-architect-starter.zip)** — five files, nothing else in the archive
+- **[Free sample: `arch-core-lite.mdc`](arch-core-lite.mdc)** — a single boundary rule, no signup
+- **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same three rules with the email signup
 
-| Rule | What it does |
-|---|---|
-| **`arch-core.mdc`** | Enforces SOLID boundaries. Detects which layer the current file lives in (Domain / Application / Infrastructure / Api) and refuses suggestions that cross it. No more EF Core in your Domain layer. |
-| **`dotnet-di.mdc`** | Specialised auditor for constructor injection and service lifetimes. Catches Scoped→Singleton capture bugs before they ship. Knows `IServiceCollection`, Scrutor, Autofac patterns by heart. |
-| **`bug-breaker.mdc`** | A circuit breaker that stops the AI when it enters a hallucination loop. Forces a re-read of the file and a targeted question instead of doubling down. |
-| **`persistence.mdc`** ⭐ | The engine. Maintains your `LEARNING_LOG.md` — the persistent "brain" of your project. Every architectural decision gets logged and re-hydrated automatically across sessions. |
+The exact file list of the zip is defined in one manifest and the build asserts against it, so the download and this page cannot drift apart. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
 
-### Plus
+## What we are building next
 
-- 📘 **Quickstart PDF** — zero to hydrated in 60 seconds
-- 🧩 **`LEARNING_LOG.md` template** — pre-seeded for a typical .NET solution
-- 🛠 **Daily Senior Rule updates** — new patterns dropped via [the blog](https://agentic-architect.dev/blog/)
-- ♾ **No subscription** — pay once, no recurring charge
+Rules are advice: an agent reads them, agrees, and can still ship the same defect an hour later. What holds a boundary is a test that fails.
 
-## 🆓 Try one rule, free
+**Agentic Architect Guardrails** is a .NET suite that makes `dotnet test` fail when an agent breaks an architectural rule, and prints the failure in a form the agent can read and fix itself. It is in development and not on sale; the site will say when it is, and nothing here is a promise of a date.
 
-[**Download `arch-core-lite.mdc`**](arch-core-lite.mdc) — a real, production-ready preview of the boundary-guardian rule. Drop it into `.cursor/rules/` and watch your AI refuse to import EF Core in your Domain layer.
+## Licence
 
-> Free download. No signup. Just the file.
+MIT for this repository and the free rule files — see [LICENSE](LICENSE). Guardrails is a separate product with its own terms.
 
-## 🚀 Quickstart (60 seconds)
-
-```bash
-# 1. Get the kit from Payhip
-#    → https://payhip.com/b/98aSq
-
-# 2. Drop the rules into your project
-mkdir -p .cursor/rules
-cp ~/Downloads/agentic-architect/*.mdc .cursor/rules/
-
-# 3. Seed the Learning Log
-cp ~/Downloads/agentic-architect/LEARNING_LOG.template.md LEARNING_LOG.md
-
-# 4. Open Cursor and ask:
-#    "Hydrate the Learning Log from the current codebase."
-#    The AI scans your repo and seeds the log with detected patterns.
-
-# 5. Commit
-git add .cursor/ LEARNING_LOG.md
-git commit -m "chore: install Agentic Architect persistence framework"
-```
-
-That's it. Next session, the AI starts hydrated.
-
-## 💰 Pricing
-
-| | |
-|---|---|
-| **Founder's Edition** | **£9.00** one-time |
-| Subscription | None. Pay once. |
-| Licence | MIT |
-| Refund | 30-day refund |
-
-**[👉 Get the kit — £9.00](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=cta&utm_campaign=paid_kit)**
-
-## ❓ FAQ
-
-<details>
-<summary><b>Isn't this just a few prompt files I could write myself?</b></summary>
-<br />
-You could — and we did, over hundreds of hours, across real production .NET codebases. The framework isn't the prompts; it's the directory-level loading strategy, the circuit-breaker pattern, and the Learning Log protocol that gives Cursor true statefulness. Writing it yourself is a weekend project. Maintaining it across an evolving architecture is a second job.
-</details>
-
-<details>
-<summary><b>Will this work with Cursor's built-in rules feature?</b></summary>
-<br />
-Yes — that's exactly what it's built for. The <code>.mdc</code> files plug directly into Cursor's native rules system. We just use it with discipline.
-</details>
-
-<details>
-<summary><b>Does it work for non-.NET languages?</b></summary>
-<br />
-The <code>persistence.mdc</code> engine and <code>bug-breaker.mdc</code> are language-agnostic. <code>arch-core.mdc</code> and <code>dotnet-di.mdc</code> are tuned for C#/.NET. If you're not in the .NET world, you'll get value from 2 of the 4 rules — your call whether £9.00 is worth that.
-</details>
-
-<details>
-<summary><b>Is it a subscription?</b></summary>
-<br />
-No. One-time £9.00. No subscription. MIT-licensed.
-</details>
-
-<details>
-<summary><b>How is this different from generic "Cursor rules" repos on GitHub?</b></summary>
-<br />
-Most public rules are monolithic — a single rule dumped on every prompt, blowing your token budget. Agentic Architect uses scoped, directory-aware loading so only relevant rules activate for the file you're in. Plus, none of them solve persistence — the actual root cause of AI drift.
-</details>
-
-<details>
-<summary><b>What if it doesn't work for me?</b></summary>
-<br />
-30-day refund. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.
-</details>
-
-## 📬 Support
+## Support
 
 - **Email:** [agenticstandardcontact@gmail.com](mailto:agenticstandardcontact@gmail.com)
-- **GitHub Issues:** [Open one →](https://github.com/agenticstandardcontact-byte/agentic-architect/issues)
+- **GitHub Issues:** [open one →](https://github.com/agenticstandardcontact-byte/agentic-architect/issues)
 - **Website:** [agentic-architect.dev](https://agentic-architect.dev/)
-
-### Search Console (project site)
-
-The site is hosted on **Azure Static Web Apps** at `https://agentic-architect.dev/` (deploys on push via GitHub Actions). Submit this sitemap in Google Search Console (URL-prefix property on the site root above):
-
-`https://agentic-architect.dev/sitemap.xml`
 
 ---
 
 <div align="center">
 
-### Stop paying the Context Tax.
+### Rules are the map. The build is the fence.
 
-**[Get Agentic Architect — £9.00 →](https://payhip.com/b/98aSq?utm_source=github_readme&utm_medium=cta&utm_campaign=paid_kit)**
-
-One-time payment · MIT-licensed · 30-day refund
+**[Start with the free rules →](https://agentic-architect.dev/#free-kit-signup)**
 
 </div>

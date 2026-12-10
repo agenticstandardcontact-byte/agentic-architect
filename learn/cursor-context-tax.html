@@ -73,12 +73,10 @@
         <a href="../#resources">Guides</a>
         <div class="nav-menu-ctas">
           <a href="../#free-kit-signup" class="btn btn-ghost btn-sm">Get the free kit</a>
-          <a href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=nav_buy&utm_campaign=paid_kit" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Buy now</a>
         </div>
       </nav>
       <div class="nav-ctas">
         <a href="../#free-kit-signup" class="btn btn-ghost btn-sm nav-cta-free">Get the free kit</a>
-        <a href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=nav_buy&utm_campaign=paid_kit" class="btn btn-primary btn-sm nav-cta-buy" target="_blank" rel="noopener">Buy now</a>
       </div>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
@@ -105,14 +103,14 @@
         <h2>What persistence actually requires</h2>
         <p>Three things, in this order, all committed alongside your code:</p>
         <ol>
-          <li><strong>Scoped rule files</strong> in <code>.cursor/rules/</code> that activate only on the file types they apply to. A <code>dotnet-di.mdc</code> rule that loads on <code>Program.cs</code> and constructor edits — not on every prompt.</li>
+          <li><strong>Scoped rule files</strong> in <code>.cursor/rules/</code> that activate only on the file types they apply to. A rule scoped to <code>Program.cs</code> and constructor edits loads only there — not on every prompt.</li>
           <li><strong>A Learning Log</strong> — a single <code>LEARNING_LOG.md</code> the AI is instructed to read at session start and append to whenever a non-obvious decision is made ("we use <code>Result&lt;T&gt;</code> not throw", "DbContext stays in Infrastructure", "Scrutor decorators preferred over manual factories").</li>
           <li><strong>A boundary-guardian rule</strong> that refuses cross-layer suggestions before they reach you — so you stop having to catch them in PR review.</li>
         </ol>
         <p>That triple gives Cursor the closest thing to long-term memory you can build today, without waiting for any vendor feature.</p>
 
         <h2>The fix in 60 seconds</h2>
-        <p>Drop one rule file in <code>.cursor/rules/</code>. The free <code>arch-core-lite.mdc</code> (linked below) is the boundary guardian — it activates whenever Cursor edits anything in your project and refuses cross-layer violations. The morning re-explanation ritual stops the same day you commit it. The kit's other rules layer on top: DI auditor, hallucination circuit-breaker, the Learning Log engine.</p>
+        <p>Drop one rule file in <code>.cursor/rules/</code>. The free <code>arch-core-lite.mdc</code> (linked below) is the boundary guardian — it activates whenever Cursor edits anything in your project and refuses cross-layer violations. The morning re-explanation ritual stops the same day you commit it. A scoped set layers on top: DI auditor, hallucination circuit-breaker, the Learning Log engine.</p>
 
         <h2>Want the full picture?</h2>
         <p>The long-form essay walks through the maths of the Context Tax, the four-rule architecture, and why this is a persistence problem, not a Cursor problem.</p>
@@ -126,10 +124,10 @@
           <a class="btn btn-primary btn-lg" href="https://agentic-architect.dev/arch-core-lite.mdc?utm_source=site&utm_medium=learn_page&utm_campaign=free_sample" target="_blank" rel="noopener">Download arch-core-lite.mdc &rarr;</a>
         </div>
 
-        <div class="post-cta post-cta-paid">
-          <h3>Or get the full persistence engine.</h3>
-          <p>The complete kit — 4 specialist rules + the <code>LEARNING_LOG.md</code> protocol — is £9.00 one-time. No subscription. MIT-licensed. 30-day refund.</p>
-          <a class="btn btn-primary btn-lg" href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_page&utm_campaign=paid_kit" target="_blank" rel="noopener">Get Agentic Architect — £9.00 &rarr;</a>
+        <div class="post-cta">
+          <h3>Get the three starter rules, free</h3>
+          <p><code>result-pattern.mdc</code>, <code>di-scoping.mdc</code>, <code>ef-core-reads.mdc</code> and a <code>LEARNING_LOG.md</code> template. No card.</p>
+          <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Free starter &rarr;</a>
         </div>
 
       </div>
@@ -146,12 +144,12 @@
         <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
         <div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email</a></div>
         <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
-        <div><h4>Buy</h4><a href="https://payhip.com/b/98aSq?utm_source=site&utm_medium=learn_footer&utm_campaign=paid_kit" target="_blank" rel="noopener">Get the kit — £9.00</a></div>
+        <div><h4>Free</h4><a href="../#free-kit-signup">Get the starter rules</a></div>
       </div>
     </div>
     <div class="container foot-bottom">
       <span>© <span id="year">2026</span> Agentic Architect.</span>
-      <span>MIT-licensed rules · One-time payment</span>
+      <span>Free starter</span>
     </div>
   </footer>
 
