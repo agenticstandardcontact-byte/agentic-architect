@@ -53,7 +53,7 @@ Because it is directory-scoped like the other kit rules, it does not inflate eve
 
 Hallucination loops are worse when the model has no memory of yesterday's decision. You explain that orders flow through Mediator, not direct repository calls. It forgets by Friday and loops on a repository shortcut again.
 
-The circuit breaker stops the session spiral. persistence.mdc plus LEARNING_LOG.md stops the week-over-week spiral by writing decisions the model re-hydrates on session start. Together they address two different half-lives of the same problem, which is why the kit ships four rules, not one mega-prompt.
+The circuit breaker stops the session spiral. persistence.mdc plus LEARNING_LOG.md stops the week-over-week spiral by writing decisions the model re-hydrates on session start. Together they address two different half-lives of the same problem, which is why the free starter ships nine rules, not one mega-prompt.
 
 
 ## What this does not fix

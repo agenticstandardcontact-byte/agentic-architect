@@ -49,7 +49,7 @@ Here's what that looks like in practice. When you open a file in ~/api/Services/
 ## The 4 rules that make Cursor stateful
 
 
-The Agentic Architect framework ships four specialist .mdc rules. Each solves a specific failure mode of the Context Tax.
+The Agentic Architect framework ships nine specialist .mdc rules. The four below each solve a specific failure mode of the Context Tax.
 
 
 ### arch-core.mdc — The Boundary Guardian

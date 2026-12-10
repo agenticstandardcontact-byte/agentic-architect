@@ -122,7 +122,7 @@
         <p>The solution to context drift isn't a bigger prompt file. It's a <strong>persistence protocol</strong> — a system that loads only the right rules for the right files, and maintains a Learning Log that the AI reads, updates, and carries across sessions.</p>
         <p>Here's what that looks like in practice. When you open a file in <code>~/api/Services/</code>, only the DI auditor and architecture boundary rules activate. When you're in the data layer, only the EF Core read-pattern enforcer kicks in. And every architectural decision you make gets logged — so tomorrow morning, the AI picks up right where you left off.</p>
         <h2>The 4 rules that make Cursor stateful</h2>
-        <p>The Agentic Architect framework ships four specialist <code>.mdc</code> rules. Each solves a specific failure mode of the Context Tax.</p>
+        <p>The Agentic Architect framework ships nine specialist <code>.mdc</code> rules. The four below each solve a specific failure mode of the Context Tax.</p>
         <h3><code>arch-core.mdc</code> — The Boundary Guardian</h3>
         <p>Enforces your Clean Architecture layers. No <code>DbContext</code> in controllers. No business logic in repositories. No crossing layer boundaries without explicit justification. The AI starts every prompt already knowing your SOLID boundaries.</p>
         <ul>

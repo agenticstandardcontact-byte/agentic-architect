@@ -142,7 +142,7 @@
 
         <h2>How it pairs with persistence</h2>
         <p>Hallucination loops are worse when the model has no memory of yesterday's decision. You explain that orders flow through Mediator, not direct repository calls. It forgets by Friday and loops on a repository shortcut again.</p>
-        <p>The circuit breaker stops the <em>session</em> spiral. <code>persistence.mdc</code> plus <code>LEARNING_LOG.md</code> stops the <em>week-over-week</em> spiral by writing decisions the model re-hydrates on session start. Together they address two different half-lives of the same problem, which is why the kit ships four rules, not one mega-prompt.</p>
+        <p>The circuit breaker stops the <em>session</em> spiral. <code>persistence.mdc</code> plus <code>LEARNING_LOG.md</code> stops the <em>week-over-week</em> spiral by writing decisions the model re-hydrates on session start. Together they address two different half-lives of the same problem, which is why the free starter ships nine rules, not one mega-prompt.</p>
 
         <h2>What this does not fix</h2>
         <p>Honest limits: the breaker will not save a prompt that contradicts your architecture, and it will not replace code review. It also cannot fix context rot at Monday stand-up, that is the <a href="01-the-context-tax.html">Context Tax</a> problem, solved with persistence and scoped boundaries, not a stop phrase.</p>
