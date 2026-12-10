@@ -53,7 +53,7 @@ A useful Cursor rule for result-shaped codebases does not need to mandate a spec
 arch-core.mdc in the Agentic Architect kit encodes the "match existing Result / ErrorOr / OneOf patterns" clause on Application and API-adjacent files. It is the boundary guardian applied to control flow, not just folder placement.
 
 
-## A prompt you can use today (before the full kit)
+## A prompt you can use today (before you commit the rules)
 
 Until rules are committed, pin this at the top of any handler or endpoint edit:
 

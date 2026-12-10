@@ -166,7 +166,7 @@
         </ul>
         <p><code>arch-core.mdc</code> in the <a href="../">Agentic Architect</a> kit encodes the "match existing Result / ErrorOr / OneOf patterns" clause on Application and API-adjacent files. It is the boundary guardian applied to control flow, not just folder placement.</p>
 
-        <h2>A prompt you can use today (before the full kit)</h2>
+        <h2>A prompt you can use today (before you commit the rules)</h2>
         <p>Until rules are committed, pin this at the top of any handler or endpoint edit:</p>
         <blockquote>Business failures are Result errors, not exceptions. Match the Result/ErrorOr type already used in this project. Map to HTTP at the API boundary only.</blockquote>
         <p>Short. Boring. Repeatable. It cuts throw regressions roughly in half in my experience, but discipline still decays without scoped <code>.mdc</code> files and a <code>LEARNING_LOG.md</code> entry the model reads on session start.</p>
