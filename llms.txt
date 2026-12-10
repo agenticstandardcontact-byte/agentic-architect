@@ -4,14 +4,14 @@
 
 Important notes:
 
-- Product: £9 one-time Payhip download — 9 `.mdc` rules, templates, hydrate prompt, MIT license.
+- Product: free starter kit - 9 `.mdc` rules, templates, hydrate prompt, MIT license. No account and no email address required.
 - Free sample: `arch-core-lite.mdc` on the site (no email required).
 - Audience: production .NET (Clean Architecture, MediatR, Result, EF Core).
 - Hardware pages are editorial comparisons with no affiliate links; prices are not stated on-site.
 
 ## Start here
 
-- [Homepage](https://agentic-architect.dev/): product overview, pricing, FAQ
+- [Homepage](https://agentic-architect.dev/): product overview, what is free, FAQ
 - [Cursor rules for .NET (learn hub)](https://agentic-architect.dev/learn/cursor-rules-dotnet.html): .mdc rule types, AGENTS.md, migrating .cursorrules
 - [Free arch-core-lite.mdc](https://agentic-architect.dev/arch-core-lite.mdc): layer-boundary rule sample
 - [RSS feed](https://agentic-architect.dev/feed.xml): daily rules and new essays
@@ -44,4 +44,4 @@ Important notes:
 - Essay markdown mirrors (`blog/*.html.md`) are served with an `X-Robots-Tag: noindex` header (crawlable, not indexed); fetch them directly for agent ingestion. Canonical HTML lives at the matching `.html` URL.
 - [Privacy Policy](https://agentic-architect.dev/privacy-policy.html)
 - [Affiliate Disclosure](https://agentic-architect.dev/affiliate-disclosure.html)
-- [Free starter download](https://agentic-architect.dev/downloads/agentic-architect-starter.zip): email-gated ZIP on the site (paid kit not included)
+- [Free starter download](https://agentic-architect.dev/downloads/agentic-architect-starter.zip): free ZIP on the site, no signup gate
