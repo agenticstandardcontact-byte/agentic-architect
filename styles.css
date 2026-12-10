@@ -2630,3 +2630,6 @@ p  { margin: 0 0 1em; color: var(--text-dim); max-width: 62ch; }
   .chat-window { height: 320px; padding: 12px; }
 }
 
+/* utility: keep the free-starter CTA spacing out of inline styles (site#63) */
+.cta-spacer-bottom { margin: 0 0 16px; }
+.cta-spacer-top { margin-top: 16px; }
