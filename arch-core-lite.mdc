@@ -11,7 +11,7 @@ alwaysApply: false
 
 > **This is a free single-rule sample from [Agentic Architect](https://agentic-architect.dev/).**
 > It is standalone: not part of the free Starter Guardrails download, and there is nothing to buy.
-> The free starter is three different rules — `result-pattern.mdc`, `di-scoping.mdc`, `ef-core-reads.mdc` — plus a `LEARNING_LOG.md` template: https://agentic-architect.dev/#free-kit-signup
+> The free starter ships nine directory-scoped rules — including `result-pattern.mdc`, `di-scoping.mdc` and `ef-core-reads.mdc` — plus a `LEARNING_LOG.md` template: https://agentic-architect.dev/#free-kit-signup
 
 **Companion workflow:** keep a project `LEARNING_LOG.md` beside your code and tell the agent to re-read it at session start.
 
@@ -96,7 +96,7 @@ A good response from you in this codebase:
 
 A single rule for Cursor's native `.cursor/rules/` system. It has no dependency on anything else in this repository.
 
-The free starter is three different rules (`result-pattern.mdc`, `di-scoping.mdc`, `ef-core-reads.mdc`) plus a `LEARNING_LOG.md` template:
+The free starter ships nine directory-scoped rules (including `result-pattern.mdc`, `di-scoping.mdc` and `ef-core-reads.mdc`) plus a `LEARNING_LOG.md` template:
 
 👉 **https://agentic-architect.dev/#free-kit-signup**
 
