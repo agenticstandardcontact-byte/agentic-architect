@@ -5,8 +5,6 @@ Allow: /
 # Markdown mirrors (blog/*.html.md) are crawlable but carry X-Robots-Tag: noindex.
 # Canonical content is the matching .html URL.
 
-# Paid kit delivery is email/Payhip only
-Disallow: /downloads/agentic-architect-kit.zip
 Disallow: /thank-you-paid.html
 
 Sitemap: https://agentic-architect.dev/sitemap.xml
