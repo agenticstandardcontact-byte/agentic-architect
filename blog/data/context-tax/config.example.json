@@ -2,7 +2,7 @@
   "operator": "op-1",
   "machine_id": "op-workstation",
   "repo_path": "%USERPROFILE%\\context-tax-lab",
-  "repo_commit": "",
+  "repo_commit": "eac22b8f210bd28d99b39ffef32c454b5d6e9ae6",
   "defaults": {
     "cursor_version": "",
     "model": "",
