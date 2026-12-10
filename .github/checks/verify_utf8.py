@@ -88,12 +88,10 @@ def check_file(path: Path, root: Path) -> list[str]:
     raw = path.read_bytes()
     errors: list[str] = []
 
-    if raw.startswith(b"\xef\xbb\xbf") and path.suffix.lower() in {
-        ".html",
-        ".xml",
-        ".js",
-        ".css",
-    }:
+    if raw.startswith(b"\xef\xbb\xbf"):
+        # iter_files only yields suffixes in SUFFIXES, so every file read here
+        # is one this checker is responsible for. A second, narrower set here
+        # is how arch-core-lite.mdc (.mdc) kept its BOM green until #55.
         errors.append("%s: unexpected UTF-8 BOM" % rel)
 
     try:
