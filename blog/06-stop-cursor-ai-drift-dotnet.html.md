@@ -118,7 +118,7 @@ These aren't hypothetical. These are the specific regressions the framework catc
 3. Run the hydrate prompt once — the AI reads your codebase, seeds the Learning Log with existing patterns, and starts tracking from there.
 
 
-## All 9 specialist rules, one £9.00 payment
+## All nine specialist rules, free
 
 
 The full kit ships with all 9 production-tested .mdc rules — the 4 described above plus 5 more covering Result pattern discipline, EF Core performance patterns, MediatR conventions, and more. MIT-licensed. Commit them. Share them with your team. Modify them. They're yours.
@@ -127,9 +127,9 @@ The full kit ships with all 9 production-tested .mdc rules — the 4 described a
 - 9 specialist .mdc rules — directory-scoped, token-efficient
 - Pre-seeded LEARNING_LOG.md template
 - Quickstart PDF — install and hydrate in 60 seconds
-- No subscription — pay once, no recurring charge
+- No subscription, no recurring charge
 - MIT-licensed — no subscription, no cloud lock-in, no vendor dependency
-- 30-day refund — if it doesn't stop the Context Tax, you get your £9 back
+- Free to download — if it doesn't stop the Context Tax, you have lost nothing
 
 
 ## Built for senior .NET engineers, not beginners

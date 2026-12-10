@@ -158,7 +158,7 @@ None of these is exotic. They are the defaults the model falls back to when noth
 The Agentic Architect kit ships with a ready-to-use ef-core-reads.mdc rule. Here's the install flow:
 
 
-1. Download the kit (free 3-rule starter or full 9-rule pack — £9).
+1. Download the starter kit — nine rules, free, no email.
 2. Copy ef-core-reads.mdc into your .cursor/rules/ directory, nested inside a data-access subfolder.
 3. Open any file in your Infrastructure project. Cursor picks up the rule automatically.
 4. Write your next prompt normally. Watch the AI start adding AsNoTracking() without you asking.
