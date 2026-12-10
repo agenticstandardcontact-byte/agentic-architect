@@ -83,7 +83,7 @@ Free download
 
 ### Stop Cursor's 3 most common .NET regressions — free
 
-Get the Agentic Architect Starter Kit: 3 Cursor rules that prevent throw instead of Result<T>, captive DI dependencies, and missing AsNoTracking(). Installs in 3 minutes.
+Get the Agentic Architect Starter Kit: nine directory-scoped Cursor rules that prevent throw instead of Result<T>, captive DI dependencies, and missing AsNoTracking(). Installs in 3 minutes.
 
 Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
 Published: May 21, 2026
