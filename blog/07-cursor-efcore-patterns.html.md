@@ -171,12 +171,12 @@ The ef-core-reads.mdc rule is one of nine in the free starter. Together they cov
 
 
 - result-pattern.mdc — prevents throw inside domain logic, enforces Result throughout the pipeline.
-- di-scoping.mdc — catches captive dependencies, singleton-service-holding-scoped, and the MediatR-injecting-HttpClient anti-pattern.
+- di-scoping.mdc — stops a Scoped service being captured by a Singleton in .NET DI.
 - ef-core-reads.mdc — the database guardrail described above.
 - api-conventions.mdc — enforces consistent controller patterns, status codes, and ProblemDetails responses.
 - arch-core.mdc — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.
 - bug-breaker.mdc — halts Cursor's reactive edit loop: stop, read the learning log, form a hypothesis, deep-trace before the next attempted fix.
-- dotnet-di.mdc — audits the composition root: registrations, constructor graphs and service lifetimes across the whole application.
+- dotnet-di.mdc — audits the composition root: registrations, constructor graphs and service lifetimes, flags captive dependencies where a singleton holds a scoped or transient service, and stops new HttpClient() in a handler in favour of IHttpClientFactory.
 - persistence.mdc — owns the project memory: keeps the architecture log and its Mermaid diagram current as the code changes.
 - xunit-conventions.mdc — naming, fixtures and structure for the .NET test project.
 
