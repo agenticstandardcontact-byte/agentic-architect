@@ -217,7 +217,7 @@ var active = await _context.Users
           <li><strong><code>api-conventions.mdc</code></strong> — enforces consistent controller patterns, status codes, and ProblemDetails responses.</li>
           <li><strong><code>arch-core.mdc</code></strong> — the senior architect persona that sets the house style: SOLID, DRY, fail-fast, and one config the other rules defer to.</li>
           <li><strong><code>bug-breaker.mdc</code></strong> — halts Cursor's reactive edit loop: stop, read the learning log, form a hypothesis, deep-trace before the next attempted fix.</li>
-          <li><strong><code>dotnet-di.mdc</code></strong> — audits the composition root: registrations, constructor graphs and service lifetimes across the whole application.</li>
+          <li><strong><code>dotnet-di.mdc</code></strong> — audits the composition root: registrations, constructor graphs and service lifetimes, flags captive dependencies where a singleton holds a scoped or transient service, and stops <code>new HttpClient()</code> in a handler in favour of <code>IHttpClientFactory</code>.</li>
           <li><strong><code>persistence.mdc</code></strong> — owns the project memory: keeps the architecture log and its Mermaid diagram current as the code changes.</li>
           <li><strong><code>xunit-conventions.mdc</code></strong> — naming, fixtures and structure for the .NET test project.</li>
         </ul>
