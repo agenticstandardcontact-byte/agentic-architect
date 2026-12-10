@@ -11,6 +11,11 @@
       "statusCode": 301
     },
     {
+      "route": "/thank-you-paid.html",
+      "redirect": "/thank-you-free.html",
+      "statusCode": 301
+    },
+    {
       "route": "/blog/*.md",
       "headers": {
         "X-Robots-Tag": "noindex"

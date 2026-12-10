@@ -5,6 +5,4 @@ Allow: /
 # Markdown mirrors (blog/*.html.md) are crawlable but carry X-Robots-Tag: noindex.
 # Canonical content is the matching .html URL.
 
-Disallow: /thank-you-paid.html
-
 Sitemap: https://agentic-architect.dev/sitemap.xml

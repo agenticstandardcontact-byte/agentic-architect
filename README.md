@@ -46,7 +46,7 @@ agentic-architect-starter/
 - **[Free sample: `arch-core-lite.mdc`](arch-core-lite.mdc)** — a single boundary rule, no signup
 - **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same nine rules
 
-The exact file list of the zip is defined in one manifest and the build asserts against it, so the download and this page cannot drift apart. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
+The zip is a checked-in file in this repository, `downloads/agentic-architect-starter.zip`: 18,090 bytes, sha256 `ed32023331fe8fa2e71ffff9be0dc29cdd102d5f0ff99249222b3be96d75c2da`. Its nine `.mdc` rules are byte-identical to `kit/.cursor/rules/` in the engine repository at commit `44e9c27b`. The engine does not regenerate it yet — affiliate-engine#112 makes the build reproduce this exact archive, and until it merges this download is a checked-in artefact, not a build output. If a page or a listing names a rule file that is not in that archive, that page is out of date.
 
 ## What we are building next
 
