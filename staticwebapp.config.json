@@ -25,6 +25,11 @@
     {
       "route": "/404.html",
       "statusCode": 404
+    },
+    {
+      "route": "/LICENSE",
+      "redirect": "/LICENSE.txt",
+      "statusCode": 301
     }
   ],
   "mimeTypes": {

@@ -7,7 +7,7 @@
 ### Cursor rules and build-time guardrails for senior C#/.NET engineers
 
 [![Free starter — three rules, no card](https://img.shields.io/badge/Free_starter-3_rules-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](https://agentic-architect.dev/#free-kit-signup)
-[![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE.txt)
 
 #### 🌐 **[agentic-architect.dev →](https://agentic-architect.dev/)**
 
@@ -47,7 +47,7 @@ Rules are advice: an agent reads them, agrees, and can still ship the same defec
 
 ## Licence
 
-MIT for this repository and the free rule files — see [LICENSE](LICENSE). Guardrails is a separate product with its own terms.
+MIT for this repository and the free rule files — see [LICENSE](LICENSE.txt). Guardrails is a separate product with its own terms.
 
 ## Support
 
