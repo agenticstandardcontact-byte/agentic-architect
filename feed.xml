@@ -18,6 +18,15 @@
 
 
 
+
+    <item>
+      <title>Rule 37: AsSplitQuery for Multiple Collections</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-10</link>
+      <guid isPermaLink="false">daily-rule-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Including two or more collection navigations in one query produces a cartesian explosion: every combination of rows comes back over the wire. Use AsSplitQuery for those queries, or set split queries as the default and opt specific queries back into a single query. EF Core even logs a warning for this; tell Cursor to treat that warning as a bug.</description>
+    </item>
+
     <item>
       <title>Rule 36: Project Read Models with Select</title>
       <link>https://agentic-architect.dev/blog/#2026-12-08</link>
