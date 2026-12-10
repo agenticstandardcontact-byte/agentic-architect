@@ -360,8 +360,6 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---------- Shared site nav (links + CTAs + hamburger) ---------- */
-  const STRIPE_BUY =
-    'https://payhip.com/b/98aSq?utm_source=site&utm_medium=nav_buy&utm_campaign=paid_kit';
 
   const BRAND_MARK =
     '<span class="brand-mono" aria-hidden="true">' +
@@ -437,13 +435,11 @@
       `<nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
         ${links}
         <div class="nav-menu-ctas">
-          <a href="${ctx.freeKitHref}" class="btn btn-ghost btn-sm">Get the free kit</a>
-          <a href="${STRIPE_BUY}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Buy now</a>
+          <a href="${ctx.freeKitHref}" class="btn btn-primary btn-sm">Get the free starter</a>
         </div>
       </nav>` +
       `<div class="nav-ctas">
-        <a href="${ctx.freeKitHref}" class="btn btn-ghost btn-sm nav-cta-free">Get the free kit</a>
-        <a href="${STRIPE_BUY}" class="btn btn-primary btn-sm nav-cta-buy" target="_blank" rel="noopener">Buy now</a>
+        <a href="${ctx.freeKitHref}" class="btn btn-primary btn-sm nav-cta-free">Get the free starter</a>
       </div>` +
       '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">' +
       '<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>';

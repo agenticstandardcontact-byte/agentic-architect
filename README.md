@@ -6,7 +6,7 @@
 
 ### Cursor rules and build-time guardrails for senior C#/.NET engineers
 
-[![Free starter — three rules, no card](https://img.shields.io/badge/Free_starter-3_rules-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](https://agentic-architect.dev/#free-kit-signup)
+[![Free starter — nine rules, no card](https://img.shields.io/badge/Free_starter-9_rules-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](https://agentic-architect.dev/#free-kit-signup)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE.txt)
 
 #### 🌐 **[agentic-architect.dev →](https://agentic-architect.dev/)**
@@ -21,21 +21,30 @@ The source of [agentic-architect.dev](https://agentic-architect.dev/): a static 
 
 ## The free starter
 
-Three Cursor rules and a learning-log template. Free, no card:
+Nine Cursor rules, a learning-log template, an ADR template with three worked examples, and the hydrate prompt. Free, no card:
 
 ```
 agentic-architect-starter/
-├── rules/
-│   ├── result-pattern.mdc     # business failures return Result, not exceptions
-│   ├── di-scoping.mdc         # no Scoped service captured by a Singleton
-│   └── ef-core-reads.mdc      # AsNoTracking and projection on read-only queries
+├── .cursor/rules/             # nine directory-scoped .mdc rules
+│   ├── api-conventions.mdc
+│   ├── arch-core.mdc
+│   ├── bug-breaker.mdc
+│   ├── di-scoping.mdc
+│   ├── dotnet-di.mdc
+│   ├── ef-core-reads.mdc
+│   ├── persistence.mdc
+│   ├── result-pattern.mdc
+│   └── xunit-conventions.mdc
 ├── LEARNING_LOG.md            # one-line ADRs the agent re-reads each session
-└── QUICKSTART-FREE.md         # setup, about three minutes
+├── QUICKSTART.md              # setup, about three minutes
+├── prompts/hydrate-learning-log.md
+├── templates/                 # LEARNING_LOG.md, ADR-template.md, 3 worked ADR examples
+└── LICENSE                    # MIT
 ```
 
-- **[Download the starter zip](downloads/agentic-architect-starter.zip)** — five files, nothing else in the archive
+- **[Download the starter zip](https://agentic-architect.dev/downloads/agentic-architect-starter.zip)** — 17 files, nothing else in the archive
 - **[Free sample: `arch-core-lite.mdc`](arch-core-lite.mdc)** — a single boundary rule, no signup
-- **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same three rules with the email signup
+- **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same nine rules
 
 The exact file list of the zip is defined in one manifest and the build asserts against it, so the download and this page cannot drift apart. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
 
