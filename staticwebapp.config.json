@@ -25,12 +25,6 @@
     {
       "route": "/404.html",
       "statusCode": 404
-    },
-    {
-      "route": "/LICENSE",
-      "headers": {
-        "Content-Type": "text/plain; charset=utf-8"
-      }
     }
   ],
   "mimeTypes": {
@@ -38,6 +32,7 @@
     ".xml": "application/xml",
     ".md": "text/markdown",
     ".mdc": "text/plain",
+    "LICENSE": "text/plain; charset=utf-8",
     ".zip": "application/zip"
   },
   "responseOverrides": {
