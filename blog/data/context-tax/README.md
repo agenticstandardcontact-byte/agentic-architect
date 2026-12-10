@@ -128,9 +128,11 @@ discarded, discard_reason, notes
 ## What is deliberately not measured
 
 Token counts and cost per session. Cursor does not expose them to us, so any
-figure would be invented. The kit arm is reproducible only for kit buyers,
-because the paid `.mdc` rules stay private; the plain arm is reproducible by
-anyone. The harness records the kit commit hash and never the rule text.
+figure would be invented. Both arms are reproducible by anyone: the plain arm
+from the pinned lab repository, and the kit arm from the same nine `.mdc`
+rules, which ship free with no email gate in
+`downloads/agentic-architect-starter.zip`. The harness records the kit commit
+hash and never the rule text.
 
 ## Licence and reuse
 
