@@ -25,6 +25,12 @@
     {
       "route": "/404.html",
       "statusCode": 404
+    },
+    {
+      "route": "/LICENSE",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      }
     }
   ],
   "mimeTypes": {
