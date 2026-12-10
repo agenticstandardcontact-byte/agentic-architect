@@ -154,7 +154,7 @@
         <h2>What the rules actually prevent (real drift examples)</h2>
         <p>These aren't hypothetical. These are the specific regressions the framework catches that raw Cursor will happily generate.</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>The Drift</th><th>What Cursor Does</th><th>What the Rules Do</th></tr></thead>
           <tbody>
           <tr><td>throw instead of Result<T></td><td>Cursor defaults to try/catch/throw in controllers — ignores your Result<T> convention set 6 months ago</td><td>arch-core.mdc blocks throw in controllers. dotnet-di.mdc requires Result<T> through your pipeline.</td></tr>

@@ -153,7 +153,7 @@
         <h2>The anatomy of an .mdc rule</h2>
         <p>A project rule is an <code>.mdc</code> file (name it anything) with YAML frontmatter. The extension matters: a plain <code>.md</code> file in <code>.cursor/rules/</code> is ignored by the rules system because it has no frontmatter. Three fields decide when the rule is included:</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Rule type</th><th>Frontmatter</th><th>When it's included</th></tr></thead>
           <tbody>
           <tr><td>Always Apply</td><td><code>alwaysApply: true</code></td><td>Every chat session; globs and description are ignored</td></tr>
@@ -178,7 +178,7 @@ alwaysApply: false
         <h2>A rule layout for a layered .NET solution</h2>
         <p>For .NET you want separate rules for DI lifetimes, <code>Result&lt;T&gt;</code> discipline, EF reads and layer boundaries. One monolithic "be a good architect" rule does not survive a real MediatR pipeline, and an always-on 400-line rule costs tokens on every prompt while burying the instruction that matters. A layout that maps onto Clean Architecture. The table is an example you write yourself — the filenames are yours to choose — and nine rules ship free in the starter (<code>api-conventions.mdc</code>, <code>arch-core.mdc</code>, <code>bug-breaker.mdc</code>, <code>di-scoping.mdc</code>, <code>dotnet-di.mdc</code>, <code>ef-core-reads.mdc</code>, <code>persistence.mdc</code>, <code>result-pattern.mdc</code> and <code>xunit-conventions.mdc</code>):</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Rule</th><th>Type</th><th>Scope</th><th>What it enforces</th></tr></thead>
           <tbody>
           <tr><td><code>boundaries.mdc</code></td><td>Always Apply</td><td>everything</td><td>Layer boundaries, build/test expectations, where the decision log lives. Keep it short.</td></tr>
