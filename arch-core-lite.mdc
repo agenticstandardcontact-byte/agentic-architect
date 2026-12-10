@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Agentic Architect — arch-core-lite. A free single boundary rule for Cursor on C#/.NET: layer boundaries, anti-Big-Ball-of-Mud heuristics, and a pause-and-ask protocol when context is missing. Standalone sample; the free starter (three rules plus a LEARNING_LOG template) is at https://agentic-architect.dev/#free-kit-signup"
 globs:
   - "**/*.cs"
