@@ -121,7 +121,7 @@ These aren't hypothetical. These are the specific regressions the framework catc
 ## All nine specialist rules, free
 
 
-The full kit ships with all 9 production-tested .mdc rules — the 4 described above plus 5 more covering Result pattern discipline, EF Core performance patterns, MediatR conventions, and more. MIT-licensed. Commit them. Share them with your team. Modify them. They're yours.
+The free starter ships all 9 production-tested .mdc rules — the 4 described above plus 5 more covering Result pattern discipline, EF Core performance patterns, MediatR conventions, and more. MIT-licensed. Commit them. Share them with your team. Modify them. They're yours.
 
 
 - 9 specialist .mdc rules — directory-scoped, token-efficient

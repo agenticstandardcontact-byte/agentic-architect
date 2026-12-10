@@ -167,7 +167,7 @@ The Agentic Architect kit ships with a ready-to-use ef-core-reads.mdc rule. Here
 ## Beyond EF Core: the complete database safety net
 
 
-The ef-core-reads.mdc rule is one of nine in the full kit. Together they form a complete Cursor persistence framework for .NET:
+The ef-core-reads.mdc rule is one of nine in the free starter. Together they form a complete Cursor persistence framework for .NET:
 
 
 - result-pattern.mdc — prevents throw inside domain logic, enforces Result throughout the pipeline.
