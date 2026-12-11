@@ -19,6 +19,15 @@
 
 
 
+
+    <item>
+      <title>Rule 38: ExecuteUpdate and ExecuteDelete for Bulk Writes</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-11</link>
+      <guid isPermaLink="false">daily-rule-2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+      <description>To archive ten thousand rows, don't load them, mutate them and call SaveChanges. ExecuteUpdateAsync and ExecuteDeleteAsync (EF Core 7+) issue a single SQL statement. Know the trade-off: they bypass the change tracker and SaveChanges interceptors, and already-loaded entities aren't refreshed, so audit and domain-event logic must be handled explicitly.</description>
+    </item>
+
     <item>
       <title>Rule 37: AsSplitQuery for Multiple Collections</title>
       <link>https://agentic-architect.dev/blog/#2026-12-10</link>
