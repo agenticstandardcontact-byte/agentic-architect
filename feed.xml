@@ -20,6 +20,15 @@
 
 
 
+
+    <item>
+      <title>Rule 39: Concurrency Tokens on Contended Rows</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-12</link>
+      <guid isPermaLink="false">daily-rule-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Two users editing the same order means the last writer silently wins. Add a concurrency token (a rowversion column via [Timestamp] on SQL Server, or the provider's equivalent) to aggregates that are edited concurrently, catch DbUpdateConcurrencyException, and return 409 Conflict. Cursor never adds optimistic concurrency unless a rule asks for it.</description>
+    </item>
+
     <item>
       <title>Rule 38: ExecuteUpdate and ExecuteDelete for Bulk Writes</title>
       <link>https://agentic-architect.dev/blog/#2026-12-11</link>

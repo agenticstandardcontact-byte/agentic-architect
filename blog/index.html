@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-12" data-date="2026-12-12">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-12">December 12, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 39: Concurrency Tokens on Contended Rows</h2>
+              <p>Two users editing the same order means the last writer silently wins. Add a concurrency token (a rowversion column via [Timestamp] on SQL Server, or the provider's equivalent) to aggregates that are edited concurrently, catch DbUpdateConcurrencyException, and return 409 Conflict. Cursor never adds optimistic concurrency unless a rule asks for it.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-11" data-date="2026-12-11">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">
