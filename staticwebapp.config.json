@@ -35,7 +35,7 @@
   "mimeTypes": {
     ".csv": "text/csv; charset=utf-8",
     ".xml": "application/xml",
-    ".md": "text/markdown",
+    ".md": "text/markdown; charset=utf-8",
     ".mdc": "text/plain",
     ".zip": "application/zip"
   },
