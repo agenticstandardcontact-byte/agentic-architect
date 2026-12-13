@@ -10,7 +10,7 @@ Your Cursor session starts. You type your first prompt. The AI confidently sugge
 The Context Tax is the fifteen minutes you spend re-explaining your codebase to Cursor at the start of every session. You describe your DI conventions, your Clean Architecture layers, your EF Core patterns, your Result pipeline. Cursor nods along. You build a feature. Session ends. Next morning? Back to square one.
 
 
-Multiply that by 250 working days and you're losing 62 hours a year — nearly two full working weeks — just re-establishing context. At a senior contractor rate of £75/hr, that's £4,650 of lost time. Per developer.
+Multiply that by 250 working days and you're losing 62.5 hours a year — nearly eight full working days — just re-establishing context. At a senior contractor rate of £75/hr, that's £4,687.50 of lost time. Per developer.
 
 
 ## Why Cursor's built-in rules aren't enough
