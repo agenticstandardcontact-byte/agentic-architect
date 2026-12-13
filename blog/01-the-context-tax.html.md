@@ -1,5 +1,7 @@
 # The Context Tax: Why every Cursor session costs you 15 minutes
 
+Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 18 May 2026.
+
 There's a hidden cost senior engineers pay every morning when they open Cursor. It compounds quietly, it doesn't show up on any dashboard, and at a typical senior billing rate it's worth thousands of pounds a year. I call it the Context Tax. Below: why it happens, what it costs, and the four-rule setup I use to cut it down.
 
 

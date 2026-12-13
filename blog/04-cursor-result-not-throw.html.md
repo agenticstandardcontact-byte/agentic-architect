@@ -1,5 +1,7 @@
 # Teach Cursor Result<T> instead of throwing
 
+Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 21 May 2026.
+
 If your team already models failures as Result<T>, ErrorOr<T>, or railway-style responses, Cursor will still reach for throw and null on the next prompt. That is not malice, it is training bias. Here is why it happens, what it costs, and how scoped rules teach the AI to match the error model you already paid for.
 
 
