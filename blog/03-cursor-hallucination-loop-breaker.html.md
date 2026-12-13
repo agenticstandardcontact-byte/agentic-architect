@@ -1,5 +1,7 @@
 # Seven words that stop Cursor hallucination loops
 
+Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 20 May 2026.
+
 You have seen this spiral: the AI invents an API that does not exist, you correct it, it apologises and invents a different wrong API, you correct it again, and twenty minutes later you are debugging the assistant instead of your code. The fix is not a longer system prompt. It is a hard stop, seven words. And optionally a rule that enforces the same behaviour before you have to type them.
 
 

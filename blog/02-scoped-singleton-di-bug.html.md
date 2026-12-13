@@ -1,5 +1,7 @@
 # The Scoped?Singleton DI bug your AI just suggested (and how to catch it)
 
+Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 19 May 2026.
+
 Of all the bugs that ship to production silently, the captured-dependency lifetime bug is one of the most expensive. It compiles. It passes your tests. It runs fine in dev. Then in production, under load, it starts corrupting data across requests. And AI assistants suggest it constantly. I'll walk through why, and the one Cursor rule that catches it before merge.
 
 
