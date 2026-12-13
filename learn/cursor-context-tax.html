@@ -40,7 +40,7 @@
     "headline": "Cursor Forgets Your Architecture Every Session — Here's How to Stop It",
     "description": "Why Cursor (and every other chat-based AI assistant) loses your project context between sessions, and the directory-scoped persistence pattern that fixes it.",
     "datePublished": "2026-05-22T22:00:00Z",
-    "dateModified": "2026-11-27T22:00:00Z",
+    "dateModified": "2026-12-13T17:29:00Z",
     "author": { "@type": "Organization", "name": "Agentic Architect" },
     "publisher": {
       "@type": "Organization",
@@ -90,9 +90,9 @@
         </div>
 
         <h1>Cursor forgets your architecture every session. Here's how to stop it.</h1>
-        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 27 November 2026.</p>
+        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 13 December 2026.</p>
 
-        <p class="post-lede">If you open Cursor, ask for a new feature, and immediately watch the AI suggest patterns you explicitly rejected last week, you are paying the Context Tax. It happens because chat-based AI assistants have no persistent memory of your project — only the current chat and whatever it picked up from the active file. On a senior salary that's ~15 minutes lost per session, ~62 hours per year, ~£4,650 of senior time. Here is the short answer, why it happens, and the persistence pattern that ends the ritual.</p>
+        <p class="post-lede">If you open Cursor, ask for a new feature, and immediately watch the AI suggest patterns you explicitly rejected last week, you are paying the Context Tax. It happens because chat-based AI assistants have no persistent memory of your project — only the current chat and whatever it picked up from the active file. At a UK senior dev billing rate of around £75/hour, 15 minutes of re-explaining per working day across ~250 working days is ~62.5 hours and ~£4,687.50 of senior time a year. Here is the short answer, why it happens, and the persistence pattern that ends the ritual.</p>
 
         <h2>The short answer</h2>
         <p>Cursor only remembers what is in (1) the open chat, (2) the active file, and (3) any rule files you have committed to <code>.cursor/rules/</code>. It does not remember decisions, conventions, or yesterday's discussion. The fix is to externalise the decisions into <strong>directory-scoped <code>.mdc</code> rules</strong> and a single committed <strong><code>LEARNING_LOG.md</code></strong> — both of which Cursor loads automatically for the directories they apply to.</p>
@@ -111,17 +111,17 @@
         <p>That triple gives Cursor the closest thing to long-term memory you can build today, without waiting for any vendor feature.</p>
 
         <h2>The fix in 60 seconds</h2>
-        <p>Drop one rule file in <code>.cursor/rules/</code>. The free <code>arch-core-lite.mdc</code> (linked below) is the boundary guardian — it activates whenever Cursor edits anything in your project and refuses cross-layer violations. The morning re-explanation ritual stops the same day you commit it. A scoped set layers on top: DI auditor, hallucination circuit-breaker, the Learning Log engine.</p>
+        <p>Drop one rule file in <code>.cursor/rules/</code>. The free <code>arch-core-lite.mdc</code> (linked below) is a boundary-guardian sample — a single drop-in Cursor rule that refuses cross-layer violations on C# files. A scoped set layers on top: DI auditor, hallucination circuit-breaker, the Learning Log engine.</p>
 
         <h2>Want the full picture?</h2>
         <p>The long-form essay walks through the maths of the Context Tax, the four-rule architecture, and why this is a persistence problem, not a Cursor problem.</p>
-        <p><a href="../blog/01-the-context-tax.html">&rarr; Read: The Context Tax — why every Cursor session costs you 15 minutes</a></p>
+        <p><a href="../blog/01-the-context-tax.html">&rarr; Read: The Context Tax — the 15 minutes a day you lose to re-explaining</a></p>
 
         <hr class="post-divider" />
 
         <div class="post-cta">
           <h2>Try the boundary rule for free</h2>
-          <p>The <code>arch-core-lite.mdc</code> rule — drop it in <code>.cursor/rules/</code> today and your AI starts refusing the cross-layer suggestions it shipped yesterday. No signup, no email.</p>
+          <p>The <code>arch-core-lite.mdc</code> rule is a free boundary-guardian sample — a single drop-in Cursor rule that refuses cross-layer violations on C# files. No signup, no email.</p>
           <a class="btn btn-primary btn-lg" href="https://agentic-architect.dev/arch-core-lite.mdc?utm_source=site&utm_medium=learn_page&utm_campaign=free_sample" target="_blank" rel="noopener">Download arch-core-lite.mdc &rarr;</a>
         </div>
 
