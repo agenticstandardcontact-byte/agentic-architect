@@ -5,8 +5,8 @@ post 13, "The context tax, measured: method and harness".
 
 **Status: harness published, pre-registration pending approval, no results yet.**
 This directory is the public home of the dataset. Until
-`preregistration.md` is committed, nothing here is a pre-registered method and
-no number from a session may be published.
+`preregistration.md` is published here, this directory carries no
+pre-registered method and no number from a session may be published.
 
 - Claim under test: post 01 says "every Cursor session costs you 15 minutes".
   That figure has never been measured. This pilot measures our own sessions,
@@ -18,7 +18,7 @@ no number from a session may be published.
 
 | Path | What it is |
 |---|---|
-| `preregistration.md` | Method frozen before session 1 (Marketing drafts, tech lead approves). **Not yet committed.** |
+| `preregistration.md` | Method frozen before session 1 (Marketing drafts, tech lead approves). Held privately pending the publication decision and not served on this page yet; the lab commit it pins is recorded in `config.example.json`. |
 | `tasks.md` | The pre-registered task list, generated from `tasks.json`. |
 | `tasks.json` | Machine-readable task list: prompt, done criteria, in-scope paths, verify command. |
 | `order.json` | The pre-registered run order: one plain and one kit slot per task, randomised ABAB, seed recorded. |
@@ -34,7 +34,8 @@ fails if they drift from their source.
 Prerequisites, once per machine:
 
 1. Python 3.9+ and git on PATH.
-2. The benchmark repo cloned, at the commit pinned in `config.json`.
+2. The benchmark repo `agenticstandardcontact-byte/context-tax-lab` (public, MIT)
+   cloned, at the commit pinned in `config.json`.
 3. `config.json` copied from `config.example.json` with `operator`, `machine_id`
    and `repo_path` filled in. That is the only setup step.
 
