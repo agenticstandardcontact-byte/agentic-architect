@@ -159,7 +159,7 @@
         <p>For everyday software work, the distinction rarely matters: you will be using Fable. The one place you might notice it is security-adjacent work, where Fable's safeguards block most cybersecurity tasks. More on what Cursor does when that happens below.</p>
         <h2>The facts at a glance</h2>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th></th><th>Claude Fable 5.2</th></tr></thead>
           <tbody>
           <tr><td>Released</td><td>9 November 2026 (Mythos 5.2 the same day)</td></tr>
@@ -184,7 +184,7 @@
         <h2>The Artificial Analysis index, and why effort is the real price dial</h2>
         <p>The independent number people search for is the <strong>Artificial Analysis Intelligence Index</strong>. Fable 5.2 at max effort scores <strong>65</strong>, first on the leaderboard as of late November 2026. But the index also shows what each effort level costs per task, and that's the table worth pinning above your desk:</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Fable 5.2 effort</th><th>AA Intelligence Index</th><th>Cost per index task</th><th>Reading</th></tr></thead>
           <tbody>
           <tr><td>Low</td><td>54</td><td>$3.10</td><td>Cheap, still competitive with mid-tier frontier models</td></tr>
@@ -200,7 +200,7 @@
         <h2>What a real agent run costs: the arithmetic</h2>
         <p>Per-token prices are abstract until you run the numbers on a session shape you recognise. Take a medium-sized .NET task: the agent reads a handful of handlers, a DbContext configuration and a test project, then iterates for about 20 turns. Assume each turn re-sends roughly 50K tokens of context (1M input tokens in total) and the model writes 80K output tokens across the session, including its thinking. This is illustrative arithmetic, not a measurement:</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Scenario</th><th>Input cost</th><th>Output cost</th><th>Total</th></tr></thead>
           <tbody>
           <tr><td>No prompt caching</td><td>1M x $8 = $8.00</td><td>80K x $40 = $3.20</td><td><strong>$11.20</strong></td></tr>
@@ -213,7 +213,7 @@
         <h2>When Fable 5.2 earns its place over Opus 5.5 on .NET work</h2>
         <p>Anthropic's own advice is to start most coding with <strong>Claude Opus 5.5</strong>, its "strongest daily driver", and move up to Fable for the most ambitious, open-ended work. Cursor puts Fable 5.2's per-token rates at roughly twice Opus 5.5's. That framing maps well onto a senior .NET workload:</p>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Task</th><th>Reach for</th><th>Why</th></tr></thead>
           <tbody>
           <tr><td>New endpoint, handler, validator and tests following existing patterns</td><td>Opus 5.5 or Sonnet 5.5</td><td>Pattern-following work; Fable's extra judgment is wasted</td></tr>

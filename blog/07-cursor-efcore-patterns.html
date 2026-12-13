@@ -189,7 +189,7 @@ var active = await _context.Users
         <p>When active, the rule inserts itself into Cursor's context window as a system-level constraint. The AI treats it like a non-negotiable instruction — the same way it treats 'don't generate Python in a .cs file.' Because the rule is re-attached whenever a data-access file is in context, you're no longer relying on the model remembering yesterday's correction.</p>
         <h2>What changes once the EF Core rule is loaded</h2>
         <div class="post-table-wrap">
-        <table class="post-table">
+        <table class="post-table post-table--prose">
           <thead><tr><th>Pattern</th><th>Ungoverned AI output</th><th>With the rule in context</th></tr></thead>
           <tbody>
           <tr><td>Read-only queries</td><td>Tracked entities returned to the API layer</td><td><code>AsNoTracking()</code> or a <code>Select</code> projection to a DTO</td></tr>
