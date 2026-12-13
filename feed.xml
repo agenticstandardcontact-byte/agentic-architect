@@ -21,6 +21,15 @@
 
 
 
+
+    <item>
+      <title>Rule 40: No Database.Migrate() at Startup in Production</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-13</link>
+      <guid isPermaLink="false">daily-rule-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Applying migrations from Program.cs looks convenient until two instances start at once and race, or the app's runtime account needs DDL rights it should never have. Deploy schema changes as a pipeline step instead, using an idempotent script from dotnet ef migrations script --idempotent or a migration bundle. Keep Migrate() for local development only.</description>
+    </item>
+
     <item>
       <title>Rule 39: Concurrency Tokens on Contended Rows</title>
       <link>https://agentic-architect.dev/blog/#2026-12-12</link>

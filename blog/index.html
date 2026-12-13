@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-13" data-date="2026-12-13">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-13">December 13, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 40: No Database.Migrate() at Startup in Production</h2>
+              <p>Applying migrations from Program.cs looks convenient until two instances start at once and race, or the app's runtime account needs DDL rights it should never have. Deploy schema changes as a pipeline step instead, using an idempotent script from dotnet ef migrations script --idempotent or a migration bundle. Keep Migrate() for local development only.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-12" data-date="2026-12-12">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">
