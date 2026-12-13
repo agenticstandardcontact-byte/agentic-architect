@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://agentic-architect.dev/blog/06-stop-cursor-ai-drift-dotnet.html" />
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-05-30T08:00:00Z" />
-  <meta property="article:modified_time" content="2026-11-27T22:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-13T18:14:00Z" />
   <meta property="article:author" content="Agentic Architect" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
@@ -42,7 +42,7 @@
     "@type": "BlogPosting",
     "headline": "How to stop Cursor AI forgetting your .NET architecture and project rules",
     "datePublished": "2026-05-30T08:00:00Z",
-    "dateModified": "2026-11-27T22:00:00Z",
+    "dateModified": "2026-12-13T18:14:00Z",
     "author": {
         "@type": "Organization",
         "name": "Agentic Architect"
@@ -105,12 +105,12 @@
         </div>
 
         <h1>How to stop Cursor AI <em>forgetting</em> your .NET architecture and project rules</h1>
-        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 27 November 2026.</p>
+        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 13 December 2026.</p>
         <p class="post-lede">Your Cursor session starts. You type your first prompt. The AI confidently suggests instantiating <code>HttpClient</code> inside your repository — the exact anti-pattern you banned six months ago. You sigh, type 'actually we use typed HttpClients registered via DI,' and burn 15 minutes re-teaching an AI that was supposed to <em>help</em> you. This is the Context Tax. Every .NET developer using Cursor pays it. Here's how to stop.</p>
 
         <h2>The Context Tax: what it costs you every morning</h2>
         <p>The Context Tax is the fifteen minutes you spend <strong>re-explaining your codebase to Cursor</strong> at the start of every session. You describe your DI conventions, your Clean Architecture layers, your EF Core patterns, your Result<T> pipeline. Cursor nods along. You build a feature. Session ends. Next morning? Back to square one.</p>
-        <p>Multiply that by 250 working days and you're losing <strong>62 hours a year</strong> — nearly two full working weeks — just re-establishing context. At a senior contractor rate of £75/hr, that's £4,650 of lost time. Per developer.</p>
+        <p>Multiply that by 250 working days and you're losing <strong>62.5 hours a year</strong> — nearly eight full working days — just re-establishing context. At a senior contractor rate of £75/hr, that's £4,687.50 of lost time. Per developer.</p>
         <h2>Why Cursor's built-in rules aren't enough</h2>
         <p>Cursor supports a <code>.cursor/rules/</code> directory. You can drop <code>.mdc</code> files in there and the AI reads them. So why doesn't that solve the problem?</p>
         <h3>1. Monolithic rules dump tokens, not context</h3>
