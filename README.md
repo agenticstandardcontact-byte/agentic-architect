@@ -21,7 +21,7 @@ The source of [agentic-architect.dev](https://agentic-architect.dev/): a static 
 
 ## The free starter
 
-Nine Cursor rules, a learning-log template, an ADR template with three worked examples, and the hydrate prompt. Free, no card:
+Nine Cursor rules, a learning-log template, an ADR template with three worked examples, the hydrate prompt and the QUICKSTART, under the MIT licence. Free, no card:
 
 ```
 agentic-architect-starter/
@@ -35,7 +35,6 @@ agentic-architect-starter/
 │   ├── persistence.mdc
 │   ├── result-pattern.mdc
 │   └── xunit-conventions.mdc
-├── LEARNING_LOG.md            # one-line ADRs the agent re-reads each session
 ├── QUICKSTART.md              # setup, about three minutes
 ├── prompts/hydrate-learning-log.md
 ├── templates/                 # LEARNING_LOG.md, ADR-template.md, 3 worked ADR examples
@@ -47,6 +46,14 @@ agentic-architect-starter/
 - **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same nine rules
 
 The exact file list of the zip is defined in one manifest, and the build reproduces the shipped archive: 18,090 B, sha256 `ed32023331fe…`. Two builds from the engine repository at `1c2960a7` produced it byte for byte, so the download and this page cannot drift apart. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
+
+### Tiers
+
+| Tier | Who it is for | Status |
+|---|---|---|
+| **Free** | the archive above; personal and commercial use; no support and no update promise | download now |
+| **Solo** | one developer, one product; the paid guardrail rules and the pinned config set; 12 months of updates | not on sale yet |
+| **Team** | up to 10 developers, unlimited internal products; otherwise identical to Solo | not on sale yet |
 
 ## What we are building next
 
