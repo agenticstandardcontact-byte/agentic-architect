@@ -4,14 +4,14 @@
 
 Important notes:
 
-- Product: free starter kit - 9 `.mdc` rules, templates, hydrate prompt, MIT license. No account and no email address required.
+- Product: free starter download — 9 `.mdc` rules, templates, hydrate prompt, MIT license. No purchase, no checkout.
 - Free sample: `arch-core-lite.mdc` on the site (no email required).
 - Audience: production .NET (Clean Architecture, MediatR, Result, EF Core).
 - Hardware pages are editorial comparisons with no affiliate links; prices are not stated on-site.
 
 ## Start here
 
-- [Homepage](https://agentic-architect.dev/): product overview, what is free, FAQ
+- [Homepage](https://agentic-architect.dev/): product overview and FAQ
 - [Cursor rules for .NET (learn hub)](https://agentic-architect.dev/learn/cursor-rules-dotnet.html): .mdc rule types, AGENTS.md, migrating .cursorrules
 - [Free arch-core-lite.mdc](https://agentic-architect.dev/arch-core-lite.mdc): layer-boundary rule sample
 - [RSS feed](https://agentic-architect.dev/feed.xml): daily rules and new essays
@@ -30,6 +30,7 @@ Important notes:
 - [Claude Fable 5.2 for coding](https://agentic-architect.dev/blog/10-claude-fable-5-2-for-coding.html.md): pricing, effort levels, AA index, Cursor setup
 - [Cursor for C# and .NET](https://agentic-architect.dev/blog/11-cursor-csharp-dotnet-setup.html.md): C# extensions, netcoredbg debugging, Unity
 - [Cursor + your database schema](https://agentic-architect.dev/blog/12-cursor-database-schema-efcore.html.md): EF Core schema digest, scoped rules, drift test
+- [The context tax, measured: the dataset](https://agentic-architect.dev/blog/data/context-tax/): the public dataset behind the context-tax benchmark - 17 files, 10 pre-registered .NET tasks, a frozen 29-column session schema and the harness that runs it
 
 ## Hardware (local LLM / mini PC picks)
 
@@ -44,4 +45,4 @@ Important notes:
 - Essay markdown mirrors (`blog/*.html.md`) are served with an `X-Robots-Tag: noindex` header (crawlable, not indexed); fetch them directly for agent ingestion. Canonical HTML lives at the matching `.html` URL.
 - [Privacy Policy](https://agentic-architect.dev/privacy-policy.html)
 - [Affiliate Disclosure](https://agentic-architect.dev/affiliate-disclosure.html)
-- [Free starter download](https://agentic-architect.dev/downloads/agentic-architect-starter.zip): free ZIP on the site, no signup gate
+- [Free starter download](https://agentic-architect.dev/downloads/agentic-architect-starter.zip): 17 files, 9 Cursor rules, MIT licensed, no email gate
