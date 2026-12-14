@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The context tax, measured: the dataset - Agentic Architect</title>
+  <meta name="description" content="The public dataset behind the context-tax benchmark: 17 files, 10 pre-registered .NET tasks, a frozen 29-column session schema and the harness that runs it.">
+  <link rel="canonical" href="https://agentic-architect.dev/blog/data/context-tax/">
+  <meta property="og:title" content="The context tax, measured: the dataset - Agentic Architect">
+  <meta property="og:description" content="The public dataset behind the context-tax benchmark: 17 files, 10 pre-registered .NET tasks, a frozen 29-column session schema and the harness that runs it.">
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg?v=3">
+  <meta property="og:url" content="https://agentic-architect.dev/blog/data/context-tax/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The context tax, measured: the dataset - Agentic Architect">
+  <meta name="twitter:description" content="The public dataset behind the context-tax benchmark: 17 files, 10 pre-registered .NET tasks, a frozen 29-column session schema and the harness that runs it.">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../trust.css">
+  <style>
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .trust-page pre.example-pre { overflow-x: auto; }
+    .schema-cols { font-size: 0.82rem; line-height: 1.7; overflow-x: auto; }
+    /* Fixed layout so a long path or a 64-character hash wraps instead of
+       forcing the page wider than the phone it is read on. Measured at 360,
+       375, 500, 768 and 1280: see the widths in the PR body. */
+    .trust-table { table-layout: fixed; }
+    .trust-table th, .trust-table td { overflow-wrap: anywhere; }
+    .trust-table code { overflow-wrap: anywhere; }
+    .files-table th:nth-child(1), .files-table td:nth-child(1) { width: 44%; }
+    .files-table th:nth-child(2), .files-table td:nth-child(2) { width: 10%; }
+    .files-table th:nth-child(3), .files-table td:nth-child(3) { width: 46%; }
+    .defs-table th:nth-child(1), .defs-table td:nth-child(1) { width: 26%; }
+    .fig-table th:nth-child(1), .fig-table td:nth-child(1) { width: 30%; }
+    .fig-table th:nth-child(2), .fig-table td:nth-child(2) { width: 28%; }
+    .fig-table code { word-break: normal; font-size: 0.78rem; }
+    .fig-table td.num { white-space: normal; }
+    @media (max-width: 540px) {
+      .trust-table { font-size: 0.84rem; }
+      /* At <=540 a fixed column narrower than the longest token inside it can
+         only break that token mid-word, so each table keeps the width its own
+         content needs and scrolls inside this box instead. Measured content
+         widths: 36-character file path 277px, 31-character column name 225px,
+         64-character digest 465px. */
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .table-scroll > .trust-table { table-layout: fixed; }
+      .table-scroll > .files-table { min-width: 760px; }
+      .table-scroll > .defs-table { min-width: 700px; }
+      .table-scroll > .fig-table { min-width: 1000px; }
+      .trust-table th, .trust-table td, .trust-table code { overflow-wrap: normal; word-break: normal; }
+      .files-table th:nth-child(1), .files-table td:nth-child(1) { width: 44%; }
+      .files-table th:nth-child(2), .files-table td:nth-child(2) { width: 10%; }
+      .files-table th:nth-child(3), .files-table td:nth-child(3) { width: 46%; }
+      .defs-table th:nth-child(1), .defs-table td:nth-child(1) { width: 36%; }
+      .defs-table th:nth-child(2), .defs-table td:nth-child(2) { width: 64%; }
+      .fig-table th:nth-child(1), .fig-table td:nth-child(1) { width: 24%; }
+      .fig-table th:nth-child(2), .fig-table td:nth-child(2) { width: 48%; }
+      .fig-table th:nth-child(3), .fig-table td:nth-child(3) { width: 28%; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Context tax benchmark dataset",
+    "description": "Timed sessions, a pre-registered task list, a frozen 29-column schema and the harness that turns the raw CSV into a summary, for a pilot measuring the time spent re-establishing context in Cursor on .NET tasks.",
+    "url": "https://agentic-architect.dev/blog/data/context-tax/",
+    "version": "1",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": { "@type": "Organization", "name": "Agentic Architect", "url": "https://agentic-architect.dev/" },
+    "dateModified": "2026-12-14T11:35:27Z",
+    "keywords": ["Cursor", "context tax", ".NET", "benchmark", "AI coding tools"],
+    "distribution": [
+      { "@type": "DataDownload", "contentUrl": "https://agentic-architect.dev/blog/data/context-tax/sessions.csv", "encodingFormat": "text/csv" },
+      { "@type": "DataDownload", "contentUrl": "https://agentic-architect.dev/blog/data/context-tax/summary.json", "encodingFormat": "application/json" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="https://agentic-architect.dev/blog/">Blog</a>
+      <a href="https://agentic-architect.dev/hardware/">Hardware</a>
+      <a href="https://agentic-architect.dev/learn/">Quick Fixes</a>
+      <a href="https://agentic-architect.dev/about.html">About</a>
+      <a href="https://agentic-architect.dev/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="trust-page">
+
+  <nav class="trust-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="https://agentic-architect.dev/blog/">Blog</a> <span>/</span> Context-tax dataset
+  </nav>
+
+  <header class="trust-header">
+    <h1>The context tax, measured: the dataset</h1>
+    <p class="trust-meta">Published by Agentic Architect &middot; Dataset version 1 &middot; Measured 14 December 2026 at commit d85d083</p>
+  </header>
+
+  <p class="trust-lede">This is the raw material behind <a href="../../01-the-context-tax.html">The context tax</a>: every timed session, the frozen task list, the schema each row must satisfy, and the scripts that turn the CSV into a summary. It is published so the claim can be checked and re-run instead of believed.</p>
+
+  <div class="trust-callout">
+    <p><strong>Status, 14 December 2026: published with no results.</strong> The task list, the schema and the harness are here. <code>sessions.csv</code> holds its header row and nothing else, and <code>summary.json</code> reports 0 sessions in each arm. The first session has not been run, the pre-registration is still a template, and this page publishes no result until one exists. Whatever the sessions show, they will be published here.</p>
+  </div>
+
+  <h2 id="what-is-measured">What is being measured</h2>
+
+  <p>The essay claims that re-establishing context in Cursor costs a senior .NET developer about 15 minutes a session. That number came from my own working week. It has never been measured, which is the reason this folder exists: the same ten .NET tasks are attempted twice, once with no rules attached (the <strong>plain</strong> arm) and once with the nine Cursor rules attached (the <strong>kit</strong> arm), and the wall clock is recorded for each attempt.</p>
+
+  <p>It is a pilot, not a trial: one operator, who is also the author of the claim, unblinded, small n. Medians and ranges are published, no p-values are computed, and no significance is claimed. The measurement that matters is whether the effect is bigger than the spread between two attempts at the same task.</p>
+
+  <h2 id="files">What is in this folder</h2>
+
+  <p>Seventeen files, 95568 bytes in total. Sizes are the bytes this host serves, which are identical to the bytes committed. The <code>.py</code> files download rather than render in a browser.</p>
+
+  <div class="table-scroll">
+  <table class="trust-table files-table">
+    <thead>
+      <tr><th>File</th><th>Bytes</th><th>What it is</th></tr>
+    </thead>
+    <tbody>
+            <tr><td><a href=".gitignore"><code>.gitignore</code></a></td><td class="num">19</td><td>Keeps the local <code>config.json</code> out of git. That file carries a machine path, so it is the one file in this folder that is never published.</td></tr>
+            <tr><td><a href="README.md"><code>README.md</code></a></td><td class="num">6276</td><td>The operator runbook: prerequisites, the one command per session, how the timer works, how to regenerate the summary, and the name scan that must pass before every commit.</td></tr>
+            <tr><td><a href="config.example.json"><code>config.example.json</code></a></td><td class="num">317</td><td>Template for <code>config.json</code>. Pins the lab repository commit <code>eac22b8f210bd28d99b39ffef32c454b5d6e9ae6</code>, the alias-shaped operator id and the default .NET version.</td></tr>
+            <tr><td><a href="harness/check_names.py"><code>harness/check_names.py</code></a></td><td class="num">3170</td><td>Name scan. Reads a local deny-list from <code>AA_NAME_DENYLIST</code> (one name per line, never committed) and fails if any tracked file matches.</td></tr>
+            <tr><td><a href="harness/fixtures/sessions_fixture.csv"><code>harness/fixtures/sessions_fixture.csv</code></a></td><td class="num">1768</td><td>A small CSV used by the harness tests, so the summary logic is exercised without a real session.</td></tr>
+            <tr><td><a href="harness/fixtures/tasks_minimal.json"><code>harness/fixtures/tasks_minimal.json</code></a></td><td class="num">1058</td><td>A two-task list used by the harness tests.</td></tr>
+            <tr><td><a href="harness/prepare.py"><code>harness/prepare.py</code></a></td><td class="num">8007</td><td>Builds the run order (<code>order --seed</code>), regenerates <code>tasks.md</code> (<code>tasks-md</code>) and validates the whole folder (<code>check</code>).</td></tr>
+            <tr><td><a href="harness/run_session.py"><code>harness/run_session.py</code></a></td><td class="num">19211</td><td>Runs one timed session: prints the next slot, starts and stops the clock on Enter, captures <code>git status</code>, runs the verify command, asks for the counts it cannot observe, appends one row.</td></tr>
+            <tr><td><a href="harness/schema.py"><code>harness/schema.py</code></a></td><td class="num">8399</td><td>The frozen column order and the row validation. A row that reorders or drops a column is refused rather than written.</td></tr>
+            <tr><td><a href="harness/summarise.py"><code>harness/summarise.py</code></a></td><td class="num">8737</td><td>Turns <code>sessions.csv</code> into <code>summary.json</code>. <code>--check</code> proves the published summary is current.</td></tr>
+            <tr><td><a href="harness/test_harness.py"><code>harness/test_harness.py</code></a></td><td class="num">17545</td><td>Tests for the harness itself.</td></tr>
+            <tr><td><a href="order.json"><code>order.json</code></a></td><td class="num">1785</td><td>The pre-registered run order: 10 tasks, 20 slots, one plain and one kit slot per task, randomised ABAB, seed <code>20261208</code>.</td></tr>
+            <tr><td><a href="preregistration.template.md"><code>preregistration.template.md</code></a></td><td class="num">2979</td><td>The pre-registration template: method, hypotheses and the stopping rule, to be frozen before session 1. The signed <code>preregistration.md</code> is not in this folder yet.</td></tr>
+            <tr><td><a href="sessions.csv"><code>sessions.csv</code></a></td><td class="num">356</td><td>One row per timed session. Header only: 29 columns, 0 rows. Discarded sessions stay in this file with the reason, and never enter a statistic.</td></tr>
+            <tr><td><a href="summary.json"><code>summary.json</code></a></td><td class="num">2146</td><td>Generated from <code>sessions.csv</code> only, by <code>harness/summarise.py</code>. Medians, ranges, totals, coverage, limitations and the CSV hash.</td></tr>
+            <tr><td><a href="tasks.json"><code>tasks.json</code></a></td><td class="num">7329</td><td>The pre-registered task list: 10 .NET tasks, each with a prompt, done criteria, in-scope paths and a verify command.</td></tr>
+            <tr><td><a href="tasks.md"><code>tasks.md</code></a></td><td class="num">6466</td><td>The same task list as Markdown, generated from <code>tasks.json</code>. It records the <code>tasks.json</code> hash it was built from.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>There is also <code>index.html</code>, which is this page. It is the index rather than data, and it is the reason the folder has a URL at all: this host serves no directory listing, so a folder without an <code>index.html</code> answers 404 however much is committed inside it.</p>
+
+  <h2 id="labels">What every label on this page means</h2>
+
+  <p>Every term used above, in the files, or in <code>summary.json</code>, defined once, in plain English.</p>
+
+  <div class="table-scroll">
+  <table class="trust-table defs-table">
+    <thead>
+      <tr><th>Label</th><th>What it means</th></tr>
+    </thead>
+    <tbody>
+            <tr><td><code>session</code></td><td>one timed attempt at one task, under one arm. One row in <code>sessions.csv</code>.</td></tr>
+            <tr><td><code>arm</code></td><td>which of the two conditions a session ran under: <strong>plain</strong>, with no rules attached, or <strong>kit</strong>, with the nine Cursor rules attached. Nothing else differs between the arms.</td></tr>
+            <tr><td><code>task</code></td><td>one of the ten .NET jobs in <code>tasks.json</code>: a prompt, done criteria, in-scope paths and a verify command.</td></tr>
+            <tr><td><code>slot</code></td><td>one place in the pre-registered run order. Twenty slots over ten tasks, so every task is attempted once per arm, in a random order fixed before the first session.</td></tr>
+            <tr><td><code>order_index</code></td><td>the position of a slot in that order, 1 to 20.</td></tr>
+            <tr><td><code>wall_clock_s</code></td><td>the seconds from the Enter that starts a session to the Enter that stops it. The verify command runs after the clock stops, so test time is never counted.</td></tr>
+            <tr><td><code>prompts_sent</code></td><td>how many messages the operator sent to the AI during the session.</td></tr>
+            <tr><td><code>files_changed</code></td><td>how many files <code>git status</code> reported as modified at the end of the session.</td></tr>
+            <tr><td><code>repo_commit</code></td><td>the commit the benchmark repository was at for that session, so "same repo state" is checkable rather than asserted.</td></tr>
+            <tr><td><code>files_out_of_scope</code></td><td>files changed outside the task's in-scope paths. This is a defect signal, not a formatting choice.</td></tr>
+            <tr><td><code>build_runs, build_failures</code></td><td>how many times the project was built during a session, and how many of those builds failed.</td></tr>
+            <tr><td><code>test_runs, test_failures</code></td><td>the same pair for test runs.</td></tr>
+            <tr><td><code>tests_passed, tests_failed</code></td><td>the counts parsed from the verify command's output. Empty means not measured; it never means zero.</td></tr>
+            <tr><td><code>rework_incident</code></td><td>one fix that had to be redone because the first attempt was wrong.</td></tr>
+            <tr><td><code>reanchor_prompt</code></td><td>a prompt whose only job was to remind the AI of something it had already been told.</td></tr>
+            <tr><td><code>rules_attached_observed</code></td><td>what the operator actually saw attached during the session, recorded per row, because the kit arm is only worth anything if the rules were really loaded.</td></tr>
+            <tr><td><code>n</code></td><td>the number of sessions a figure counted. With n at 0 there is no figure, only a blank.</td></tr>
+            <tr><td><code>median</code></td><td>the middle value once the counted sessions are sorted; with an even count, the mean of the two middle values.</td></tr>
+            <tr><td><code>min, max</code></td><td>the smallest and largest values counted. Ranges are published instead of p-values.</td></tr>
+            <tr><td><code>discarded row</code></td><td>a session excluded from every statistic, kept in the CSV with the reason it was discarded. It stays visible and never enters a median.</td></tr>
+            <tr><td><code>coverage pair</code></td><td>one task with a session in both arms, which is the smallest unit this pilot can compare.</td></tr>
+            <tr><td><code>completed_pairs, expected_pairs</code></td><td>how many pairs exist, against how many the rows themselves imply. <code>expected_pairs</code> is the number of distinct task ids in the CSV times the two arms, so with no rows it reads 0, not 10.</td></tr>
+            <tr><td><code>delta</code></td><td>the difference between arms for one figure. <code>null</code> until a task has a session in both arms.</td></tr>
+            <tr><td><code>summary.json</code></td><td>regenerated from <code>sessions.csv</code> only by <code>harness/summarise.py</code>. No timestamps, sorted keys, medians and ranges: anyone holding the CSV gets the same bytes.</td></tr>
+            <tr><td><code>csv_sha256</code></td><td>the SHA-256 of <code>sessions.csv</code>, recorded inside <code>summary.json</code> so a summary can be matched to the exact CSV it was built from.</td></tr>
+            <tr><td><code>schema_version</code></td><td>the version of the frozen column order. Currently 1.</td></tr>
+            <tr><td><code>pilot</code></td><td>a small, single-operator, unblinded run whose purpose is to size the effect and the noise, not to prove it.</td></tr>
+            <tr><td><code>context tax</code></td><td>the time a session spends re-establishing context the tool has already been shown. The essay's estimate is about 15 minutes a session; this dataset exists because that estimate has never been measured.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The 29 columns of a session row</h3>
+
+  <pre class="example-pre schema-cols">session_id,arm,task_id,order_index,operator,machine_id,repo_commit,start_utc,end_utc,wall_clock_s,prompts_sent,files_changed,files_out_of_scope,build_runs,build_failures,test_runs,test_failures,tests_passed,tests_failed,rework_incidents,reanchor_prompts,rules_attached_observed,cursor_version,model,dotnet_version,kit_commit,discarded,discard_reason,notes</pre>
+
+  <p>The order is frozen by <code>harness/schema.py</code>. A row that reorders or drops a column is refused when it is written and again when it is summarised, so a schema change is a deliberate act with a new <code>schema_version</code>, not a side effect.</p>
+
+  <h2 id="numbers">What the numbers say today</h2>
+
+  <div class="table-scroll">
+  <table class="trust-table fig-table">
+    <thead>
+      <tr><th>Figure</th><th>Value</th><th>Where it comes from</th></tr>
+    </thead>
+    <tbody>
+            <tr><td>timed sessions recorded</td><td class="num">0</td><td><code>sessions.csv</code>: header row, 0 rows, 356 bytes</td></tr>
+            <tr><td>sessions in the plain arm</td><td class="num">0</td><td><code>summary.json</code> &rarr; <code>arms.plain.n_sessions</code></td></tr>
+            <tr><td>sessions in the kit arm</td><td class="num">0</td><td><code>summary.json</code> &rarr; <code>arms.kit.n_sessions</code></td></tr>
+            <tr><td>discarded rows</td><td class="num">0</td><td><code>summary.json</code> &rarr; <code>discarded_rows</code></td></tr>
+            <tr><td>completed pairs / expected pairs</td><td class="num">0 / 0</td><td><code>summary.json</code> &rarr; <code>coverage</code></td></tr>
+            <tr><td>delta between arms</td><td class="num">null</td><td><code>summary.json</code> &rarr; <code>deltas</code></td></tr>
+            <tr><td>columns in the schema</td><td class="num">29</td><td>the header row of <code>sessions.csv</code></td></tr>
+            <tr><td>tasks in the pre-registered list</td><td class="num">10</td><td><code>tasks.json</code></td></tr>
+            <tr><td>slots in the run order</td><td class="num">20</td><td><code>order.json</code> &rarr; <code>slot_count</code></td></tr>
+            <tr><td><code>sessions.csv</code> sha256</td><td class="num"><code>aa57a12ac2b16223fee4fab8fa80e721688b2dc37d5610818ccf26a040cd6296</code></td><td>re-computed from the file; the same value is stored in <code>summary.json</code></td></tr>
+            <tr><td><code>tasks.json</code> sha256</td><td class="num"><code>85547c0ea1eec428b2170d94e5270596a3cbe3bc2f54a60e8b75247fb0d91c35</code></td><td>re-computed from the file; the same value is printed in <code>tasks.md</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Three of those need reading carefully. <strong>0 sessions</strong> is not a result: there is nothing to summarise yet, so the medians and ranges in <code>summary.json</code> are <code>null</code> rather than zero. <strong>null delta</strong> is not "no effect": no task has a session in both arms, so there is no pair to compare. And <strong>0 / 0 coverage</strong> is not completion: <code>expected_pairs</code> counts the distinct task ids present in the CSV times the two arms, so an empty CSV implies zero expected pairs, which is why <code>order.json</code>'s ten tasks and twenty slots are the honest statement of what is planned.</p>
+
+  <p>The two hashes are the integrity check, and they can be re-derived without trusting this page: the CSV hash stored in <code>summary.json</code> matches the CSV in this folder, and the <code>tasks.json</code> hash printed at the top of <code>tasks.md</code> matches <code>tasks.json</code>. If either stops matching, the published summary no longer describes the published data.</p>
+
+  <h2 id="method">Method, frozen before the first session</h2>
+
+  <ul>
+    <li><strong>Task list.</strong> Ten .NET tasks in <code>tasks.json</code>, each with a prompt, done criteria, in-scope paths and a verify command. <code>tasks.md</code> is generated from it and records its hash.</li>
+    <li><strong>Run order.</strong> <code>prepare.py order --seed 20261208</code> produced twenty slots, one plain and one kit attempt per task, in a random order that is committed before any session runs. Re-rolling the seed after seeing a result is the failure mode this prevents.</li>
+    <li><strong>One session, one command.</strong> <code>python blog/data/context-tax/harness/run_session.py</code> prints the next slot and waits. The clock starts on Enter and stops on Enter; the verify command runs after it stops, so test execution is not billed to the operator.</li>
+    <li><strong>Observed, not remembered.</strong> Files changed and out-of-scope files come from <code>git status --porcelain</code> against the task's in-scope prefixes; the row records <code>repo_commit</code>, so "same repo state" is checkable rather than asserted.</li>
+    <li><strong>Discards stay visible.</strong> A session abandoned for a reason is kept in the CSV with that reason and excluded from every statistic. Deleting it would be the easiest way to make a pilot look better, so it is not possible.</li>
+    <li><strong>Deterministic summary.</strong> <code>summarise.py</code> reads the CSV only, with no timestamps and sorted keys, and <code>summarise.py --check</code> proves the published <code>summary.json</code> is current.</li>
+    <li><strong>No names.</strong> The operator is a pseudonymous alias (<code>op-1</code>), and <code>check_names.py</code> scans every tracked file against a local deny-list that is never committed.</li>
+  </ul>
+
+  <h2 id="limitations">Limitations</h2>
+
+  <p>Copied from the <code>limitations</code> array in <code>summary.json</code>, so they travel with the data rather than living only in a comment.</p>
+
+  <ul>
+          <li>Single operator, who is also the author of the claim being measured.</li>
+          <li>Unblinded: the operator knows which arm is running.</li>
+          <li>One codebase, one machine, one Cursor version per session as recorded.</li>
+          <li>Both arms are reproducible by anyone: the plain arm from the pinned lab repository, the kit arm from the same nine .mdc rules, which ship free with no email gate in downloads/agentic-architect-starter.zip.</li>
+          <li>Small n by design (pilot). Medians and ranges only; no p-values and no significance claim.</li>
+          <li>Token counts and cost per session are not measured: Cursor does not expose them to us.</li>
+  </ul>
+
+  <p>The one worth saying twice: the operator is the author of the claim under test. That does not make the measurement worthless, but it does mean a favourable result deserves more scepticism than an unfavourable one, and that is why the raw rows are published rather than a verdict.</p>
+
+  <h2 id="reproduce">Reproduce it</h2>
+
+  <p>From a checkout of this repository. The verify step prints the CSV rows it counted and the hash it matched, so a wrong or edited summary fails loudly.</p>
+
+  <pre class="example-pre">python blog/data/context-tax/harness/prepare.py check
+python blog/data/context-tax/harness/summarise.py --check
+python blog/data/context-tax/harness/test_harness.py</pre>
+
+  <p>To add a session you need the benchmark repository <code>agenticstandardcontact-byte/context-tax-lab</code> (public, MIT) cloned at the commit pinned in <code>config.example.json</code>, a <code>config.json</code> copied from it, and Python 3.9 or later. Then <code>python blog/data/context-tax/harness/run_session.py</code> appends one row. The full sequence, including the flags worth knowing, is in <code>README.md</code> above.</p>
+
+  <h2 id="origin">Where this came from</h2>
+
+  <ul>
+    <li><a href="../../01-the-context-tax.html">The Context Tax: why every Cursor session costs you 15 minutes</a> - the claim this dataset measures.</li>
+    <li><a href="../../02-scoped-singleton-di-bug.html">Scoped to singleton: the DI lifetime bug</a> - task T02 of the benchmark is exactly this bug: fix a captive dependency without widening a lifetime.</li>
+    <li><a href="../../04-cursor-result-not-throw.html">Result&lt;T&gt; instead of throw</a> - the contract that task T01 of the benchmark keeps rather than replaces.</li>
+  </ul>
+
+  <h2 id="licence">Licence and reuse</h2>
+
+  <p>The CSV, the JSON and the task list in this folder are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The harness scripts are MIT, like the rest of the tooling published here. If you reuse the data, cite this page and the commit hash of the data you used; the hash in <code>summary.json</code> identifies exactly which CSV a summary came from.</p>
+
+  <div class="trust-callout">
+    <p>A correction belongs in the open: if a figure on this page disagrees with the files, the files are right and the page is wrong. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> and it gets fixed here, with what changed.</p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="https://agentic-architect.dev/#pricing">Pricing</a>
+        <a href="https://agentic-architect.dev/#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="https://agentic-architect.dev/privacy-policy.html">Privacy Policy</a>
+        <a href="https://agentic-architect.dev/terms-of-service.html">Terms of Service</a>
+        <a href="https://agentic-architect.dev/affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Starter</h4>
+        <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip">Download the nine rules &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Data CC BY 4.0, harness MIT</span>
+    <span>Free download &middot; No subscription</span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../../../script.js" defer></script>
+</body>
+</html>
