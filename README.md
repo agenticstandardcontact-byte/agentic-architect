@@ -21,7 +21,7 @@ The source of [agentic-architect.dev](https://agentic-architect.dev/): a static 
 
 ## The free starter
 
-Nine Cursor rules, a learning-log template, an ADR template with three worked examples, and the hydrate prompt. Free, no card:
+Nine Cursor rules, a learning-log template, an ADR template with three worked examples, the hydrate prompt and the QUICKSTART, under the MIT licence. Free, no card:
 
 ```
 agentic-architect-starter/
@@ -35,7 +35,6 @@ agentic-architect-starter/
 │   ├── persistence.mdc
 │   ├── result-pattern.mdc
 │   └── xunit-conventions.mdc
-├── LEARNING_LOG.md            # one-line ADRs the agent re-reads each session
 ├── QUICKSTART.md              # setup, about three minutes
 ├── prompts/hydrate-learning-log.md
 ├── templates/                 # LEARNING_LOG.md, ADR-template.md, 3 worked ADR examples
