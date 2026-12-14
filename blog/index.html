@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-14" data-date="2026-12-14">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-14">December 14, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 41: DbContext Pooling Without Hidden State</h2>
+              <p>AddDbContextPool reuses DbContext instances across requests, so the constructor runs once per pooled instance, not once per request. Anything the AI stores in a field, such as a tenant ID or the current user, leaks into the next request that leases that context. Keep the context stateless, or follow EF Core's documented pattern for pooling with per-request state.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-13" data-date="2026-12-13">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">
