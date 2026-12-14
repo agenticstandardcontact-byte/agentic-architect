@@ -11,6 +11,11 @@
       "statusCode": 301
     },
     {
+      "route": "/blog/data/context-tax",
+      "redirect": "/blog/data/context-tax/",
+      "statusCode": 301
+    },
+    {
       "route": "/blog/*.md",
       "headers": {
         "X-Robots-Tag": "noindex"
