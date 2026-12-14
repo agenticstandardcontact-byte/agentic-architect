@@ -47,6 +47,14 @@ agentic-architect-starter/
 
 The exact file list of the zip is defined in one manifest, and the build reproduces the shipped archive: 18,090 B, sha256 `ed32023331fe…`. Two builds from the engine repository at `1c2960a7` produced it byte for byte, so the download and this page cannot drift apart. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
 
+### Tiers
+
+| Tier | Who it is for | Status |
+|---|---|---|
+| **Free** | the archive above; personal and commercial use; no support and no update promise | download now |
+| **Solo** | one developer, one product; the paid guardrail rules and the pinned config set; 12 months of updates | not on sale yet |
+| **Team** | up to 10 developers, unlimited internal products; otherwise identical to Solo | not on sale yet |
+
 ## What we are building next
 
 Rules are advice: an agent reads them, agrees, and can still ship the same defect an hour later. What holds a boundary is a test that fails.
