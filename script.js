@@ -394,7 +394,7 @@
       prefix,
       brandHref: atRoot ? '#top' : rootish,
       freeKitHref: atRoot ? '#free-kit-signup' : `${rootish}#free-kit-signup`,
-      blogHref: section === 'root' ? 'blog/' : inBlog ? './' : `${prefix}blog/`,
+      blogHref: section === 'root' ? 'blog/' : `${prefix}blog/`,
       hardwareHref: section === 'root' ? 'hardware/' : inHardware ? './' : `${prefix}hardware/`,
       learnHref: section === 'root' ? 'learn/' : inLearn ? './' : `${prefix}learn/`,
       aboutHref: `${prefix}about.html`,
