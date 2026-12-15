@@ -37,3 +37,8 @@ jobs:
       # so a rule that has gone blind cannot pass by being quiet.
       - name: CTA arrow guard self-test
         run: python .github/checks/test_check_cta_arrows.py
+
+      # Same reasoning for the encoding guard: its own cases must run on every
+      # PR, not only when someone remembers to run them by hand.
+      - name: UTF-8 guard self-test
+        run: python .github/checks/test_verify_utf8.py
