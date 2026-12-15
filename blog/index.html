@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-15" data-date="2026-12-15">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-15">December 15, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 42: SaveChanges Interceptors for Audit Fields</h2>
+              <p>CreatedAt, ModifiedAt and ModifiedBy belong in one SaveChangesInterceptor that walks ChangeTracker entries for an IAuditable interface, not copy-pasted into every handler. Inject TimeProvider into the interceptor so tests stay deterministic. Cursor will happily set timestamps by hand in twelve places, and miss the thirteenth.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-14" data-date="2026-12-14">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">

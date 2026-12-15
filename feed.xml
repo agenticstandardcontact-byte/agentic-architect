@@ -23,6 +23,15 @@
 
 
 
+
+    <item>
+      <title>Rule 42: SaveChanges Interceptors for Audit Fields</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-15</link>
+      <guid isPermaLink="false">daily-rule-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <description>CreatedAt, ModifiedAt and ModifiedBy belong in one SaveChangesInterceptor that walks ChangeTracker entries for an IAuditable interface, not copy-pasted into every handler. Inject TimeProvider into the interceptor so tests stay deterministic. Cursor will happily set timestamps by hand in twelve places, and miss the thirteenth.</description>
+    </item>
+
     <item>
       <title>Rule 41: DbContext Pooling Without Hidden State</title>
       <link>https://agentic-architect.dev/blog/#2026-12-14</link>
