@@ -1,4 +1,4 @@
-# The Scoped?Singleton DI bug your AI just suggested (and how to catch it)
+# The Scoped→Singleton DI bug your AI just suggested (and how to catch it)
 
 Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 19 May 2026.
 
