@@ -6,12 +6,15 @@ check_cta_arrows.py owns a "?" that ends or starts a CTA label. It cannot see
 "Scoped?Singleton": the "?" is glued between two letters, with no tag on
 either side, so no label rule matches it. That is this check.
 
-Cause, reproduced: the arrow U+2192 is not in CP1252. Any write path that
-encodes with the Windows default codec and errors="replace" turns it into
-"?" while leaving the em dash (U+2014) and en dash (U+2013) next to it
-intact - which is exactly what the shipped pages show, e.g.
-  content="Cursor Suggested a Scoped?Singleton DI Bug - How to Catch It"
-where the em dash in the same attribute survived and the arrow did not.
+Cause, measured: the write path is strict UTF-8 and re-encodes nothing - the
+generators call Path.write_text(..., encoding="utf-8", newline="\n") with no
+errors= argument (affiliate-engine posts/05_cursor_vs_rider.py:314 and :319).
+An authored "?" therefore reaches the generated HTML as "?", and an authored
+raw U+2192 survives to output as U+2192. A mid-word "?" in a shipped page is
+authored source data, not encoding loss. No CP1252 encode or decode site
+exists in either tree; the only cp1252 call is the read-side mojibake
+detector in this repo at .github/checks/verify_utf8.py:87, which writes
+nothing.
 A "?" is valid ASCII and valid UTF-8, so verify_utf8.py is blind to it by
 design: the sweep looks for damage, not for a plausible character in the
 wrong place.
