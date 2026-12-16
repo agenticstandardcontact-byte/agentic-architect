@@ -42,3 +42,12 @@ jobs:
       # PR, not only when someone remembers to run them by hand.
       - name: UTF-8 guard self-test
         run: python .github/checks/test_verify_utf8.py
+
+      # Third failure mode in the same family: a bare "?" authored where
+      # &rarr; belongs MID-WORD ("Scoped?Singleton"). check_cta_arrows.py only
+      # sees labels, and says so - affiliate-engine #22 owns this shape.
+      - name: Dash placeholder guard
+        run: python .github/checks/check_dash_placeholders.py .
+
+      - name: Dash placeholder guard self-test
+        run: python .github/checks/test_check_dash_placeholders.py

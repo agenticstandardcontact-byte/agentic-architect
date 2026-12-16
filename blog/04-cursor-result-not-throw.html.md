@@ -78,7 +78,7 @@ Next Monday, the model sees the ADR before it suggests throw new InvalidOperatio
 
 ## Pair with the other failure modes
 
-Result discipline does not replace DI lifetime audits (Scoped?Singleton capture) or hallucination breakers (seven-word stop phrase). It addresses a third failure mode: silent style regression, code that compiles, looks professional, and slowly erodes the conventions your team chose on purpose.
+Result discipline does not replace DI lifetime audits (Scoped→Singleton capture) or hallucination breakers (seven-word stop phrase). It addresses a third failure mode: silent style regression, code that compiles, looks professional, and slowly erodes the conventions your team chose on purpose.
 
 Free download
 
