@@ -35,7 +35,10 @@ Prerequisites, once per machine:
 
 1. Python 3.9+ and git on PATH.
 2. The benchmark repo `agenticstandardcontact-byte/context-tax-lab` (public, MIT)
-   cloned, at the commit pinned in `config.json`.
+   cloned, at the commit pinned in `config.json`. The pin is the `repo_commit`
+   value in `config.example.json`, and `run_session.py` refuses to start if the
+   checkout is at any other commit, so a clone left on a newer `main` cannot be
+   measured by accident.
 3. `config.json` copied from `config.example.json` with `operator`, `machine_id`
    and `repo_path` filled in. That is the only setup step.
 
