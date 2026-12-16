@@ -12,6 +12,10 @@ Scope: this sweep catches encoding damage (invalid UTF-8, CP1252 range
 bytes, mojibake signatures, stray BOMs). It cannot see a bare "?" that was
 authored where an HTML entity belongs, because that is valid UTF-8 and
 valid HTML. That class is checked by check_cta_arrows.py.
+
+Coverage added by #48: the CP1252 round-trip form of each signature, the
+terminal U+FFFD form, C1 control characters, and the mangled pound sign.
+Self-test: .github/checks/test_verify_utf8.py.
 """
 from __future__ import annotations
 
@@ -48,28 +52,53 @@ SUFFIXES = {
     ".toml",
 }
 
+# Characters whose mangled forms mean damage, never legitimate copy. The
+# character itself is fine; only the double-encoded form is a signature.
+SIGNATURE_CHARS = (
+    "\u2014",  # em dash
+    "\u2013",  # en dash
+    "\u2019",  # right single quote
+    "\u2018",  # left single quote
+    "\u201c",  # left double quote
+    "\u201d",  # right double quote
+    "\u2026",  # ellipsis
+    # The pound sign used to be omitted here, on the grounds that legitimate
+    # copy uses it constantly. That reason applies to the character, not to
+    # its mangled form: A-circumflex + pound (C3 82 C2 A3) can only arrive
+    # through a double-encoding round trip, so it is a signature like the
+    # rest. Ordinary "\u00a3" copy does not match it.
+    "\u00a3",  # pound sign
+)
+
 
 def _mojibake(ch: str) -> str:
     """UTF-8 bytes of ch, mis-read as Latin-1 (classic mojibake form)."""
     return ch.encode("utf-8").decode("latin-1")
 
 
-# Punctuation that often appears mangled after a CP1252/Latin-1 round trip.
-MOJIBAKE_SIGNATURES = tuple(
-    _mojibake(ch)
-    for ch in (
-        "\u2014",  # em dash
-        "\u2013",  # en dash
-        "\u2019",  # right single quote
-        "\u2018",  # left single quote
-        "\u201c",  # left double quote
-        "\u201d",  # right double quote
-        "\u2026",  # ellipsis
-        # Intentionally omitted: the pound sign. Legitimate copy uses it
-        # constantly, and its mangled form is rare next to the dashes and
-        # quotes that caused the incidents we care about.
-    )
-)
+def _cp1252_mojibake(ch: str) -> str | None:
+    """UTF-8 bytes of ch, mis-read as CP1252 (the Windows round trip).
+
+    Undefined CP1252 bytes (0x81, 0x8D, 0x8F, 0x90, 0x9D) make the decode
+    fail for some characters; those forms stay covered by the invalid-UTF-8
+    branch instead.
+    """
+    try:
+        return ch.encode("utf-8").decode("cp1252")
+    except UnicodeDecodeError:
+        return None
+
+
+def _signatures() -> tuple[str, ...]:
+    forms: list[str] = []
+    for ch in SIGNATURE_CHARS:
+        for form in (_mojibake(ch), _cp1252_mojibake(ch)):
+            if form and form not in forms:
+                forms.append(form)
+    return tuple(forms)
+
+
+MOJIBAKE_SIGNATURES = _signatures()
 
 
 def iter_files(root: Path):
@@ -108,6 +137,17 @@ def check_file(path: Path, root: Path) -> list[str]:
         if sig in text:
             errors.append("%s: mojibake signature present (%r)" % (rel, sig))
             break
+
+    # U+FFFD is what a lossy decode leaves behind; it is never legitimate in
+    # these assets, and it is valid UTF-8, so nothing above would catch it.
+    if "\ufffd" in text:
+        errors.append("%s: contains U+FFFD replacement character" % rel)
+
+    # C1 controls (U+0080-U+009F) appear only through a mis-read byte range.
+    c1 = sorted({ord(ch) for ch in text if 0x80 <= ord(ch) <= 0x9F})
+    if c1:
+        points = ", ".join("U+%04X" % cp for cp in c1[:12])
+        errors.append("%s: contains C1 control characters (%s)" % (rel, points))
 
     return errors
 
