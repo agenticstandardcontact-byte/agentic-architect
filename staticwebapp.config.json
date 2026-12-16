@@ -23,6 +23,14 @@
       }
     },
     {
+      "route": "/.gitignore",
+      "statusCode": 404
+    },
+    {
+      "route": "/README.md",
+      "statusCode": 404
+    },
+    {
       "route": "/404.html",
       "statusCode": 404
     },
