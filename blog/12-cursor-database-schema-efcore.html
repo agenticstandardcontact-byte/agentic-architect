@@ -244,7 +244,7 @@ alwaysApply: false
 
 ## ADR-015: No lazy loading
 - UseLazyLoadingProxies is banned. Load related data with Include or a projection.</code></pre>
-        <p>Combined with the query guardrails in <a href="07-cursor-efcore-patterns.html">How to use Cursor AI with EF Core</a> (<code>AsNoTracking</code> on reads, no N+1, bounded <code>Include</code> depth), that's the whole data layer covered: what the schema is, how to query it, and which decisions are settled. The underlying problem, paying to re-explain your system every session, is the one described in <a href="01-the-context-tax.html">The Context Tax</a>.</p>
+        <p>Combined with the query guardrails in <a href="07-cursor-efcore-patterns.html">How to use Cursor AI with EF Core</a> (<code>AsNoTracking</code> on reads, no N+1, bounded <code>Include</code> depth), that's the whole data layer covered: what the schema is, how to query it, and which decisions are settled. The underlying problem, paying to re-explain your system every session, is the one described in <a href="01-the-context-tax.html">The Context Tax</a>. The <a href="data/context-tax/">context-tax harness</a> puts the same question to measurement: a fixed task list, a 29-column session schema and no published results until the sessions produce them.</p>
         <h2>Checklist</h2>
         <ol>
           <li>Generate <code>docs/schema/schema.sql</code> with <code>dotnet ef dbcontext script</code> (or from the database, if database-first) and commit it.</li>
