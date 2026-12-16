@@ -97,6 +97,17 @@
       <div class="container">
         <ul class="post-list">
           <!-- DAILY-RULE-INSERTION-POINT -->
+          <li class="post-card" id="2026-12-16" data-date="2026-12-16">
+            <div class="post-link" style="cursor:default;">
+              <div class="post-meta">
+                <time datetime="2026-12-16">December 16, 2026</time>
+                <span class="post-tag">Daily Rule</span>
+              </div>
+              <h2>Rule 43: Global Query Filters with Explicit Escapes</h2>
+              <p>Soft delete and multi-tenancy belong in HasQueryFilter, so no query can forget them. The danger is the escape hatch: IgnoreQueryFilters on a tenant-filtered entity is a data leak waiting to happen. Allow it only in a small, named set of admin or reporting queries, and have your rule flag any new call site for review.</p>
+            </div>
+          </li>
+
           <li class="post-card" id="2026-12-15" data-date="2026-12-15">
             <div class="post-link" style="cursor:default;">
               <div class="post-meta">

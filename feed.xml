@@ -24,6 +24,15 @@
 
 
 
+
+    <item>
+      <title>Rule 43: Global Query Filters with Explicit Escapes</title>
+      <link>https://agentic-architect.dev/blog/#2026-12-16</link>
+      <guid isPermaLink="false">daily-rule-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Soft delete and multi-tenancy belong in HasQueryFilter, so no query can forget them. The danger is the escape hatch: IgnoreQueryFilters on a tenant-filtered entity is a data leak waiting to happen. Allow it only in a small, named set of admin or reporting queries, and have your rule flag any new call site for review.</description>
+    </item>
+
     <item>
       <title>Rule 42: SaveChanges Interceptors for Audit Fields</title>
       <link>https://agentic-architect.dev/blog/#2026-12-15</link>
