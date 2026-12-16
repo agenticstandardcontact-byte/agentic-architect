@@ -52,7 +52,7 @@ The exact file list of the zip is defined in one manifest, and the build reprodu
 | Tier | Who it is for | Status |
 |---|---|---|
 | **Free** | the archive above; personal and commercial use; no support and no update promise | download now |
-| **Solo** | one developer, one product; the paid guardrail rules and the pinned config set; 12 months of updates | not on sale yet |
+| **Solo** | one developer, one product; the paid guardrail rules and the pinned config set | not on sale yet |
 | **Team** | up to 10 developers, unlimited internal products; otherwise identical to Solo | not on sale yet |
 
 ## What we are building next
