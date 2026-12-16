@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The .NET Guardrail Suite — Agentic Architect</title>
+  <meta name="description" content="A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule: seven GUARD rules, four curated analyzers pinned at error, offline package set. Solo and Team, one-time.">
+  <link rel="canonical" href="https://agentic-architect.dev/guardrails.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .guard-table { width: 100%; border-collapse: collapse; margin: 24px 0 8px; font-size: 0.92rem; }
+    .guard-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
+    .guard-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
+    .guard-table td:first-child { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; white-space: nowrap; }
+    .guard-table tr:last-child td { border-bottom: none; }
+    .guard-note { font-size: 0.86rem; color: var(--text-muted); }
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 32px; }
+    .tier-card { border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 24px; background: var(--bg-3); }
+    .tier-card h3 { font-size: 1.15rem; margin: 0 0 6px; color: var(--text); }
+    .tier-price { font-size: 2rem; font-weight: 600; color: var(--text); margin: 8px 0 2px; }
+    .tier-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+    .tier-card ul { margin: 16px 0 0; padding-left: 0; list-style: none; }
+    .tier-card li { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; margin-bottom: 8px; }
+    .tier-card li b { color: var(--text); }
+    .buy-dark { display: inline-block; padding: 14px 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); color: var(--text-muted); font-size: 0.98rem; margin-top: 18px; }
+    .buy-dark-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; }
+    .faq-item h3 { font-size: 1rem; margin: 0 0 8px; color: var(--text); }
+    .faq-item p { margin: 0; color: var(--text-dim); font-size: 0.94rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="blog/">Blog</a>
+      <a href="hardware/">Hardware</a>
+      <a href="learn/">Quick Fixes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+        <a href="https://agentic-architect.dev/">Home</a> <span>/</span> Guardrail suite
+      </nav>
+      <span class="kicker">.NET guardrail suite</span>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Prompting asks. The compiler enforces.</h1>
+      <p class="lede" style="max-width:70ch;">A guardrail suite for C#/.NET that makes <code>dotnet build</code> and <code>dotnet test</code> fail when an AI agent breaks an architectural rule, and prints the failure in a form the agent can read and fix itself.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests that run against compiled assemblies, a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 16 December 2026</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <span class="kicker">What it catches</span>
+      <h2>Seven GUARD rules, each with a documentation page</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">Two are analyzers we wrote, four are architecture tests over compiled assemblies, and one is a dependency-injection graph test. Each id has a page in <code>docs/rules/</code> that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
+
+      <table class="guard-table">
+        <thead>
+          <tr><th>Rule</th><th>What it catches</th><th>Why agents do it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GUARD-0001</td><td>Service locator: <code>IServiceProvider</code>, <code>GetRequiredService</code> or <code>GetService</code> used outside the composition root</td><td>Agents reach for it the moment a constructor gets awkward instead of fixing the dependency graph</td></tr>
+          <tr><td>GUARD-0002</td><td>Ambient clock and randomness: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application</td><td>Makes behaviour untestable and time-dependent, and breaks deterministic tests</td></tr>
+          <tr><td>GUARD-0003</td><td>EF Core types (<code>DbContext</code>, <code>DbSet&lt;&gt;</code>, EF namespaces) outside Infrastructure</td><td>Persistence types drift into the domain because they compile anywhere</td></tr>
+          <tr><td>GUARD-0004</td><td>Vertical slice isolation: a slice referencing another slice's internals</td><td>Cross-slice shortcuts compile, so nothing stops them</td></tr>
+          <tr><td>GUARD-0005</td><td>Handlers and validators are <code>sealed</code></td><td>Inherited handlers break assumptions the pipeline makes</td></tr>
+          <tr><td>GUARD-0006</td><td>No public method returns <code>IQueryable&lt;T&gt;</code></td><td>A live query escapes its unit of work and runs later, under another scope</td></tr>
+          <tr><td>GUARD-0007</td><td>Captive dependency: the container is built with <code>ValidateScopes</code> and <code>ValidateOnBuild</code>, every registration is resolved, and a Singleton holding a Scoped or Transient fails the test</td><td>It is the one lifetime bug that looks fine in code review and fails under load</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:34px;">What we did not write</h3>
+      <p style="max-width:70ch;color:var(--text-dim);">Four of the checks in the preset are curated analyzers from Microsoft and the .NET SDK, not ours: <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>. The suite pins them at <strong>error</strong> so they fail the build instead of producing a warning nobody reads. We do not claim to have written them, and the README and the rule docs keep that split visible.</p>
+      <p class="guard-note" style="max-width:70ch;">The pinning is the part that is ours: a curated analyzer that ships as a warning is a suggestion, and an agent treats suggestions as optional.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="kicker">What a failure looks like</span>
+      <h2>A red build, an id, and a fix the agent can act on</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">A violation fails <code>dotnet build</code> or <code>dotnet test</code> with a <code>GUARD-xxxx</code> id, the file and the line. The id resolves to one documentation page, so the agent's next step is a fix rather than a guess.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The bundle carries the contract as a file: <code>agents/AGENTS.md</code> tells the agent to run build and test before claiming done, to fix <code>GUARD-xxxx</code> diagnostics, and never to suppress one without a comment naming the id. <code>agents/cursor/commands/verify.md</code> is a one-line instruction that runs both.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It also ships a sample solution twice: <code>samples/before</code> violates all seven rules and must fail, and <code>samples/after</code> fixes them and must pass. You can see the enforcement work before you point it at your own repo.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <span class="kicker">What it costs</span>
+      <h2>Free starter, Solo, or Team</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">Both paid tiers are a one-time payment for the same bundle; the difference is the seat count and who may use it. There is nothing to renew and no subscription.</p>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <h3>Free starter</h3>
+          <p class="tier-price">&pound;0</p>
+          <ul>
+            <li><b>Seven files</b>, one zip, 4,604 B</li>
+            <li>MIT licensed: commit the rules and the log for your team</li>
+            <li>No account, no email address</li>
+            <li>Needs the network once, to restore one analyzer package</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>Solo</h3>
+          <p class="tier-price">&pound;39 <span>one-time</span></p>
+          <ul>
+            <li><b>One developer</b>, on any number of machines that developer uses</li>
+            <li>All seven GUARD rules, the preset and the rule docs</li>
+            <li>The offline package set</li>
+            <li>30-day refund</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>Team</h3>
+          <p class="tier-price">&pound;119 <span>one-time</span></p>
+          <ul>
+            <li><b>Up to ten developers</b> inside one organisation</li>
+            <li>Identical bundle to Solo</li>
+            <li>For internal products only, no resale</li>
+            <li>30-day refund</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <span class="buy-dark">Checkout is not linked on this page yet</span>
+        <p class="buy-dark-note" style="max-width:70ch;">The button goes live when a test purchase has confirmed that Payhip emails the download and that the delivered file installs. Until then there is nothing here to click, and the prices above are what the checkout will charge: one-time, in GBP, with any tax applied by Payhip at checkout.</p>
+        <p class="buy-dark-note" style="max-width:70ch;">Refunds: 30 days from purchase, no interrogation. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> with your order email or receipt and we refund through Payhip. The full terms are on the <a href="terms-of-service.html">prices and terms page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="kicker">After you pay</span>
+      <h2>What lands in your inbox, and what it needs</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">Payhip is the shop: it takes the payment and emails a download link to the address on the order, usually within a few minutes. Check the spam folder before emailing us, because a first-time sender from a payment provider lands there more often than anyone would like.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It is a large zip. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The paid bundle is the offline one. The NuGet packages are committed inside the zip with a relative-path <code>nuget.config</code>, so <code>dotnet build</code> and <code>dotnet test</code> restore from the bundle with no feed and no credentials. That matters on a hardened build agent, on a train, and in any repo where adding a package source needs three approvals.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The source ships. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, with the seat count written into the licence file.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="free-starter">
+    <div class="container">
+      <span class="kicker">Start free</span>
+      <h2>The free starter is the entry point</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The free starter is seven files: <code>README.md</code>, an MIT <code>LICENSE</code>, <code>.editorconfig</code>, <code>Directory.Build.props</code>, <code>agents/AGENTS.md</code>, and a two-file sample project. It is the workspace the paid rules drop into, and it is the honest way to see whether any of this fits how you work.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip of 4,604 B, and it is MIT licensed with no email gate and no account.</p>
+      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free starter is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The paid bundle is the offline one; that is the difference the money buys, along with the seven GUARD rules.</p>
+      <p style="margin-top:18px;"><span class="buy-dark">Starter ZIP: link added by the release that publishes the file</span></p>
+      <p class="guard-note" style="margin-top:12px;max-width:70ch;">The zip is served from this site at <code>/downloads/guardrails-free-1.0.0.zip</code> in the release that publishes it, and this page carries no dead link until then.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="kicker">Questions</span>
+      <h2>The four a buyer actually asks</h2>
+
+      <div class="faq-item">
+        <h3>Do I need the free starter before Solo or Team?</h3>
+        <p>No. Both paid tiers carry the same preset, rule docs and samples. The free starter is the low-risk way to see the shape of the thing, and the paid bundle replaces it rather than sitting on top of it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it work on .NET 10?</h3>
+        <p>The suite is built and verified on .NET 10. It targets the current SDK, and the analyzers are <code>netstandard2.0</code> so they load into older projects, but only .NET 10 is the tested configuration.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens if my codebase does not fit the layer names?</h3>
+        <p>The layer mapping lives in one file, <code>guardrails.json</code>: Domain, Application, Infrastructure and Api are declared once and the architecture tests read it. Rename or re-map them there and every rule follows.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is there a subscription, an update fee, or a renewal?</h3>
+        <p>No. It is a one-time payment and there is no update feed to subscribe to, no expiry and nothing to renew. Buy it once and it is yours under the licence terms.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if it does not work for me?</h3>
+        <p>Email within 30 days of purchase and we refund the full amount through Payhip. No form, no interview.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="guardrails.html#pricing">Guardrail suite</a>
+        <a href="https://agentic-architect.dev/#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Prices &amp; Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free starter, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://agentic-architect.dev/#organization",
+      "name": "Agentic Architect",
+      "url": "https://agentic-architect.dev/",
+      "logo": "https://agentic-architect.dev/og-image.jpg",
+      "email": "agenticstandardcontact@gmail.com",
+      "description": "Independent publisher and software studio building directory-scoped Cursor rules, a persistence workflow and a .NET guardrail suite for senior C#/.NET engineers.",
+      "address": { "@type": "PostalAddress", "addressCountry": "GB" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agentic-architect.dev/#website",
+      "url": "https://agentic-architect.dev/",
+      "name": "Agentic Architect",
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://agentic-architect.dev/guardrails.html#webpage",
+      "url": "https://agentic-architect.dev/guardrails.html",
+      "name": "The .NET Guardrail Suite",
+      "description": "A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" },
+      "dateModified": "2026-12-16T22:00:00Z"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guardrail suite", "item": "https://agentic-architect.dev/guardrails.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="script.js" defer></script>
+</body>
+</html>
