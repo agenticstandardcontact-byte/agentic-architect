@@ -64,6 +64,7 @@
       <p class="lede" style="max-width:70ch;">A guardrail suite for C#/.NET that makes <code>dotnet build</code> and <code>dotnet test</code> fail when an AI agent breaks an architectural rule, and prints the failure in a form the agent can read and fix itself.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests that run against compiled assemblies, a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Three words carry the rest of this page. <strong>Dependency injection</strong> is the way a .NET application is handed the services it needs, by name and from one central list, instead of each class creating them for itself. <strong>EF Core</strong> is Microsoft's database library for .NET: its types are the ones that read and write the database, which is why only the Infrastructure layer may use them. An <strong>analyzer</strong> is a plug-in to the compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for review.</p>
       <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 16 December 2026</p>
     </div>
   </section>
@@ -119,7 +120,7 @@
           <h3>Free starter</h3>
           <p class="tier-price">&pound;0</p>
           <ul>
-            <li><b>Seven files</b>, one zip, 4,604 B</li>
+            <li><b>Seven files</b>, one zip</li>
             <li>MIT licensed: commit the rules and the log for your team</li>
             <li>No account, no email address</li>
             <li>Needs the network once, to restore one analyzer package</li>
@@ -162,7 +163,7 @@
       <span class="kicker">After you pay</span>
       <h2>What lands in your inbox, and what it needs</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Payhip is the shop: it takes the payment and emails a download link to the address on the order, usually within a few minutes. Check the spam folder before emailing us, because a first-time sender from a payment provider lands there more often than anyone would like.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">It is a 52.2 MB zip (49.8 MiB): 149 files and four directories in the Solo bundle, and the same count in Team. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It is a 52.2 MB zip (49.8 MiB): 149 files in eight folders in the Solo bundle, and the same count in Team. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The install steps ship inside the archive: <code>README.md</code> describes the layout, <code>scripts/preflight.ps1</code> checks the machine before anything is added, and <code>scripts/add-to-solution.ps1</code> (with its <code>.sh</code> twin) adds the bundle to an existing solution.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The paid bundle is the offline one. The NuGet packages are committed inside the zip with a relative-path <code>nuget.config</code>, so <code>dotnet build</code> and <code>dotnet test</code> restore from the bundle with no feed and no credentials. That matters on a hardened build agent, on a train, and in any repo where adding a package source needs three approvals.</p>
       <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The source ships. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, with the seat count written into the licence file.</p>
@@ -174,7 +175,7 @@
       <span class="kicker">Start free</span>
       <h2>The free starter is the entry point</h2>
       <p style="max-width:70ch;color:var(--text-dim);">The free starter is seven files: <code>README.md</code>, an MIT <code>LICENSE</code>, <code>.editorconfig</code>, <code>Directory.Build.props</code>, <code>agents/AGENTS.md</code>, and a two-file sample project. It is the workspace the paid rules drop into, and it is the honest way to see whether any of this fits how you work.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip of 4,604 B, and it is MIT licensed with no email gate and no account.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip, and it is MIT licensed with no email gate and no account.</p>
       <p style="max-width:70ch;color:var(--text-dim);"><strong>The free starter is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The paid bundle is the offline one; that is the difference the money buys, along with the seven GUARD rules.</p>
       <p style="margin-top:18px;"><span class="buy-dark">Starter ZIP: link added by the release that publishes the file</span></p>
       <p class="guard-note" style="margin-top:12px;max-width:70ch;">The zip is served from this site at <code>/downloads/guardrails-free-1.0.0.zip</code> in the release that publishes it, and this page carries no dead link until then.</p>
