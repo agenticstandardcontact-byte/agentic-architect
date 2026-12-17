@@ -66,7 +66,7 @@
       <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Prompting asks. The compiler enforces.</h1>
       <p class="lede" style="max-width:70ch;">A guardrail suite for C#/.NET that makes <code>dotnet build</code> and <code>dotnet test</code> fail when an AI agent breaks an architectural rule, and prints the failure in a form the agent can read and fix itself.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests that run against compiled assemblies, a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests (unit tests that check how projects depend on each other) that run against compiled assemblies (the .dll files a build produces), a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Three words carry the rest of this page. <strong>Dependency injection</strong> is the way a .NET application is handed the services it needs, by name and from one central list, instead of each class creating them for itself. <strong>EF Core</strong> is Microsoft's database library for .NET: its types are the ones that read and write the database, which is why only the Infrastructure layer may use them. An <strong>analyzer</strong> is a plug-in to the compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for review.</p>
       <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 17 December 2026</p>
     </div>
@@ -76,7 +76,7 @@
     <div class="container">
       <span class="kicker">What it catches</span>
       <h2>Seven GUARD rules, each with a documentation page</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">Two are analyzers we wrote, four are architecture tests over compiled assemblies, and one is a dependency-injection graph test. Each id has a page in <code>docs/rules/</code> that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Two are analyzers we wrote, four are architecture tests over compiled assemblies (unit tests, run on the built .dll files, that check which project may call which), and one is a dependency-injection graph test. Each id has a page in <code>docs/rules/</code> that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
 
       <div class="guard-table-wrap">
       <table class="guard-table">
@@ -89,7 +89,7 @@
           <tr><td>GUARD-0003</td><td>EF Core types (<code>DbContext</code>, <code>DbSet&lt;&gt;</code>, EF namespaces) outside Infrastructure</td><td>Persistence types drift into the domain because they compile anywhere</td></tr>
           <tr><td>GUARD-0004</td><td>Vertical slice isolation: a slice referencing another slice's internals</td><td>Cross-slice shortcuts compile, so nothing stops them</td></tr>
           <tr><td>GUARD-0005</td><td>Handlers and validators are <code>sealed</code></td><td>Inherited handlers break assumptions the pipeline makes</td></tr>
-          <tr><td>GUARD-0006</td><td>No public method returns <code>IQueryable&lt;T&gt;</code></td><td>A live query escapes its unit of work and runs later, under another scope</td></tr>
+          <tr><td>GUARD-0006</td><td>No public method returns <code>IQueryable&lt;T&gt;</code>, a database query that has not run yet and can still be added to after it leaves the method</td><td>A live query escapes its unit of work and runs later, under another scope</td></tr>
           <tr><td>GUARD-0007</td><td>Captive dependency: the container is built with <code>ValidateScopes</code> and <code>ValidateOnBuild</code>, every registration is resolved, and a Singleton holding a Scoped or Transient fails the test</td><td>It is the one lifetime bug that looks fine in code review and fails under load</td></tr>
         </tbody>
       </table>
@@ -102,6 +102,10 @@
       <dl style="max-width:70ch;color:var(--text-dim);margin-top:6px;">
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">Guardrail rule</dt>
         <dd style="margin:4px 0 0;">One check the suite adds to <code>dotnet build</code> or <code>dotnet test</code>: it fails the build when the code breaks an architectural rule, instead of leaving a review comment someone can miss.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Architecture test</dt>
+        <dd style="margin:4px 0 0;">A test that checks the shape of the code rather than its output: which project is allowed to reference which, and which types may appear where. It fails the build like any other test, so a wrong dependency cannot be merged.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Compiled assemblies</dt>
+        <dd style="margin:4px 0 0;">The .dll files a build produces from your projects: the compiled form of each project, which is what the architecture tests read, so they see exactly what the compiler produced.</dd>
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">Service locator</dt>
         <dd style="margin:4px 0 0;">Code that asks a shared container for a service at run time, with <code>GetRequiredService</code> or <code>GetService</code>, instead of receiving it in the constructor - which hides what the class depends on.</dd>
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">Composition root</dt>
@@ -116,6 +120,8 @@
         <dd style="margin:4px 0 0;">A handler is the class that carries out one request or command; a validator is the class that checks a request before the handler runs.</dd>
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">Unit of work</dt>
         <dd style="margin:4px 0 0;">The boundary inside which database changes are tracked and saved together; in EF Core it is the <code>DbContext</code>, so a query that escapes it runs later under a different one.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">IQueryable&lt;T&gt;</dt>
+        <dd style="margin:4px 0 0;">A database query that has not run yet: it is a description of a query that can still be added to, and it executes when something else enumerates it, so a method returning one hands its caller a query that runs outside that method's own database scope.</dd>
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">NuGet package, restore</dt>
         <dd style="margin:4px 0 0;">A NuGet package is the file .NET installs a library from; <code>dotnet restore</code> is the command that downloads the packages a project lists before it can build.</dd>
         <dt style="font-weight:600;color:var(--text);margin-top:14px;">Solution</dt>
