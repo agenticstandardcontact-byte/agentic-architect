@@ -8,8 +8,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service — Agentic Architect</title>
-  <meta name="description" content="Terms for using the Agentic Architect website and downloading the free Cursor rules starter kit.">
+  <title>Prices &amp; Terms — Agentic Architect</title>
+  <meta name="description" content="Prices and terms for the Agentic Architect free starter and the .NET guardrail suite: Solo and Team one-time prices, what each covers, delivery, licence and the 30-day refund.">
   <link rel="canonical" href="https://agentic-architect.dev/terms-of-service.html">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="legal.css" />
@@ -18,38 +18,55 @@
 <div class="legal-container">
   <header class="legal-header">
     <a href="https://agentic-architect.dev/">&larr; Agentic Architect</a>
-    <h1>Terms of Service</h1>
-    <p class="legal-meta">Published by Agentic Architect · Last updated: 10 December 2026</p>
+    <h1>Prices &amp; Terms</h1>
+    <p class="legal-meta">Published by Agentic Architect &middot; Last updated: 17 December 2026</p>
   </header>
 
   <div class="legal-callout">
-    <p><strong>Short version:</strong> by using this site you agree to these terms. The starter kit is a free digital download and the rules are MIT-licensed. Nothing on this page is sold today; when a paid product is offered, the refund terms below apply to that purchase.</p>
+    <p><strong>Short version:</strong> the free starter is MIT-licensed and costs nothing; it needs the network once. The guardrail suite is Solo &pound;39 or Team &pound;119, one-time, with a 30-day refund. Payhip takes the payment and emails the download. There is no subscription and nothing to renew.</p>
   </div>
 
   <h2>Agreement</h2>
-  <p>These Terms of Service ("Terms") govern your use of the Agentic Architect website at <a href="https://agentic-architect.dev/">agentic-architect.dev</a> and any digital products offered there. By accessing the site, subscribing to the newsletter, or completing a purchase, you agree to these Terms and our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  <p>These Terms govern your use of the Agentic Architect website at <a href="https://agentic-architect.dev/">agentic-architect.dev</a>, the free starter, and any paid product bought through it. By using the site, subscribing to the newsletter, or completing a purchase, you agree to these Terms and our <a href="privacy-policy.html">Privacy Policy</a>.</p>
   <p>If you do not agree, do not use the site or purchase products.</p>
 
   <h2>Who we are</h2>
-  <p>Agentic Architect provides educational content and a free starter kit (scoped Cursor <code>.mdc</code> rules, ADR templates, and a <code>LEARNING_LOG.md</code> framework) for C#/.NET developers. Contact: <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
+  <p>Agentic Architect publishes educational content and software for C#/.NET developers at agentic-architect.dev. We are an independent publisher in the United Kingdom. Contact: <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
 
-  <h2>Products and delivery</h2>
-  <p>We sell <strong>digital goods only</strong>. There is no physical shipping.</p>
-  <ul>
-    <li><strong>Starter kit (free):</strong> nine Cursor rules, ADR templates, a hydrate prompt and a quickstart guide, in one ZIP downloaded from this site. No account and no email address are required.</li>
-    <li><strong>Paid products:</strong> none are on sale at the date of these Terms. The previous paid Full Kit has been withdrawn.</li>
-  </ul>
-  <p>If a paid product is offered in future, its price is shown in GBP at checkout, the provider may display an approximate conversion if you pay in another currency, and any applicable taxes are handled at checkout.</p>
+  <h2>What we sell, and what it costs</h2>
+  <p>We sell digital goods only. There is no physical shipping and no recurring charge.</p>
+  <table>
+    <thead>
+      <tr><th>Tier</th><th>Price</th><th>What it covers</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Free starter</td><td>&pound;0</td><td>Seven files: a README, an MIT licence, an <code>.editorconfig</code>, a <code>Directory.Build.props</code>, an agent contract and a two-file sample project. No account and no email address required.</td></tr>
+      <tr><td>Solo</td><td>&pound;39, one-time</td><td>The .NET guardrail suite for <strong>one developer</strong>, on any number of machines that developer uses.</td></tr>
+      <tr><td>Team</td><td>&pound;119, one-time</td><td>The same suite for <strong>up to ten developers inside one organisation</strong>, for internal products only.</td></tr>
+    </tbody>
+  </table>
+  <p>The guardrail suite is a set of seven <code>GUARD</code> rules (two analyzers we wrote, four architecture tests over compiled assemblies and one dependency-injection graph test), a preset that pins those rules and four curated analyzers at error severity, the rule documentation and a sample solution in two states: one that breaks the rules and one that fixes them.</p>
+  <p>Those four curated analyzers are <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>; they come from Microsoft and the .NET SDK, not from us, and we say so wherever the suite is described.</p>
+  <p>Six terms in that description, in plain English. An <strong>analyzer</strong> is a plug-in to the C# compiler that adds its own errors and warnings to a build, so a rule it carries fails the build instead of waiting for a code review. An <strong>architecture test</strong> is an ordinary test that reads the compiled assemblies your build produces, the <code>.dll</code> files themselves rather than the source, and fails when one project references another it is not allowed to reference. A <strong>dependency-injection graph test</strong> is a test that asks the application for its full list of services the same way it does at start-up, and fails when a service cannot be built. A <strong>preset</strong> is a settings file the build reads and applies, in this case one that already lists every rule. A <strong>curated analyzer</strong> is one written by somebody else that we chose to include, as opposed to one we wrote ourselves. <strong>Severity</strong> is the build's own setting for a rule: an error stops the build, a warning only reports.</p>
+  <p>There is no updates subscription, no expiry and no renewal, and nothing on this site promises a future version. The bundle is the one described on this page at the time of your purchase.</p>
 
-  <h2>License</h2>
-  <p>Unless stated otherwise in the product files, the Cursor rule files and templates in the kit are provided under the <strong>MIT License</strong>. You may use, modify, and distribute them in your own projects subject to the MIT terms included in the download.</p>
+  <h2>Delivery</h2>
+  <p>Payhip is the shop and the merchant of record. It takes the payment and emails a download link to the address on the order. If the email has not arrived within an hour, check the spam folder and then email us; the link is issued by Payhip, and we can resend it to the address on the order.</p>
+  <p>The paid download is a large zip. It carries the analyzer packages, the test project, the preset, the sample solution and the verification script. The packages are committed inside the zip with a relative-path <code>nuget.config</code>, so the paid bundle builds and tests with no package feed and no credentials.</p>
+  <p>The free starter is not an offline download: a build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, which needs the network once. The paid bundle is the offline one.</p>
+
+  <h2>Licence</h2>
+  <p>The free starter is provided under the <strong>MIT License</strong>. You may use, modify and distribute it in your own projects subject to the MIT terms included in the download.</p>
+  <p>The guardrail suite is <strong>licensed, not sold</strong>. Your purchase grants a non-exclusive licence for the seat count of your tier: Solo is one developer on any number of machines that developer uses, Team is up to ten developers inside one organisation for internal products. You may not redistribute, resell or publish the paid files, and you may not ship them inside a product you sell.</p>
+  <p>There is no licence key, activation server, expiry date or telemetry in the paid bundle, and the source ships with it. The licence is trust-based. It is not a lock, and nothing on this site describes it as one.</p>
   <p>Site content (blog posts, branding, marketing copy) remains our copyright. You may quote short excerpts with attribution; you may not resell or repackage the site content as a competing product.</p>
 
-  <h2>Paid products</h2>
-  <p>No paid product is on sale at the date of these Terms. If we offer one later it will be sold through a checkout provider named on this page at that time, and if we discontinue it we will make reasonable efforts to provide a final download to existing buyers.</p>
+  <h2>Taxes and currency</h2>
+  <p>Prices are shown in GBP and the amount taken at checkout is the amount stated, with any tax that applies handled by Payhip as merchant of record. Payhip may display an approximate conversion if you pay in another currency; that conversion is theirs and the order is in GBP.</p>
 
   <h2>Refunds</h2>
-  <p>For purchases of the Full Kit made before 10 December 2026, we offered a <strong>30-day refund</strong>. If you bought it and it did not meet your expectations, email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> within 30 days of purchase with your order email or receipt. We will process a full refund through the provider that took the payment. No interrogation, no hoops.</p>
+  <p>Any paid purchase can be refunded within <strong>30 days</strong> of the purchase date, for any reason. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> with your order email or receipt and we process a full refund through Payhip, the provider that took the payment. No form, no interview, no hoops.</p>
+  <p>Purchases of the earlier Full Kit made before 10 December 2026 are covered by the 30-day refund that applied at the time of that purchase; if that window has passed, email us and we will still look at it.</p>
   <p>The free starter costs nothing, so there is nothing to refund and no charge to dispute. Chargebacks without contacting us first may result in revocation of download access.</p>
 
   <h2>Acceptable use</h2>
@@ -57,7 +74,7 @@
   <ul>
     <li>Use the site for unlawful purposes or to distribute malware.</li>
     <li>Scrape or overload the site in ways that impair service for others.</li>
-    <li>Resell the starter rules as-is without adding substantial value (white-label resale).</li>
+    <li>Resell the starter or the paid suite as-is without adding substantial value (white-label resale).</li>
     <li>Misrepresent affiliation with Agentic Architect or imply endorsement of your own products.</li>
   </ul>
 
@@ -65,17 +82,17 @@
   <p>Our content discusses tools such as Cursor, JetBrains Rider, GitHub Copilot, and others. We are not affiliated with those vendors unless explicitly stated. Your use of third-party software is governed by their terms. Some outbound links are affiliate links; see <a href="affiliate-disclosure.html">Affiliate &amp; Sponsorship Disclosure</a>.</p>
 
   <h2>Disclaimer of warranties</h2>
-  <p>The site and digital products are provided <strong>"as is"</strong>. We are experienced .NET practitioners, but we do not guarantee that the rules will fit every codebase, that AI tools will behave predictably, or that following the kit will prevent all architectural regressions. You are responsible for reviewing and adapting any code or rules before use in production.</p>
+  <p>The site and digital products are provided <strong>"as is"</strong>. We are experienced .NET practitioners, but we do not guarantee that the rules will fit every codebase, that AI tools will behave predictably, or that following the suite will prevent all architectural regressions. You are responsible for reviewing and adapting any code or rules before use in production.</p>
 
   <h2>Limitation of liability</h2>
-  <p>To the fullest extent permitted by law, Agentic Architect is not liable for indirect, incidental, or consequential damages arising from use of the site or kit, including lost profits, data loss, or production incidents. Our total liability for any claim relating to a paid purchase is limited to the amount you paid for that purchase.</p>
+  <p>To the fullest extent permitted by law, Agentic Architect is not liable for indirect, incidental, or consequential damages arising from use of the site or the products, including lost profits, data loss, or production incidents. Our total liability for any claim relating to a paid purchase is limited to the amount you paid for that purchase.</p>
   <p>Nothing in these Terms excludes liability for death or personal injury caused by negligence, fraud, or other liability that cannot be excluded under UK law.</p>
 
   <h2>Newsletter</h2>
   <p>By subscribing you consent to receive emails from us. You can unsubscribe at any time. Newsletter signup is governed by our <a href="privacy-policy.html">Privacy Policy</a>.</p>
 
   <h2>Changes</h2>
-  <p>We may update these Terms when pricing, delivery, or legal requirements change. The "Last updated" date will reflect the revision. Material changes will be posted on this page. Purchases completed before a change remain subject to the Terms in effect at purchase time for refund and license questions.</p>
+  <p>We may update these Terms when pricing, delivery, or legal requirements change. The "Last updated" date will reflect the revision. Material changes will be posted on this page. Purchases completed before a change remain subject to the Terms in effect at purchase time for refund and licence questions.</p>
 
   <h2>Governing law</h2>
   <p>These Terms are governed by the laws of <strong>England and Wales</strong>. Disputes are subject to the exclusive jurisdiction of the courts of England and Wales, without prejudice to mandatory consumer rights in your country of residence if you are an EU/UK consumer.</p>
@@ -84,7 +101,7 @@
   <p>Support, refunds, and legal questions: <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
 
   <footer class="legal-footer">
-    <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="affiliate-disclosure.html">Affiliate Disclosure</a></p>
+    <p><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="affiliate-disclosure.html">Affiliate Disclosure</a></p>
     <p><a href="https://agentic-architect.dev/">&larr; Back to Agentic Architect</a></p>
   </footer>
 </div>
