@@ -30,6 +30,7 @@
     .tier-card li b { color: var(--text); }
     .buy-dark { display: inline-block; padding: 14px 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); color: var(--text-muted); font-size: 0.98rem; margin-top: 18px; }
     .buy-dark-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+.tier-cta { display: block; width: 100%; margin-top: 18px; padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: transparent; color: var(--text-muted); font: inherit; font-size: 0.95rem; cursor: not-allowed; opacity: 0.55; }
     .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; }
     .faq-item h3 { font-size: 1rem; margin: 0 0 8px; color: var(--text); }
     .faq-item p { margin: 0; color: var(--text-dim); font-size: 0.94rem; line-height: 1.7; }
@@ -88,6 +89,8 @@
         </tbody>
       </table>
 
+      <p class="guard-note" style="max-width:70ch;">The bundle documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
+
       <h3 style="margin-top:34px;">What we did not write</h3>
       <p style="max-width:70ch;color:var(--text-dim);">Four of the checks in the preset are curated analyzers from Microsoft and the .NET SDK, not ours: <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>. The suite pins them at <strong>error</strong> so they fail the build instead of producing a warning nobody reads. We do not claim to have written them, and the README and the rule docs keep that split visible.</p>
       <p class="guard-note" style="max-width:70ch;">The pinning is the part that is ours: a curated analyzer that ships as a warning is a suggestion, and an agent treats suggestions as optional.</p>
@@ -109,6 +112,7 @@
       <span class="kicker">What it costs</span>
       <h2>Free starter, Solo, or Team</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Both paid tiers are a one-time payment for the same bundle; the difference is the seat count and who may use it. There is nothing to renew and no subscription.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">What you buy is the bundle as it ships on the day you buy it. There is no subscription, nothing to renew, and no promise of future updates: the version described on this page is the version that arrives.</p>
 
       <div class="tier-grid">
         <div class="tier-card">
@@ -130,6 +134,7 @@
             <li>The offline package set</li>
             <li>30-day refund</li>
           </ul>
+          <button type="button" class="tier-cta" disabled="disabled" aria-disabled="true">Buy Solo &mdash; &pound;39</button>
         </div>
         <div class="tier-card">
           <h3>Team</h3>
@@ -140,12 +145,13 @@
             <li>For internal products only, no resale</li>
             <li>30-day refund</li>
           </ul>
+          <button type="button" class="tier-cta" disabled="disabled" aria-disabled="true">Buy Team &mdash; &pound;119</button>
         </div>
       </div>
 
       <div style="margin-top:32px;">
-        <span class="buy-dark">Checkout is not linked on this page yet</span>
-        <p class="buy-dark-note" style="max-width:70ch;">The button goes live when a test purchase has confirmed that Payhip emails the download and that the delivered file installs. Until then there is nothing here to click, and the prices above are what the checkout will charge: one-time, in GBP, with any tax applied by Payhip at checkout.</p>
+        <span class="buy-dark">Buy buttons are disabled until a test purchase confirms delivery</span>
+        <p class="buy-dark-note" style="max-width:70ch;">The buttons above are disabled on purpose. They go live when a test purchase has confirmed that Payhip emails the download and that the delivered file installs; until then there is nothing here to click, and the prices above are what the checkout will charge: one-time, in GBP, with any tax applied by Payhip at checkout.</p>
         <p class="buy-dark-note" style="max-width:70ch;">Refunds: 30 days from purchase, no interrogation. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> with your order email or receipt and we refund through Payhip. The full terms are on the <a href="terms-of-service.html">prices and terms page</a>.</p>
       </div>
     </div>
@@ -156,7 +162,8 @@
       <span class="kicker">After you pay</span>
       <h2>What lands in your inbox, and what it needs</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Payhip is the shop: it takes the payment and emails a download link to the address on the order, usually within a few minutes. Check the spam folder before emailing us, because a first-time sender from a payment provider lands there more often than anyone would like.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">It is a large zip. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It is a 52.2 MB zip (49.8 MiB): 149 files and four directories in the Solo bundle, and the same count in Team. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The install steps ship inside the archive: <code>README.md</code> describes the layout, <code>scripts/preflight.ps1</code> checks the machine before anything is added, and <code>scripts/add-to-solution.ps1</code> (with its <code>.sh</code> twin) adds the bundle to an existing solution.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The paid bundle is the offline one. The NuGet packages are committed inside the zip with a relative-path <code>nuget.config</code>, so <code>dotnet build</code> and <code>dotnet test</code> restore from the bundle with no feed and no credentials. That matters on a hardened build agent, on a train, and in any repo where adding a package source needs three approvals.</p>
       <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The source ships. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, with the seat count written into the licence file.</p>
     </div>
