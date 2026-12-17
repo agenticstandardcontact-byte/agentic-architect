@@ -97,6 +97,35 @@
 
       <p class="guard-note" style="max-width:70ch;">The bundle documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
 
+      <h3 id="plain-english" style="margin-top:34px;">Every technical term above, in plain English</h3>
+      <p style="max-width:70ch;color:var(--text-dim);">The rule table uses a handful of .NET words a buyer may not work with daily. Each is defined here once, so nothing above has to be taken on trust.</p>
+      <dl style="max-width:70ch;color:var(--text-dim);margin-top:6px;">
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Guardrail rule</dt>
+        <dd style="margin:4px 0 0;">One check the suite adds to <code>dotnet build</code> or <code>dotnet test</code>: it fails the build when the code breaks an architectural rule, instead of leaving a review comment someone can miss.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Service locator</dt>
+        <dd style="margin:4px 0 0;">Code that asks a shared container for a service at run time, with <code>GetRequiredService</code> or <code>GetService</code>, instead of receiving it in the constructor - which hides what the class depends on.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Composition root</dt>
+        <dd style="margin:4px 0 0;">The one place where the application is assembled and the dependency container is built, normally <code>Program.cs</code>.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Singleton, Scoped, Transient</dt>
+        <dd style="margin:4px 0 0;">The three lifetimes decide how long the container keeps a service: a Singleton is created once and shared by everything, a Scoped one is created once per request (or per unit of work), and a Transient one is created fresh every time it is asked for.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Vertical slice</dt>
+        <dd style="margin:4px 0 0;">One feature's folder holding its request, handler, validation, response and tests together, rather than spreading each of those across a layer folder shared by every feature.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Sealed</dt>
+        <dd style="margin:4px 0 0;">The C# modifier that stops a class being inherited from.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Handler, validator</dt>
+        <dd style="margin:4px 0 0;">A handler is the class that carries out one request or command; a validator is the class that checks a request before the handler runs.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Unit of work</dt>
+        <dd style="margin:4px 0 0;">The boundary inside which database changes are tracked and saved together; in EF Core it is the <code>DbContext</code>, so a query that escapes it runs later under a different one.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">NuGet package, restore</dt>
+        <dd style="margin:4px 0 0;">A NuGet package is the file .NET installs a library from; <code>dotnet restore</code> is the command that downloads the packages a project lists before it can build.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Solution</dt>
+        <dd style="margin:4px 0 0;">The <code>.sln</code> file that lists the projects a build compiles together.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">Gate test</dt>
+        <dd style="margin:4px 0 0;">A test wired into continuous integration so a pull request cannot merge while it fails.</dd>
+        <dt style="font-weight:600;color:var(--text);margin-top:14px;">.NET SDK, netstandard2.0</dt>
+        <dd style="margin:4px 0 0;">The .NET SDK is the toolchain that supplies <code>dotnet build</code> and the compiler; <code>netstandard2.0</code> is an older .NET API surface the analyzers also target, so they work in projects that have not moved to current .NET.</dd>
+      </dl>
+
       <h3 style="margin-top:34px;">What we did not write</h3>
       <p style="max-width:70ch;color:var(--text-dim);">Four of the checks in the preset are curated analyzers from Microsoft and the .NET SDK, not ours: <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>. The suite pins them at <strong>error</strong> so they fail the build instead of producing a warning nobody reads. We do not claim to have written them, and the README and the rule docs keep that split visible.</p>
       <p class="guard-note" style="max-width:70ch;">The pinning is the part that is ours: a curated analyzer that ships as a warning is a suggestion, and an agent treats suggestions as optional.</p>
