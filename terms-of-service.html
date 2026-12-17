@@ -19,7 +19,7 @@
   <header class="legal-header">
     <a href="https://agentic-architect.dev/">&larr; Agentic Architect</a>
     <h1>Prices &amp; Terms</h1>
-    <p class="legal-meta">Published by Agentic Architect &middot; Last updated: 16 December 2026</p>
+    <p class="legal-meta">Published by Agentic Architect &middot; Last updated: 17 December 2026</p>
   </header>
 
   <div class="legal-callout">
@@ -47,6 +47,7 @@
   </table>
   <p>The guardrail suite is a set of seven <code>GUARD</code> rules (two analyzers we wrote, four architecture tests over compiled assemblies and one dependency-injection graph test), a preset that pins those rules and four curated analyzers at error severity, the rule documentation and a sample solution in two states: one that breaks the rules and one that fixes them.</p>
   <p>Those four curated analyzers are <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>; they come from Microsoft and the .NET SDK, not from us, and we say so wherever the suite is described.</p>
+  <p>Six terms in that description, in plain English. An <strong>analyzer</strong> is a plug-in to the C# compiler that adds its own errors and warnings to a build, so a rule it carries fails the build instead of waiting for a code review. An <strong>architecture test</strong> is an ordinary test that reads the compiled assemblies your build produces, the <code>.dll</code> files themselves rather than the source, and fails when one project references another it is not allowed to reference. A <strong>dependency-injection graph test</strong> is a test that asks the application for its full list of services the same way it does at start-up, and fails when a service cannot be built. A <strong>preset</strong> is a settings file the build reads and applies, in this case one that already lists every rule. A <strong>curated analyzer</strong> is one written by somebody else that we chose to include, as opposed to one we wrote ourselves. <strong>Severity</strong> is the build's own setting for a rule: an error stops the build, a warning only reports.</p>
   <p>There is no updates subscription, no expiry and no renewal, and nothing on this site promises a future version. The bundle is the one described on this page at the time of your purchase.</p>
 
   <h2>Delivery</h2>
