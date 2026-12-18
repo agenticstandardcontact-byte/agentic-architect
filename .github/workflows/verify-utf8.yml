@@ -63,3 +63,11 @@ jobs:
 
       - name: Retired origin guard self-test
         run: python .github/checks/test_check_origins.py
+
+      # agentic-architect#92: Auto ads cannot be capped per page from the AdSense
+      # console, so the page itself has to be thick enough to carry the loader.
+      - name: Ad word gate
+        run: python .github/checks/check_ad_word_gate.py .
+
+      - name: Ad word gate self-test
+        run: python .github/checks/check_ad_word_gate.py --selftest
