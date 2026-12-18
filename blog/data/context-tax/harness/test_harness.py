@@ -402,5 +402,95 @@ class CheckNamesTests(unittest.TestCase):
         self.assertIn("AA_NAME_DENYLIST", result.stdout)
 
 
+class PinTests(unittest.TestCase):
+    """The lab is pinned to one commit: a checkout anywhere else must not be measured."""
+
+    def build(self, tmp: str):
+        root = Path(tmp)
+        data = root / "data"
+        repo = root / "lab"
+        (repo / "src" / "Api").mkdir(parents=True)
+        (repo / "src" / "Api" / "Endpoint.cs").write_text("class A {}\n", encoding="utf-8")
+        git = ["git", "-c", "user.email=test@example.com", "-c", "user.name=test"]
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        subprocess.run(git + ["add", "."], cwd=repo, check=True)
+        subprocess.run(git + ["commit", "-qm", "pinned"], cwd=repo, check=True)
+        pinned = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True
+        ).stdout.strip()
+        (repo / "src" / "Api" / "Later.cs").write_text("class B {}\n", encoding="utf-8")
+        subprocess.run(git + ["add", "."], cwd=repo, check=True)
+        subprocess.run(git + ["commit", "-qm", "moved on"], cwd=repo, check=True)
+        later = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True
+        ).stdout.strip()
+
+        copy_fixture_set(data)
+        (data / "sessions.csv").write_text(",".join(schema.COLUMNS) + "\n", encoding="utf-8")
+        tasks = json.loads((data / "tasks.json").read_text(encoding="utf-8"))
+        (data / "order.json").write_text(json.dumps(prepare.build_order(tasks, 7)), encoding="utf-8")
+        (data / "config.json").write_text(
+            json.dumps(
+                {
+                    "operator": "op-test",
+                    "machine_id": "test-box",
+                    "repo_path": str(repo),
+                    "repo_commit": pinned,
+                    "defaults": {"cursor_version": "2.1.0", "model": "test-model"},
+                }
+            ),
+            encoding="utf-8",
+        )
+        return data, repo, pinned, later
+
+    def preflight(self, data: Path, *extra: str):
+        return subprocess.run(
+            [
+                sys.executable,
+                str(HARNESS / "run_session.py"),
+                "--data-dir",
+                str(data),
+                "--non-interactive",
+                "--dry-run",
+                *extra,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+
+    def test_checkout_off_the_pin_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data, repo, pinned, later = self.build(tmp)
+            result = self.preflight(data)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("refused:", result.stdout)
+            self.assertIn(f"pins {pinned[:8]}", result.stdout)
+            self.assertIn(later[:8], result.stdout)
+            self.assertNotIn("slot ", result.stdout)
+
+    def test_the_bypass_needs_the_reason_and_records_nothing_without_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data, repo, pinned, later = self.build(tmp)
+            blank = self.preflight(data, "--allow-commit-change")
+            self.assertEqual(blank.returncode, 1, blank.stdout + blank.stderr)
+            self.assertIn("needs the reason", blank.stdout)
+            for note in (" ", "\t"):
+                self.assertEqual(self.preflight(data, "--allow-commit-change", "--note", note).returncode, 1)
+            given = self.preflight(data, "--allow-commit-change", "--note", "operator box drift, logged")
+            self.assertEqual(given.returncode, 0, given.stdout + given.stderr)
+            self.assertIn(f"repo:    {repo} @ {later[:8]}", given.stdout)
+
+    def test_checkout_on_the_pin_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data, repo, pinned, later = self.build(tmp)
+            subprocess.run(["git", "checkout", "-q", pinned], cwd=repo, check=True)
+            result = self.preflight(data)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn(f"repo:    {repo} @ {pinned[:8]}", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

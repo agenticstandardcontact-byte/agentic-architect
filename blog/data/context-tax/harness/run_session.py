@@ -323,7 +323,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--non-interactive", action="store_true", help="no prompts; counters default to 0")
     parser.add_argument("--discard", metavar="REASON", help="log the session as discarded with this reason")
     parser.add_argument("--allow-dirty", action="store_true", help="start even if the repo has uncommitted changes")
-    parser.add_argument("--allow-commit-change", action="store_true", help="ignore a repo_commit pin mismatch")
+    parser.add_argument(
+        "--allow-commit-change",
+        action="store_true",
+        help="run even though the checkout is not the pinned commit (requires --note)",
+    )
     parser.add_argument("--no-verify", action="store_true", help="skip the task verify command")
     parser.add_argument("--note", default="", help="free-text note for the row")
     args = parser.parse_args(argv)
@@ -347,11 +351,18 @@ def main(argv: list[str] | None = None) -> int:
             )
         repo_commit = git(repo, "rev-parse", "HEAD").strip()
         pinned = config.get("repo_commit")
-        if pinned and pinned != repo_commit and not args.allow_commit_change:
-            raise Refused(
-                f"{repo} is at {repo_commit[:8]} but config.json pins {str(pinned)[:8]}. "
-                "Check out the pinned commit, or pass --allow-commit-change and say why in the note."
-            )
+        if pinned and pinned != repo_commit:
+            if not args.allow_commit_change:
+                raise Refused(
+                    f"{repo} is at {repo_commit[:8]} but config.json pins {str(pinned)[:8]}. "
+                    "Check out the pinned commit, or pass --allow-commit-change and say why in the note."
+                )
+            if not args.note.strip():
+                raise Refused(
+                    f"{repo} is at {repo_commit[:8]} but config.json pins {str(pinned)[:8]}, and "
+                    "--allow-commit-change records that deviation, so it needs the reason: "
+                    'pass --note "why this session runs off the pin".'
+                )
 
         banner(
             f"slot {slot['order_index']}  arm={slot['arm']}  task={task['id']}  attempt {slot['attempt']}\n"
