@@ -71,3 +71,11 @@ jobs:
 
       - name: Ad word gate self-test
         run: python .github/checks/check_ad_word_gate.py --selftest
+
+      # A Content-Type that omits its charset is latent mojibake: the file is
+      # pure ASCII today and the browser guesses the day it is not (site #112).
+      - name: Content-Type charset guard
+        run: python .github/checks/check_mime_charset.py .
+
+      - name: Content-Type charset guard self-test
+        run: python .github/checks/test_check_mime_charset.py
