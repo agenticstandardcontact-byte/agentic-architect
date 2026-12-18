@@ -343,13 +343,32 @@ class OperatorAliasTests(unittest.TestCase):
 
 
 class CheckNamesTests(unittest.TestCase):
-    """check_names.py reads a local deny-list and never prints the matched name."""
+    """check_names.py reads a local deny-list and never prints the matched name.
 
-    def run_scan(self, names: list[str]) -> subprocess.CompletedProcess:
+    Each case scans its own fixture tree in a temporary directory, so the suite
+    needs neither a git index nor the published sessions.csv / summary.json.
+    """
+
+    CLEAN = "<h1>Context tax</h1>\n"
+
+    def make_case(self, tmp: str, pages: dict[str, str], names: list[str]) -> tuple[Path, Path]:
+        root = Path(tmp) / "tree"
+        for relative, text in pages.items():
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+        deny = Path(tmp) / "deny.txt"
+        deny.write_text("\n".join(names) + "\n", encoding="utf-8", newline="\n")
+        return root, deny
+
+    def run_scan(self, names: list[str], pages: dict[str, str]) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:
-            deny = Path(tmp) / "deny.txt"
-            deny.write_text("\n".join(names), encoding="utf-8")
-            env = {"AA_NAME_DENYLIST": str(deny), "PATH": os.environ.get("PATH", "")}
+            root, deny = self.make_case(tmp, pages, names)
+            env = {
+                "AA_NAME_DENYLIST": str(deny),
+                "AA_NAME_ROOT": str(root),
+                "PATH": os.environ.get("PATH", ""),
+            }
             return subprocess.run(
                 [sys.executable, str(HARNESS / "check_names.py")],
                 capture_output=True,
@@ -359,23 +378,26 @@ class CheckNamesTests(unittest.TestCase):
 
     def test_clean_list_passes(self):
         absent = "zqx" + "-no-such-name-" + "zqx"
-        result = self.run_scan([absent])
+        result = self.run_scan([absent], {"index.html": self.CLEAN})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("0 deny-listed names found", result.stdout)
 
     def test_present_name_fails_without_echoing_it(self):
         present = "Agentic " + "Architect"
-        result = self.run_scan([present])
+        result = self.run_scan([present], {"index.html": f"<h1>{present}</h1>\n"})
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("index.html", result.stdout)
         self.assertNotIn(present, result.stdout + result.stderr)
 
     def test_missing_denylist_is_a_refusal(self):
-        result = subprocess.run(
-            [sys.executable, str(HARNESS / "check_names.py")],
-            capture_output=True,
-            text=True,
-            env={"PATH": os.environ.get("PATH", "")},
-        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _ = self.make_case(tmp, {"index.html": self.CLEAN}, ["zqx-no-such-name-zqx"])
+            result = subprocess.run(
+                [sys.executable, str(HARNESS / "check_names.py")],
+                capture_output=True,
+                text=True,
+                env={"AA_NAME_ROOT": str(root), "PATH": os.environ.get("PATH", "")},
+            )
         self.assertEqual(result.returncode, 2)
         self.assertIn("AA_NAME_DENYLIST", result.stdout)
 

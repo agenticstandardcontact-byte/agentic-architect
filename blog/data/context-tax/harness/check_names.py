@@ -12,6 +12,10 @@ Run it before every commit that touches this directory, and in CI with the list
 supplied as a secret. Matches are reported by file and deny-list line number, so
 the name itself never appears in a log.
 
+The scan root is the repository above this file. Set AA_NAME_ROOT to scan another
+directory instead - a fixture tree, or a release archive extracted without .git,
+which is walked on disk because it carries no index.
+
 Exit codes: 0 clean, 1 a tracked file matched, 2 no usable deny-list.
 """
 
@@ -23,6 +27,7 @@ import sys
 from pathlib import Path
 
 ENV_VAR = "AA_NAME_DENYLIST"
+ROOT_ENV = "AA_NAME_ROOT"
 
 
 def load_names() -> list[tuple[int, str]]:
@@ -46,7 +51,15 @@ def load_names() -> list[tuple[int, str]]:
     return names
 
 
-def repo_root() -> Path:
+def scan_root() -> Path:
+    """The tree to scan: AA_NAME_ROOT when set, otherwise the repository above this file."""
+    override = os.environ.get(ROOT_ENV, "").strip()
+    if override:
+        root = Path(os.path.expandvars(os.path.expanduser(override)))
+        if not root.is_dir():
+            print(f"{ROOT_ENV} points at {root}, which is not a directory.")
+            raise SystemExit(2)
+        return root.resolve()
     root = Path(__file__).resolve().parents[4]
     if not (root / ".git").exists():
         print(f"could not find the repository root above {Path(__file__).resolve()}.")
@@ -55,6 +68,13 @@ def repo_root() -> Path:
 
 
 def tracked_files(root: Path) -> list[str]:
+    """Paths to scan: the git index, or every file on disk when the tree has no .git."""
+    if not (root / ".git").exists():
+        return sorted(
+            path.relative_to(root).as_posix()
+            for path in root.rglob("*")
+            if path.is_file() and ".git" not in path.relative_to(root).parts
+        )
     result = subprocess.run(
         ["git", "-C", str(root), "ls-files", "-z"],
         capture_output=True,
@@ -65,7 +85,7 @@ def tracked_files(root: Path) -> list[str]:
 
 def main() -> int:
     names = load_names()
-    root = repo_root()
+    root = scan_root()
     hits: list[tuple[str, int]] = []
     scanned = 0
     for relative in tracked_files(root):
