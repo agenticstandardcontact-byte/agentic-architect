@@ -68,6 +68,10 @@ def main() -> int:
         "the public dataset behind the context-tax benchmark - 17 files, 10 pre-registered .NET tasks, "
         "a frozen 29-column session schema and the harness that runs it"
     )
+    lines.append(
+        f"- [The context tax, measured: 62.5 h and GBP4,687.50 a year]({SITE}/learn/cursor-context-tax.html): "
+        "the per-session and per-year cost of Cursor losing its context, worked through end to end"
+    )
     lines.extend(
         [
             "",
