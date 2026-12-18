@@ -7,7 +7,9 @@ name: link-check
 # Two origins, one script:
 #   pull_request - the checked-out tree served on 127.0.0.1, so a branch that
 #                  adds a dead internal link goes red before merge
-#   push to main - the live site, so a page that deployed wrong goes red
+#   after deploy - the live site, but only once the deploy for that sha has
+#                  completed successfully, so a page that deployed wrong - and
+#                  nothing else - goes red
 #   weekly       - the live site, so rot at third parties (a moved doc page, a
 #                  dead affiliate ID) surfaces without anyone clicking
 #
@@ -16,7 +18,15 @@ name: link-check
 # cannot pass by being quiet.
 
 on:
-  push:
+  # Ordering, not just scheduling: the live-site step below must not probe
+  # production before the deploy of the same sha has finished. On `push` it ran
+  # in parallel with Static Web Apps, so any merge that added a page probed a
+  # URL the edge did not serve yet and went red on its own deploy (site#126:
+  # run 49279331127 probed at 11:49:52Z while that deploy settled at 11:53:23Z).
+  # So: run when the deploy workflow completes, not on the push itself.
+  workflow_run:
+    workflows: ["Azure Static Web Apps CI/CD"]
+    types: [completed]
     branches: [main]
   pull_request:
   schedule:
@@ -33,11 +43,18 @@ concurrency:
 jobs:
   links:
     name: Every link answers
+    # A deploy that failed has no new bytes to read and is already red itself.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # On workflow_run the default checkout is the branch tip, which can be
+          # ahead of the sha that just deployed. Pin the tree to the triggering
+          # run so the pages probed are the pages that were just deployed.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
