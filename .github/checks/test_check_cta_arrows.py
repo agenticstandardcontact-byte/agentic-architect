@@ -167,12 +167,12 @@ case("3 of 4 arrows on the fourth page fails", 1, "expected at least 4",
      _arrow_lost_four)
 
 
-# 7. Raw U+2192 instead of the entity.
+# 7. Raw U+2192 is a valid arrow (#58): it renders exactly like the entity.
 def _raw_arrow(root: Path) -> None:
     _mutate(root, "learn/index.html", "&rarr;", "\u2192")
 
 
-case("raw U+2192 fails", 1, "raw U+2192", _raw_arrow)
+case("raw U+2192 counts as an arrow and passes", 0, "", _raw_arrow)
 
 
 # 8. A file the guard watches going missing is a failure, not a skip.
