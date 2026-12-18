@@ -10,10 +10,10 @@ ever, and the next PR fails with "This Static Web App already has the maximum
 number of staging environments".
 
 Usage:
-  python scripts/swa_previews.py status
-  python scripts/swa_previews.py prune            # dry run: prints the plan
-  python scripts/swa_previews.py prune --apply    # deletes STALE previews only
-  python scripts/swa_previews.py selftest
+  python tools/swa_previews.py status
+  python tools/swa_previews.py prune            # dry run: prints the plan
+  python tools/swa_previews.py prune --apply    # deletes STALE previews only
+  python tools/swa_previews.py selftest
 
 An environment is matched to its pull request by its source branch, not by the
 environment name: measured 2026-12-17, environment "88" belongs to PR #132.

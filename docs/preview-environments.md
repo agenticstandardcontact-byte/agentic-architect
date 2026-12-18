@@ -2,6 +2,8 @@
 
 Every pull request against `main` gets its own preview (pre-production) environment through `.github/workflows/azure-static-web-apps-ambitious-grass-09cd4cc10.yml`.
 
+Azure's own name for these is a **staging environment**: the error message and the quota table below say staging where this page says preview, and the two words mean exactly the same thing.
+
 The `agentic-architect` Static Web App is on the **Free** plan, and the Free plan allows **3 preview environments** at a time (Standard allows 10). The quota table is https://learn.microsoft.com/en-us/azure/static-web-apps/quotas.
 
 ## What the failure looks like
@@ -19,11 +21,11 @@ Run 49596948633 on PR #133 (`f1c581b8`) is the recorded example: the same head f
 
 A preview's lifecycle is tied to its pull request, and the deletion is done by the `Close Pull Request Job` in that same workflow, which runs on `pull_request: closed`.
 
-That workflow is currently `disabled_manually` (see `gh workflow list --all`), so the close job never runs and a merged PR leaves its environment behind for ever.
+That workflow is currently `disabled_manually` (see `gh workflow list --all`). That is the state `gh` reports for a workflow somebody switched off by hand, and while it reads that way GitHub starts none of the workflow's jobs, so the close job never runs and a merged PR leaves its environment behind for ever.
 
 ## Clear the limit by hand
 
-One line, from the repository root, with `az` logged in to the subscription that owns the app:
+One line, from the repository root, with `az` (the Azure CLI, Microsoft's command-line tool for Azure) logged in to the **subscription** that owns the app. A subscription is the billing and access container the app's Azure resources are created in:
 
 ```powershell
 python tools/swa_previews.py prune --apply
@@ -38,6 +40,8 @@ If the tool is unavailable, the underlying call is:
 ```powershell
 az rest --method delete --url "https://management.azure.com/subscriptions/<sub>/resourceGroups/rg-agentic-architect/providers/Microsoft.Web/staticSites/agentic-architect/builds/<pr-number>?api-version=2022-09-01"
 ```
+
+In that URL `rg-agentic-architect` is the **resource group**, the folder Azure keeps related resources in (this one holds the Static Web App), `<sub>` is the subscription ID, and `api-version=2022-09-01` names the version of the Azure management REST API the call uses: each version pins the exact shape of the URL and the answer, and this command was written against that one.
 
 ## Measured state, 2026-12-17
 
