@@ -41,11 +41,11 @@ If the tool is unavailable, the underlying call is:
 az rest --method delete --url "https://management.azure.com/subscriptions/<sub>/resourceGroups/rg-agentic-architect/providers/Microsoft.Web/staticSites/agentic-architect/builds/<env-name>?api-version=2022-09-01"
 ```
 
-In that URL `rg-agentic-architect` is the **resource group**, the folder Azure keeps related resources in (this one holds the Static Web App), `<sub>` is the subscription ID, and `api-version=2022-09-01` names the version of the Azure management REST API the call uses: each version pins the exact shape of the URL and the answer, and this command was written against that one. `<env-name>` is the name Azure gave the environment, and it is **not** the pull-request number: an environment is matched to its pull request by its source branch (measured 2026-12-17, environment `88` belongs to PR #132), so read the name from `python tools/swa_previews.py status` instead of working it out from a PR number.
+In that URL `rg-agentic-architect` is the **resource group**, the folder Azure keeps related resources in (this one holds the Static Web App), `<sub>` is the subscription ID, and `api-version=2022-09-01` names the version of the Azure management REST API the call uses: each version pins the exact shape of the URL and the answer, and this command was written against that one. `<env-name>` is the name Azure gave the environment, which is not the pull-request number by rule: an environment is matched to its pull request by its source branch (measured 2026-12-17, environment `88` belongs to PR #132 while `138` happens to be PR #138), so read the name from `python tools/swa_previews.py status` instead of working it out from a PR number.
 
 ## Measured state, 2026-12-17
 
-Before: three environments - `default` (production), `88` and `138`. An environment name is not a pull-request number: `88` is the environment for PR #132, matched by its source branch, and it was stale because that pull request is closed; `138` was in use by an open pull request and was kept. Running `python tools/swa_previews.py prune --apply` deleted `88`, and `status` then reported `RESULT environments=2 stale=0`.
+Before: three environments - `default` (production), `88` and `138`. An environment name is not a pull-request number by rule: `88` is the environment for PR #132, matched by its source branch, and it was stale because that pull request is closed; `138` was in use by an open pull request and was kept. Running `python tools/swa_previews.py prune --apply` deleted `88`, and `status` then reported `RESULT environments=2 stale=0`.
 
 ## Still open
 
