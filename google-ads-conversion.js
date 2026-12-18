@@ -23,7 +23,6 @@
       'order_id',
       'order',
       'id',
-      'payhip_sale_id',
       'receipt',
     ];
     for (const key of candidates) {
