@@ -158,16 +158,16 @@ None of these is exotic. They are the defaults the model falls back to when noth
 The Agentic Architect kit ships with a ready-to-use ef-core-reads.mdc rule. Here's the install flow:
 
 
-1. Download the starter kit — seven files, free, no email.
+1. Download the starter kit — nine rules, free, no email.
 2. Copy ef-core-reads.mdc into your .cursor/rules/ directory, nested inside a data-access subfolder.
 3. Open any file in your Infrastructure project. Cursor picks up the rule automatically.
 4. Write your next prompt normally. Watch the AI start adding AsNoTracking() without you asking.
 
 
-## Beyond EF Core: the whole starter set
+## Beyond EF Core: the whole nine-rule set
 
 
-The ef-core-reads.mdc rule is part of the seven-file free starter. Together they cover the stack a .NET service is actually made of:
+The ef-core-reads.mdc rule is one of nine in the free starter. Together they cover the stack a .NET service is actually made of:
 
 
 - result-pattern.mdc — prevents throw inside domain logic, enforces Result throughout the pipeline.
