@@ -51,3 +51,15 @@ jobs:
 
       - name: Dash placeholder guard self-test
         run: python .github/checks/test_check_dash_placeholders.py
+
+      # Fourth failure mode in the same family: a page or a canonical that points
+      # at a retired origin - an old github.io host that still resolves for
+      # anyone who saved or indexed it. link_check.py follows the links a page
+      # carries, but nothing read the metadata a crawler trusts, so that origin
+      # rotted unnoticed until someone read the dev.to API by hand.
+      # See agentic-architect #21.
+      - name: Retired origin guard
+        run: python .github/checks/check_origins.py .
+
+      - name: Retired origin guard self-test
+        run: python .github/checks/test_check_origins.py
