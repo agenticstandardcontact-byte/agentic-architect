@@ -328,6 +328,13 @@
   width: 54%;
 }
 
+.post pre, .post code, .example-pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  word-break: break-word;
+}
+
 /* ---------- Mobile (Astra-style) ---------- */
 @media (max-width: 768px) {
   .blog-hero {
@@ -376,13 +383,6 @@
     max-width: none;
   }
   .post-nav-next { text-align: left; margin-left: 0; }
-
-  .post pre, .post code, .example-pre {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    word-break: break-word;
-  }
 
   .post-table-wrap {
     margin-left: 0;
