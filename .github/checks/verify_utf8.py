@@ -25,7 +25,6 @@ from pathlib import Path
 SKIP_DIR_NAMES = {
     ".git",
     "node_modules",
-    ".cursor",
     "__pycache__",
     ".cache",
     "dist",
