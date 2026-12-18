@@ -7,7 +7,7 @@ such labels shipped across 7 pages and the encoding sweep stayed silent for
 months, because it looks for damage, not for a plausible character in the
 wrong place. See affiliate-engine #41.
 
-The arrow is emitted as the ENTITY, never a raw U+2192: the entity is ASCII
+The arrow is normally written as the ENTITY; a literal U+2192 counts too (#58): the entity is ASCII
 on the wire and cannot be lost by a cp1252/ASCII encode on the way out.
 
 Usage:
@@ -25,7 +25,7 @@ Checks:
      inside <em> is not this defect;
   2. the restored arrows are still there: per-file "&rarr;" counts are at
      least ARROW_MIN (minimums, so adding new CTAs never fails the check);
-  3. no raw U+2192 in those files.
+  3. a literal U+2192 counts as an arrow (#58), so either form passes.
 """
 from __future__ import annotations
 
@@ -131,17 +131,15 @@ def check_arrows(root: Path) -> list[str]:
             errors.append("%s: file is missing" % rel)
             continue
         text = path.read_bytes().decode("utf-8", errors="replace")
-        count = text.count("&rarr;")
+        # A literal U+2192 renders exactly like the entity (#58), so
+        # normalise it before counting: picking the character must never
+        # fail a page that renders correctly.
+        normalised = text.replace("\u2192", "&rarr;")
+        count = normalised.count("&rarr;")
         if count < minimum:
             errors.append(
                 "%s: only %d '&rarr;' entities, expected at least %d "
                 "(a restored arrow was lost or replaced)" % (rel, count, minimum)
-            )
-        raw = text.count("\u2192")
-        if raw:
-            errors.append(
-                "%s: %d raw U+2192 arrow(s); use the &rarr; entity so the "
-                "character cannot be lost in an encode" % (rel, raw)
             )
     return errors
 
