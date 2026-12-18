@@ -31,6 +31,7 @@ Important notes:
 - [Cursor for C# and .NET](https://agentic-architect.dev/blog/11-cursor-csharp-dotnet-setup.html.md): C# extensions, netcoredbg debugging, Unity
 - [Cursor + your database schema](https://agentic-architect.dev/blog/12-cursor-database-schema-efcore.html.md): EF Core schema digest, scoped rules, drift test
 - [The context tax, measured: the dataset](https://agentic-architect.dev/blog/data/context-tax/): the public dataset behind the context-tax benchmark - 17 files, 10 pre-registered .NET tasks, a frozen 29-column session schema and the harness that runs it
+- [The context tax, measured: 62.5 h and GBP4,687.50 a year](https://agentic-architect.dev/learn/cursor-context-tax.html): the per-session and per-year cost of Cursor losing its context, worked through end to end
 
 ## Hardware (local LLM / mini PC picks)
 
