@@ -1,5 +1,7 @@
 # The Scoped→Singleton DI bug your AI just suggested (and how to catch it)
 
+Published: May 19, 2026 · 6 min read
+
 Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 19 May 2026.
 
 Of all the bugs that ship to production silently, the captured-dependency lifetime bug is one of the most expensive. It compiles. It passes your tests. It runs fine in dev. Then in production, under load, it starts corrupting data across requests. And AI assistants suggest it constantly. I'll walk through why, and the one Cursor rule that catches it before merge.
@@ -99,9 +101,9 @@ Free download
 
 Seven MIT licensed files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
 
-Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
-Published: May 19, 2026
+Download the seven-file starter (guardrails-free-1.0.0.zip)
 
+Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
 
 ---
 

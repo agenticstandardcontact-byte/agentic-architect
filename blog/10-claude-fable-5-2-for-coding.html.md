@@ -126,7 +126,7 @@ alwaysApply: false
 ```
 
 
-That's the problem described in The Context Tax and the framework in How to stop Cursor forgetting your .NET architecture. A stable rule set has a second benefit with an expensive model: it's a stable prefix, which is exactly what makes prompt caching pay. The site also publishes a way to measure that re-explanation cost task by task, with the task list, session schema and harness frozen and re-runnable.
+That's the problem described in The Context Tax and the framework in How to stop Cursor forgetting your .NET architecture. A stable rule set has a second benefit with an expensive model: it's a stable prefix, which is exactly what makes prompt caching pay.
 
 
 ## Fable 5.2 or an open-weight model for cost-sensitive runs?

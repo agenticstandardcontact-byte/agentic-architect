@@ -1,5 +1,7 @@
 # Seven words that stop Cursor hallucination loops
 
+Published: May 20, 2026 · 6 min read
+
 Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 20 May 2026.
 
 You have seen this spiral: the AI invents an API that does not exist, you correct it, it apologises and invents a different wrong API, you correct it again, and twenty minutes later you are debugging the assistant instead of your code. The fix is not a longer system prompt. It is a hard stop, seven words. And optionally a rule that enforces the same behaviour before you have to type them.
@@ -71,9 +73,9 @@ Free download
 
 Seven MIT licensed files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
 
-Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
-Published: May 20, 2026
+Download the seven-file starter (guardrails-free-1.0.0.zip)
 
+Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
 
 ---
 
