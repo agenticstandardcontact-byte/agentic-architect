@@ -76,9 +76,9 @@ No preamble. No correction loop. The AI already knows.
 Free download
 
 
-### Stop Cursor's 3 most common .NET regressions — free
+### Starter Guardrails for C#/.NET
 
-Get the Agentic Architect Starter Kit: nine directory-scoped Cursor rules that prevent throw instead of Result<T>, captive DI dependencies, and missing AsNoTracking(). Installs in 3 minutes.
+Seven MIT licensed files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
 
 Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
 Published: May 18, 2026
