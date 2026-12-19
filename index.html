@@ -108,7 +108,7 @@
         "name": "Is it a subscription?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The free download costs nothing and never recurs; Solo and Team are one-time payments, not a subscription."
+          "text": "No. The free package costs nothing and never recurs; the Full package is a one-time \u00a339 payment, not a subscription."
         }
       },
       {
@@ -124,7 +124,7 @@
         "name": "What if it doesn't work for me?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The free starter costs nothing, so there is nothing to refund on it. If you bought Solo or Team and it does not fit your repo, email agenticstandardcontact@gmail.com and we will refund it."
+          "text": "The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, email agenticstandardcontact@gmail.com and we will refund it."
         }
       }
     ]
@@ -174,11 +174,11 @@
         <a href="learn/">Quick Fixes</a>
         <a href="#resources">Guides</a>
         <div class="nav-menu-ctas">
-          <a href="#free-kit-signup" class="btn btn-primary btn-sm">Get the free starter</a>
+          <a href="#free-kit-signup" class="btn btn-primary btn-sm">Install the free package</a>
         </div>
       </nav>
       <div class="nav-ctas">
-        <a href="#free-kit-signup" class="btn btn-primary btn-sm nav-cta-free">Get the free starter</a>
+        <a href="#free-kit-signup" class="btn btn-primary btn-sm nav-cta-free">Install the free package</a>
       </div>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
@@ -211,7 +211,7 @@
           </p>
 
           <div class="hero-cta-row hero-cta-row-center">
-            <a class="btn btn-primary btn-lg" href="/downloads/agentic-architect-starter.zip" download>Download the free starter — 9 rules</a>
+            <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
             <a class="btn btn-ghost btn-lg" href="#kit">See what's inside</a>
           </div>
         </div>
@@ -482,7 +482,7 @@ Ask user which lookup method exists.</code></pre>
         </div>
 
         <div class="kit-file-tree">
-          <h3>What you download (free starter)</h3>
+          <h3>What the starter ZIP contains (free sample)</h3>
           <pre>agentic-architect-starter/
 ├── .cursor/rules/     9 × .mdc (directory-scoped)
 │   ├── arch-core.mdc, dotnet-di.mdc, persistence.mdc, bug-breaker.mdc
@@ -495,12 +495,12 @@ Ask user which lookup method exists.</code></pre>
         </div>
 
         <div class="bonus-stack">
-          <h3>Deliverables included</h3>
+          <h3>In the free starter sample</h3>
           <div class="bonus-grid">
             <div class="bonus-item"><b>Nine .mdc rules</b><span>api-conventions, arch-core, bug-breaker, di-scoping, dotnet-di, ef-core-reads, persistence, result-pattern, xunit-conventions.</span></div>
             <div class="bonus-item"><b>LEARNING_LOG template</b><span>Pre-seeded ADR-style entries for a typical .NET solution.</span></div>
             <div class="bonus-item"><b>Hydrate prompt</b><span>Seeds the log from your existing codebase once.</span></div>
-            <div class="bonus-item"><b>Quickstart</b><span>ZIP → copy → hydrate, no account.</span></div>
+            <div class="bonus-item"><b>Starter sample</b><span>Free sample of the Cursor rules, no account.</span></div>
             <div class="bonus-item"><b>ADR templates</b><span>ADR-template.md and three worked examples.</span></div>
             <div class="bonus-item"><b>MIT licence</b><span>Personal and commercial use permitted.</span></div>
           </div>
@@ -603,23 +603,21 @@ Ask user which lookup method exists.</code></pre>
       </div>
     </section>
 
-    <!-- ========== FREE STARTER (direct download, no email gate) ========== -->
+    <!-- ========== INSTALL THE FREE PACKAGE ========== -->
     <section id="free-kit-signup" class="ml-capture-section">
       <div class="container">
         <div class="section-head center">
-          <span class="kicker">Free starter</span>
-          <h2>All nine Cursor rules, free — no email, no checkout.</h2>
-          <p class="lede">One ZIP: the nine directory-scoped <code>.mdc</code> rules, the <code>LEARNING_LOG.md</code> template, three worked ADR examples, the hydrate prompt, the QUICKSTART and the MIT licence.</p>
+          <span class="kicker">Install</span>
+          <h2>One command. Free, MIT-licensed, no account.</h2>
+          <p class="lede">The product is two NuGet packages. The free one, <code>AgenticArchitect.Guardrails</code>, installs the curated .NET async analyzers at error severity and fails a planted <code>async void</code> at build time as VSTHRD100.</p>
         </div>
 
         <div class="ml-capture-center">
         <div class="ml-capture-box">
-          <p class="cta-spacer-bottom">
-            <a class="btn btn-primary btn-xl" href="/downloads/agentic-architect-starter.zip" download>Download agentic-architect-starter.zip</a>
-          </p>
+          <p class="cta-spacer-bottom"><code>dotnet add package AgenticArchitect.Guardrails</code></p>
 
           <p class="ml-capture-fine">
-            Copy <code>.cursor/rules/</code> into your repo, add <code>LEARNING_LOG.md</code> from <code>templates/</code>, run the hydrate prompt once. Licensed under <a href="LICENSE.txt">MIT</a>.
+            Then build: a planted <code>async void</code> fails with VSTHRD100. Licensed under <a href="LICENSE.txt">MIT</a>. The nine Cursor <code>.mdc</code> rules stay as a free <a href="/downloads/agentic-architect-starter.zip" download>sample download</a>: a starter, not the product and not the install.
           </p>
         </div>
         </div>
@@ -631,14 +629,14 @@ Ask user which lookup method exists.</code></pre>
       <div class="container">
         <div class="section-head center">
           <span class="kicker">Pricing</span>
-          <h2>Free. No subscription, no checkout.</h2>
-          <p class="lede">Nine rules, templates and prompts in one ZIP. No account, no email address.</p>
+          <h2>Free, or &pound;39 once. No subscription.</h2>
+          <p class="lede">Two packages, two commands. No account, no seat counting.</p>
         </div>
 
         <div class="pricing-wrap">
           <div class="pricing-card">
-            <h3>The starter</h3>
-            <p class="pricing-sub">Nine scoped <code>.mdc</code> rules, a committed learning log, three worked ADR examples and a hydrate prompt. Copy into your repo, run once, done.</p>
+            <h3>Free — AgenticArchitect.Guardrails</h3>
+            <p class="pricing-sub">The curated .NET async analyzers as a NuGet package. Fails a planted <code>async void</code> at build time as VSTHRD100.</p>
 
             <div class="price-row">
               <span class="price-now">Free</span>
@@ -646,33 +644,55 @@ Ask user which lookup method exists.</code></pre>
             </div>
 
             <ul class="price-list">
-              <li><span class="ok">✓</span> 9 × .mdc rules — architecture, DI lifetimes, scoping, persistence, bug-breaker, Result&lt;T&gt;, EF Core reads, API conventions, xUnit</li>
-              <li><span class="ok">✓</span> LEARNING_LOG.md template + three worked ADR examples</li>
-              <li><span class="ok">✓</span> Hydrate prompt — seed the log from your repo</li>
-              <li><span class="ok">✓</span> MIT-licensed — commit the rules and the log for your team</li>
-              <li><span class="ok">✓</span> No email, no checkout, no account</li>
+              <li><span class="ok">✓</span> VSTHRD100, VSTHRD110, CA2012 and CA2016 at error severity</li>
+              <li><span class="ok">✓</span> One command: <code>dotnet add package AgenticArchitect.Guardrails</code></li>
+              <li><span class="ok">✓</span> MIT-licensed, no account, no email</li>
+              <li><span class="ok">✓</span> Runs in your build, no editor setting needed</li>
             </ul>
 
             <div class="pricing-trust">
-              <span>⬇ Direct ZIP download</span>
+              <span>⬇ One NuGet package</span>
               <span>⚡ No signup</span>
-              <span>📄 MIT for teams</span>
+              <span>📄 MIT</span>
             </div>
 
-            <a class="btn btn-primary btn-xl" href="/downloads/agentic-architect-starter.zip" download>
-              Download the starter — free ↓
+            <p class="pricing-fine">Delivery: NuGet.org · Licence: MIT · No account, no email</p>
+          </div>
+
+          <div class="pricing-card">
+            <h3>Paid — AgenticArchitect.Guardrails.Full</h3>
+            <p class="pricing-sub">One package with the Guardrails rules: GUARD-0001 service locator and GUARD-0002 ambient clock. Fails a planted service locator at build time as GUARD-0001.</p>
+
+            <div class="price-row">
+              <span class="price-now">&pound;39</span>
+              <span class="price-once">one-time</span>
+            </div>
+
+            <ul class="price-list">
+              <li><span class="ok">✓</span> GUARD-0001 — service locator outside the composition root</li>
+              <li><span class="ok">✓</span> GUARD-0002 — DateTime.Now/UtcNow, new Random(), Guid.NewGuid() in Domain/Application</li>
+              <li><span class="ok">✓</span> No subscription, no key, no seat counting</li>
+            </ul>
+
+            <div class="pricing-trust">
+              <span>⬇ One NuGet package</span>
+              <span>✉ Payhip gives you the package folder</span>
+              <span>↺ Refund by email</span>
+            </div>
+
+            <a class="btn btn-primary btn-xl" href="#faq" aria-disabled="true">
+              Not on sale yet
             </a>
 
-            <p class="pricing-fine">Delivery: one static ZIP · Licence: MIT · No account, no email</p>
+            <p class="pricing-fine">When it goes on sale: add the package folder from Payhip as a NuGet source, then <code>dotnet add package AgenticArchitect.Guardrails.Full</code>.</p>
           </div>
         </div>
 
         <div class="bonus-stack">
-          <h3>Tiers</h3>
+          <h3>Packages</h3>
           <div class="bonus-grid">
-            <div class="bonus-item"><b>Free</b><span>The archive above. Personal and commercial use. No support, no update promise.</span></div>
-            <div class="bonus-item"><b>Solo</b><span>One developer, one product. The paid guardrail rules and the pinned config set. Not yet on sale: the paid bundle is being finished, and one test purchase has to confirm the download is delivered before this is switched on. Price at launch: &pound;39, one-time.</span></div>
-            <div class="bonus-item"><b>Team</b><span>Up to 10 developers, unlimited internal products, otherwise identical to Solo. Not yet on sale, for the same reason. Price at launch: &pound;119, one-time.</span></div>
+            <div class="bonus-item"><b>Free</b><span><code>AgenticArchitect.Guardrails</code>: the curated .NET async analyzers at error severity. MIT, no account, no update promise.</span></div>
+            <div class="bonus-item"><b>Paid</b><span><code>AgenticArchitect.Guardrails.Full</code>: GUARD-0001 and GUARD-0002 at error severity. &pound;39, one-time. Not on sale yet; the button says so until the package is published.</span></div>
           </div>
         </div>
         <div class="value-math">
@@ -736,11 +756,11 @@ Ask user which lookup method exists.</code></pre>
           </details>
           <details>
             <summary>I'm a solo dev, not a team. Is this overkill?</summary>
-            <p>No. Solo staff engineers are the main audience. You still re-brief Cursor every session and still need boundaries enforced when you are the only reviewer. The free starter is all nine rules, so you can try the whole kit before buying Solo or Team.</p>
+            <p>No. Solo staff engineers are the main audience. You still re-brief Cursor every session and still need boundaries enforced when you are the only reviewer. The free package is the whole free tier, so you can try it before buying the Full package.</p>
           </details>
           <details>
             <summary>Is it a subscription?</summary>
-            <p>No. The free download costs nothing and never recurs; Solo and Team are one-time payments, not a subscription.</p>
+            <p>No. The free package costs nothing and never recurs; the Full package is a one-time &pound;39 payment, not a subscription.</p>
           </details>
           <details>
             <summary>How is this different from generic "Cursor rules" repos on GitHub?</summary>
@@ -748,11 +768,11 @@ Ask user which lookup method exists.</code></pre>
           </details>
           <details>
             <summary>What if my team doesn't want to adopt it?</summary>
-            <p>They do not have to. Rules sit in <code>.cursor/rules/</code> and the log is a markdown file. Keep them personal in <code>.gitignore</code>, or commit them for the team. MIT covers internal use; the paid Solo and Team tiers are optional, never required.</p>
+            <p>They do not have to. Rules sit in <code>.cursor/rules/</code> and the log is a markdown file. Keep them personal in <code>.gitignore</code>, or commit them for the team. MIT covers internal use; the paid Full package is optional, never required.</p>
           </details>
           <details>
-            <summary>How do I get the files?</summary>
-            <p>Download the ZIP from the free starter section above. Unzip, copy <code>.cursor/rules/</code> into your repo root, add <code>LEARNING_LOG.md</code> from <code>templates/</code>, run the hydrate prompt once.</p>
+            <summary>How do I install it?</summary>
+            <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The paid package is <code>AgenticArchitect.Guardrails.Full</code>, &pound;39, not on sale yet. The starter ZIP above is a free sample of the Cursor rules, not the product and not the install.</p>
           </details>
           <details>
             <summary>Can my whole team use it?</summary>
@@ -760,7 +780,7 @@ Ask user which lookup method exists.</code></pre>
           </details>
           <details>
             <summary>What if it doesn't work for me?</summary>
-            <p>The free starter costs nothing, so there is nothing to refund on it. If you bought Solo or Team and it does not fit your repo, email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> and we will refund it.</p>
+            <p>The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> and we will refund it.</p>
           </details>
         </div>
 
@@ -774,13 +794,13 @@ Ask user which lookup method exists.</code></pre>
     <section class="section section-final">
       <div class="container">
         <div class="final-cta">
-          <h2>Install the kit. Hydrate the log.</h2>
-          <p>Copy <code>.cursor/rules/</code> into your repo. Run the hydrate prompt once. Your next Cursor session loads the log and scoped rules automatically.</p>
-          <a class="btn btn-primary btn-xl" href="/downloads/agentic-architect-starter.zip" download>
-            Download the starter — free ↓
+          <h2>Install the free package.</h2>
+          <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The paid package is &pound;39 and not on sale yet.</p>
+          <a class="btn btn-primary btn-xl" href="#free-kit-signup">
+            Install the free package ↓
           </a>
-          <a class="btn btn-ghost btn-lg cta-spacer-top" href="#kit">
-            See what's inside
+          <a class="btn btn-ghost btn-lg cta-spacer-top" href="#pricing">
+            Compare both packages
           </a>
           <p class="final-fine">Free · MIT-licensed · No account, no email</p>
         </div>
@@ -827,8 +847,8 @@ Ask user which lookup method exists.</code></pre>
   </footer>
 
   <!-- ========== STICKY FLOATING CTA ========== -->
-  <a id="stickyCTA" class="sticky-cta" href="/downloads/agentic-architect-starter.zip" download aria-label="Download the free starter ZIP">
-    <span class="sticky-text">Get the starter — <b>free</b></span>
+  <a id="stickyCTA" class="sticky-cta" href="#pricing" aria-label="See both packages">
+    <span class="sticky-text">Packages from <b>free</b></span>
     <span class="sticky-arrow">↓</span>
   </a>
 
@@ -838,14 +858,14 @@ Ask user which lookup method exists.</code></pre>
     <div class="modal-card">
       <button class="modal-close" data-close aria-label="Close">×</button>
       <div class="modal-eyebrow">Before you go</div>
-      <h3 id="exitTitle">Take the nine rules with you.</h3>
+      <h3 id="exitTitle">Take the free sample rules with you.</h3>
       <ul class="modal-list">
         <li>✓ 9 specialist <code>.mdc</code> rules</li>
         <li>✓ <code>LEARNING_LOG.md</code> protocol</li>
         <li>✓ MIT-licensed, yours to keep</li>
         <li>✓ No email, no checkout</li>
       </ul>
-      <a class="btn btn-primary btn-lg modal-cta" href="/downloads/agentic-architect-starter.zip" download>Download the starter — free ↓</a>
+      <a class="btn btn-primary btn-lg modal-cta" href="/downloads/agentic-architect-starter.zip" download>Download the free sample rules ↓</a>
       <button class="modal-dismiss" data-close>No thanks</button>
     </div>
   </div>
