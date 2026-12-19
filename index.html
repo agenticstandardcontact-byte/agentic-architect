@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#09090b" />
 
   <title>Guardrails for AI-written C#/.NET | Agentic Architect</title>
-  <meta name="description" content="Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, Random or Guid.NewGuid in Domain or Application." />
+  <meta name="description" content="Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application." />
   <meta name="keywords" content="dotnet build guardrails, C# guardrails, service locator analyzer, GUARD-0001, GUARD-0002, Roslyn analyzer, AI-written C#" />
   <meta name="author" content="Agentic Architect" />
   <link rel="canonical" href="https://agentic-architect.dev/" />
@@ -49,7 +49,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Agentic Architect \u2014 Guardrails for AI-written C#/.NET",
-  "description": "Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, Random or Guid.NewGuid in Domain or Application.",
+  "description": "Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application.",
   "url": "https://agentic-architect.dev/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
@@ -213,7 +213,7 @@
           </p>
 
           <p class="hero-value">
-            GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails it on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A red build the agent cannot argue with, and a diagnostic the agent can read.
+            GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails it on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A red build the agent cannot argue with. A diagnostic the agent can read.
           </p>
 
           <p class="hero-audience">
@@ -242,7 +242,7 @@
           <div class="bonus-item"><b>GUARD-0002</b><span>Fails <code>dotnet build</code> on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application.</span></div>
         </div>
 
-        <p class="lede center">A red build the agent cannot argue with, and a diagnostic the agent can read.</p>
+        <p class="lede center">A red build the agent cannot argue with. A diagnostic the agent can read.</p>
       </div>
     </section>
 
@@ -304,17 +304,14 @@
 
           <div class="pricing-card">
             <h3>Paid — AgenticArchitect.Guardrails.Full</h3>
-            <p class="pricing-sub">One package with both guardrail rules: GUARD-0001 service locator and GUARD-0002 ambient clock. Fails a service locator at build time as GUARD-0001.</p>
+            <p class="pricing-sub">One package with both guardrail rules: GUARD-0001 service locator and GUARD-0002 clock and randomness. Fails a service locator at build time as GUARD-0001.</p>
 
-            <div class="price-row">
-              <span class="price-now">&pound;39</span>
-              <span class="price-once">one-time</span>
-            </div>
+            <p class="pricing-buyline">The Full package is &pound;39 one-time for one developer, with a 30-day refund and no licence key.</p>
 
             <ul class="price-list">
               <li><span class="ok">✓</span> GUARD-0001 — service locator outside the composition root</li>
               <li><span class="ok">✓</span> GUARD-0002 — DateTime.Now/UtcNow, new Random(), Guid.NewGuid() in Domain/Application</li>
-              <li><span class="ok">✓</span> One developer. No subscription, no licence key, no seat counting</li>
+              <li><span class="ok">✓</span> One developer. One-time payment. 30-day refund. No subscription, no licence key, no seat counting.</li>
             </ul>
 
             <div class="pricing-trust">
@@ -337,16 +334,6 @@
             <div class="bonus-item"><b>Free</b><span><code>AgenticArchitect.Guardrails</code>: the curated .NET async analyzers at error severity. MIT, no account, no update promise.</span></div>
             <div class="bonus-item"><b>Paid</b><span><code>AgenticArchitect.Guardrails.Full</code>: GUARD-0001 and GUARD-0002 at error severity. One-time, one developer, not on NuGet.org.</span></div>
           </div>
-        </div>
-        <div class="value-math">
-          <h3>Time cost of daily re-contexting</h3>
-          <div class="math-grid">
-            <div>15 min/day<span>Time you lose re-contexting</span></div>
-            <div>62.5 hrs/year<span>That's nearly 8 working days</span></div>
-            <div>@ £75/hr<span>= £4,687.50 of senior time lost</span></div>
-            <div class="math-pop">Free<span>To get it all back</span></div>
-          </div>
-          <p class="final-fine">Basis: 15 min/day across ~250 working days a year.</p>
         </div>
       </div>
     </section>
