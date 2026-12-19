@@ -646,6 +646,7 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
 
 .hero-bg {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
 }
 .grid-overlay {
   position: absolute; inset: 0;
@@ -1663,7 +1664,9 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
 }
 .price-anchor b { color: var(--text); font-weight: 600; }
 
-.pricing-wrap { display: flex; justify-content: center; }
+.pricing-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+.pricing-card code { overflow-wrap: anywhere; word-break: break-word; }
+.pricing-wrap > .pricing-card { min-width: 0; }
 .pricing-card {
   position: relative;
   width: 100%; max-width: 520px;
@@ -1907,6 +1910,7 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
    ========================================================= */
 .sticky-cta {
   position: fixed; bottom: 18px; right: 18px; z-index: 50;
+  max-width: calc(100vw - 2rem);
   background: var(--brand);
   color: #fff;
   padding: 12px 20px;
@@ -1928,6 +1932,7 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
 @media (max-width: 520px) {
   .sticky-cta {
     left: 14px; right: 14px;
+    max-width: none;
     justify-content: center;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   }
