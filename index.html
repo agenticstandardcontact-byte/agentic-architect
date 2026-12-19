@@ -5,31 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#09090b" />
 
-  <title>Cursor Rules for .NET Engineers | Agentic Architect</title>
-  <meta name="description" content="Cursor rules for senior C#/.NET engineers: 9 scoped .mdc files plus LEARNING_LOG so architecture decisions persist across sessions. Free, MIT-licensed download." />
-  <meta name="keywords" content="Cursor rules for .NET, Cursor rules C#, AI coding rules, architectural persistence for Cursor, Cursor .mdc rules, .NET AI pair programming" />
+  <title>Guardrails for AI-written C#/.NET | Agentic Architect</title>
+  <meta name="description" content="Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, Random or Guid.NewGuid in Domain or Application." />
+  <meta name="keywords" content="dotnet build guardrails, C# guardrails, service locator analyzer, GUARD-0001, GUARD-0002, Roslyn analyzer, AI-written C#" />
   <meta name="author" content="Agentic Architect" />
   <link rel="canonical" href="https://agentic-architect.dev/" />
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml" />
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Agentic Architect" />
-  <meta property="og:title" content="Cursor Rules for .NET Engineers | Agentic Architect" />
-  <meta property="og:description" content="Scoped Cursor rules and a LEARNING_LOG workflow for senior .NET teams. Cursor loads the right guardrails per file. Free download, MIT-licensed." />
+  <meta property="og:title" content="Guardrails for AI-written C#/.NET | Agentic Architect" />
+  <meta property="og:description" content="Build-time guardrails for C#/.NET: dotnet build fails when AI-written code uses a service locator outside the composition root, or DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A free analyzer package and a paid two-rule package." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agentic-architect.dev/" />
   <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="Cursor rules for .NET engineers — scoped .mdc rules and LEARNING_LOG persistence." />
+  <meta property="og:image:alt" content="Build-time guardrails for C#/.NET: two rules that fail dotnet build when AI-written code breaks an architecture boundary." />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cursor Rules for .NET Engineers | Agentic Architect" />
-  <meta name="twitter:description" content="All 9 scoped .mdc rules + LEARNING_LOG so Cursor keeps your C# architecture context across sessions. Free, MIT-licensed." />
+  <meta name="twitter:title" content="Guardrails for AI-written C#/.NET | Agentic Architect" />
+  <meta name="twitter:description" content="Build-time guardrails for C#/.NET: dotnet build fails when AI-written code uses a service locator outside the composition root, or DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A free analyzer package and a paid two-rule package." />
   <meta name="twitter:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
-  <meta name="twitter:image:alt" content="Cursor rules for .NET engineers — Agentic Architect kit." />
+  <meta name="twitter:image:alt" content="Build-time guardrails for C#/.NET: two rules that fail dotnet build when AI-written code breaks an architecture boundary." />
   <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
@@ -43,22 +43,34 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Schema.org SoftwareApplication (digital kit — no on-page reviews, so not Product + aggregateRating) -->
+  <!-- Schema.org SoftwareApplication -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Agentic Architect — Cursor Rules for .NET Engineers",
-    "description": "All 9 scoped .mdc Cursor rules and a LEARNING_LOG persistence protocol for senior C#/.NET teams. Free download, MIT-licensed, no account required.",
-    "url": "https://agentic-architect.dev/",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, macOS, Linux",
-    "image": [
-      "https://agentic-architect.dev/og-image.jpg?v=3"
-    ],
-    "brand": { "@type": "Brand", "name": "Agentic Architect" },
-    "isAccessibleForFree": true
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Agentic Architect \u2014 Guardrails for AI-written C#/.NET",
+  "description": "Two rules that fail dotnet build when AI-written C# uses a service locator outside the composition root, or DateTime.Now, Random or Guid.NewGuid in Domain or Application.",
+  "url": "https://agentic-architect.dev/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "image": [
+    "https://agentic-architect.dev/og-image.jpg?v=3"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Agentic Architect"
+  },
+  "isAccessibleForFree": true,
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "AgenticArchitect.Guardrails.Full",
+      "price": "39",
+      "priceCurrency": "GBP",
+      "url": "https://payhip.com/b/iBgnh"
+    }
+  ]
+}
   </script>
 
   <!-- Schema.org Organization -->
@@ -75,60 +87,60 @@
 
   <!-- Schema.org FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Isn't this just a few prompt files I could write myself?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You could. We did, over a long time, across production .NET repos. The value is directory-scoped loading, the LEARNING_LOG.md protocol, and bug-breaker.mdc for retry loops. Writing a first draft is a weekend. Keeping it aligned with Cursor updates and your stack is ongoing work."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will this work with Cursor's built-in rules feature?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. That is what it is built for. The .mdc files plug into Cursor's native rules system."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does it work for non-.NET languages?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "persistence.mdc and bug-breaker.mdc are language-agnostic. Seven of the 9 rules are tuned for C#/.NET (DI, EF Core, Result<T>, API, testing, and related guardrails). Non-.NET users get value from the persistence and circuit-breaker rules."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is it a subscription?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The free package costs nothing and never recurs; the Full package is a one-time \u00a339 payment, not a subscription."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is this different from generic Cursor rules repos on GitHub?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Most public rules are one big file loaded on every prompt. Agentic Architect scopes rules by directory so only relevant guardrails activate. Most repos also skip persistence — no LEARNING_LOG.md workflow to carry decisions forward."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What if it doesn't work for me?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, email agenticstandardcontact@gmail.com and we will refund it."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the two packages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AgenticArchitect.Guardrails is the free package, 1.0.1, on NuGet.org: the curated .NET async analyzers at error severity. AgenticArchitect.Guardrails.Full 1.0.1 is the paid package: it adds the two guardrail rules, GUARD-0001 and GUARD-0002."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the paid package add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two rules, both at error severity. GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails the build on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. Both fire at dotnet build and report a diagnostic the agent can read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The free package costs nothing and never recurs; the Full package is a one-time payment, not a subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run dotnet add package AgenticArchitect.Guardrails and build. The paid package, AgenticArchitect.Guardrails.Full 1.0.1, is bought from the pricing section; the file is not on NuGet.org, so save it and run dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source <that folder>."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my whole team use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free package is MIT-licensed. The paid Full package is for one developer, with no licence key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if it doesn't work for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, it has a 30-day refund."
+      }
+    }
+  ]
+}
   </script>
 
   <!-- Schema.org BreadcrumbList -->
@@ -164,9 +176,7 @@
         <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span>
       </a>
       <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
-        <a href="#problem">The Problem</a>
-        <a href="#kit">What's Inside</a>
-        <a href="#proof">Proof</a>
+        <a href="#rules">The Two Rules</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="blog/">Blog</a>
@@ -199,407 +209,40 @@
           <h1 class="hero-brand">Agentic Architect</h1>
 
           <p class="hero-title">
-            Scoped Cursor rules for .NET teams
+            Make dotnet build fail when AI-written C# breaks your architecture
           </p>
 
           <p class="hero-value">
-            All 9 directory-scoped <code>.mdc</code> rules plus a <code>LEARNING_LOG.md</code> workflow. Cursor loads the right guardrails per file and picks up decisions you already logged.
+            GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails it on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A red build the agent cannot argue with, and a diagnostic the agent can read.
           </p>
 
           <p class="hero-audience">
-            Built for teams running Clean Architecture, MediatR, Result&lt;T&gt;, and EF Core with real layer boundaries.
+            For a .NET developer whose AI coding agent writes C#.
           </p>
 
           <div class="hero-cta-row hero-cta-row-center">
-            <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
-            <a class="btn btn-ghost btn-lg" href="#kit">See what's inside</a>
+            <a class="btn btn-primary btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package</a>
+            <a class="btn btn-ghost btn-lg" href="#pricing">Compare free and paid</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== DEMO (own viewport below hero) ========== -->
-    <section id="demo" class="demo-section" aria-label="Kit comparison demo">
-      <div class="container demo-section-inner">
-        <div class="comparison-demo" role="region" aria-label="Cursor comparison demo: Plain Cursor vs Agentic Architect kit">
-          <h2 class="demo-heading">See the kit in action</h2>
-          <p class="demo-subheading">Pick a real .NET scenario and watch Plain Cursor vs the kit-loaded Cursor respond.</p>
-
-          <div class="scenario-chips" role="radiogroup" aria-label="Pick a scenario"></div>
-
-          <button type="button" class="demo-run">
-            <span class="play-icon" aria-hidden="true">▶</span> Run comparison
-          </button>
-
-          <div class="comparison-tabs" role="tablist" aria-label="Switch terminal">
-            <button type="button" role="tab" data-tab="plain" aria-selected="true">Plain Cursor</button>
-            <button type="button" role="tab" data-tab="kit" aria-selected="false">With kit</button>
-          </div>
-
-          <div class="comparison-terminals">
-            <div class="comparison-panel is-active" data-panel="plain" data-terminal="plain">
-              <div class="chat-card chat-card-plain">
-                <div class="chat-card-label">
-                  <span class="chat-card-dot"></span>
-                  Plain Cursor
-                </div>
-                <div class="chat-window" aria-live="polite"></div>
-              </div>
-            </div>
-            <div class="comparison-panel" data-panel="kit" data-terminal="kit">
-              <div class="chat-card chat-card-kit">
-                <div class="chat-card-label">
-                  <span class="chat-card-dot"></span>
-                  With Agentic Architect kit
-                </div>
-                <div class="chat-window" aria-live="polite"></div>
-              </div>
-            </div>
-          </div>
-
-          <p class="demo-disclaimer">
-            Interactive preview. Illustrated scenarios based on real .NET/Cursor patterns. Install the kit in your repo for this behaviour in Cursor.
-          </p>
-
-          <div class="demo-ctas">
-            <a class="btn btn-primary btn-lg" href="#free-kit-signup" data-demo-cta="demo-cta-download">Install the free package</a>
-            <a class="btn btn-ghost btn-lg" href="#kit" data-demo-cta="demo-cta-inside">See what's inside</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== METRICS / SOCIAL PROOF ========== -->
-    <section class="metrics-section" aria-label="Product metrics">
-      <div class="trust-strip">
-        <div class="trust-item"><b>60s</b><span>Install time</span></div>
-        <div class="trust-divider"></div>
-        <div class="trust-item"><b>9</b><span>Specialist rules</span></div>
-        <div class="trust-divider"></div>
-        <div class="trust-item"><b>0</b><span>Subscriptions</span></div>
-        <div class="trust-divider"></div>
-        <div class="trust-item"><b>Free</b><span>No signup</span></div>
-      </div>
-    </section>
-
-    <!-- Preserved hero detail copy (what / who / why) -->
-    <section class="hero-details" aria-label="Product summary">
-      <div class="container hero-details-inner">
-        <p class="hero-sub">
-          <span class="fact-label">What it is:</span> 9 scoped <code>.mdc</code> files and a <code>LEARNING_LOG.md</code> protocol you commit beside your code.
-          <span class="fact-label">Who it's for:</span> senior .NET engineers who use Cursor daily and care about DI, EF, and layer boundaries.
-          <span class="fact-label">Why it matters:</span> Cursor starts fresh every chat. The log and scoped rules carry your stack context forward.
-        </p>
-        <ul class="hero-bullets hero-bullets-compact">
-          <li><span class="check">✓</span> Free download — no email, no checkout, instant ZIP</li>
-          <li><span class="check">✓</span> 9 production <code>.mdc</code> rules, directory-scoped</li>
-          <li><span class="check">✓</span> Stateful log + retry circuit breaker (<code>bug-breaker.mdc</code>)</li>
-          <li><span class="check">✓</span> MIT licence — safe for team repos</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ========== PROBLEM / PAIN ========== -->
-    <section id="problem" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">The Hidden Cost</span>
-          <h2>Cursor has no memory between sessions.</h2>
-          <p class="lede">
-            The first chunk of every session goes to re-explaining your stack. MediatR, Result&lt;T&gt;, where EF belongs, what you decided last sprint. That is repeatable work, not coding.
-          </p>
-        </div>
-
-        <div class="pain-grid">
-          <div class="pain-card">
-            <div class="pain-icon">⏱</div>
-            <h3>15 mins/day on the same preamble</h3>
-            <p>You type the same project conventions again. Mediator in the application layer, no throws in controllers, EF stays in infrastructure. At senior rates, that adds up fast.</p>
-          </div>
-          <div class="pain-card">
-            <div class="pain-icon">🧠</div>
-            <h3>Generic prompts do not hold boundaries</h3>
-            <p>Without persisted rules, Cursor starts suggesting <code>HttpClient</code> in repositories or DbContext in controllers. Your SOLID layout erodes one suggestion at a time.</p>
-          </div>
-          <div class="pain-card">
-            <div class="pain-icon">🌀</div>
-            <h3>Three wrong fixes, same file</h3>
-            <p>The model invents APIs that do not exist, tries again, tries again. You end up as the circuit breaker manually.</p>
-          </div>
-          <div class="pain-card">
-            <div class="pain-icon">📉</div>
-            <h3>Clean structure needs enforcement, not hope</h3>
-            <p>Without rules committed to the repo, each PR nudges the codebase toward shortcuts. You notice it in review. The kit is meant to catch that before merge.</p>
-          </div>
-        </div>
-
-        <div class="pain-cta">
-          <p>This is not a Cursor bug. It is a persistence gap.</p>
-          <a class="btn btn-primary" href="#solution">Show me the fix ↓</a>
-        </div>
-
-        <div class="section-cta">
-          <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
-          <a class="btn btn-ghost" href="#kit">See what's included</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SOLUTION ========== -->
-    <section id="solution" class="section section-dark">
+    <!-- ========== THE TWO RULES ========== -->
+    <section id="rules" class="section">
       <div class="container">
         <div class="section-head center">
-          <span class="kicker">The Persistence Protocol</span>
-          <h2 id="architectural-persistence">Architectural persistence for Cursor</h2>
-          <p class="lede">
-            Not another prompt dump. Directory-scoped <strong>AI coding rules</strong> plus a committed log so only the right guardrails load for the file you're editing.
-          </p>
+          <span class="kicker">The paid package</span>
+          <h2>Two rules. Both fail the build.</h2>
+          <p class="lede"><code>AgenticArchitect.Guardrails.Full</code> 1.0.1 adds two build-time guardrails for AI-written C#.</p>
         </div>
 
-        <div class="example-grid">
-          <article class="example-card">
-            <h3>Stateful: LEARNING_LOG in practice</h3>
-            <p>Session 1 you tell Cursor "we use Result&lt;T&gt;, never throw in controllers." <code>persistence.mdc</code> appends that to <code>LEARNING_LOG.md</code>. Session 2 you open a new chat on <code>OrdersController.cs</code>; the hydrate prompt loads entry #14 and the model refuses <code>throw new NotFoundException()</code> without you repeating yourself.</p>
-            <pre class="example-pre"><code>## ADR-014 — API errors
-- Controllers return Result&lt;T&gt;; no throw for business failures.
-- Verified 2026-05-12 on OrderService refactor.</code></pre>
-          </article>
-          <article class="example-card">
-            <h3>Circuit breaker: bug-breaker.mdc</h3>
-            <p>Cursor invents <code>IOrderRepository.FindByLegacyCode()</code>, compile fails, it invents another fake method. After three failed attempts on the same file, <code>bug-breaker.mdc</code> stops generation and forces a re-read of the real interface before asking you.</p>
-            <pre class="example-pre"><code>Attempt 3 on OrderRepository.cs — halt.
-Re-read IFileRepository.cs lines 12–48.
-Ask user which lookup method exists.</code></pre>
-          </article>
+        <div class="bonus-grid">
+          <div class="bonus-item"><b>GUARD-0001</b><span>Fails <code>dotnet build</code> on a service locator outside the composition root.</span></div>
+          <div class="bonus-item"><b>GUARD-0002</b><span>Fails <code>dotnet build</code> on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application.</span></div>
         </div>
 
-        <div class="before-after">
-          <div class="ba-col ba-before">
-            <div class="ba-label">BEFORE</div>
-            <h3>Generic prompts &amp; chat-bot Cursor</h3>
-            <ul>
-              <li><span class="x">✕</span> Re-context every session</li>
-              <li><span class="x">✕</span> AI forgets last week's refactor</li>
-              <li><span class="x">✕</span> Suggests anti-patterns confidently</li>
-              <li><span class="x">✕</span> Loops on the same failed edit</li>
-              <li><span class="x">✕</span> Token bloat — entire rules dumped every prompt</li>
-              <li><span class="x">✕</span> Architecture decays sprint after sprint</li>
-            </ul>
-          </div>
-          <div class="ba-arrow" aria-hidden="true">→</div>
-          <div class="ba-col ba-after">
-            <div class="ba-label">AFTER</div>
-            <h3>Cursor with Agentic Architect</h3>
-            <ul>
-              <li><span class="ok">✓</span> Sessions start hydrated — log auto-loads</li>
-              <li><span class="ok">✓</span> Loads prior decisions from the log</li>
-              <li><span class="ok">✓</span> Refuses patterns that violate your boundaries</li>
-              <li><span class="ok">✓</span> Circuit breaker halts repeated failed edits</li>
-              <li><span class="ok">✓</span> Scoped loading — only relevant rules per file</li>
-              <li><span class="ok">✓</span> Architecture compounds over time</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="section-cta">
-          <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
-          <a class="btn btn-ghost" href="learn/cursor-rules-dotnet.html">Cursor rules for .NET (guide)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== WHAT'S INSIDE ========== -->
-    <section id="kit" class="section">
-      <div class="container">
-        <div class="section-head center">
-          <span class="kicker">What's inside the kit</span>
-          <h2 id="cursor-rules-dotnet">Cursor rules for .NET — 9 specialists, one log</h2>
-          <p class="lede">Four core engines below, plus five more (<code>result-pattern</code>, <code>ef-core-reads</code>, <code>api-conventions</code>, testing, performance). Each loads only when the file path matches.</p>
-        </div>
-
-        <ul class="proof-deliverables" aria-label="What you install">
-          <li><strong><code>.cursor/rules/</code></strong> — 9 scoped <code>.mdc</code> files; Cursor loads only what matches the file you are editing.</li>
-          <li><strong><code>LEARNING_LOG.md</code></strong> — one-line ADRs and pitfalls; <code>persistence.mdc</code> tells Cursor to read it at session start.</li>
-          <li><strong>Hydrate prompt</strong> — seed the log from your repo once; you edit the result, not a generic template.</li>
-        </ul>
-
-        <div class="kit-grid">
-          <article class="kit-card">
-            <div class="kit-head">
-              <code class="kit-file">arch-core.mdc</code>
-              <span class="kit-tag tag-blue">Architecture</span>
-            </div>
-            <h3>Layer boundary enforcement</h3>
-            <p>Keeps suggestions inside your layers. No DbContext in controllers, no business logic in repositories.</p>
-            <ul class="kit-points">
-              <li>SOLID checks on generated code</li>
-              <li>Layer boundary rules per directory</li>
-              <li>Flags common anti-patterns early</li>
-            </ul>
-          </article>
-
-          <article class="kit-card">
-            <div class="kit-head">
-              <code class="kit-file">dotnet-di.mdc</code>
-              <span class="kit-tag tag-violet">.NET DI</span>
-            </div>
-            <h3>DI and lifetime checks</h3>
-            <p>Catches <code>Scoped → Singleton</code> capture bugs before runtime. Covers <code>IServiceCollection</code>, Scrutor, and common Autofac patterns.</p>
-            <ul class="kit-points">
-              <li>Lifetime conflict detection</li>
-              <li>Constructor injection conventions</li>
-              <li>Registration module discipline</li>
-            </ul>
-          </article>
-
-          <article class="kit-card">
-            <div class="kit-head">
-              <code class="kit-file">bug-breaker.mdc</code>
-              <span class="kit-tag tag-amber">Circuit Breaker</span>
-            </div>
-            <h3>Stops repeated failed edits</h3>
-            <p>After several failed attempts on the same file, generation halts. Cursor re-reads the real source and asks instead of inventing another fix.</p>
-            <ul class="kit-points">
-              <li>Loop detection on failed attempts</li>
-              <li>Forced re-read of source files</li>
-              <li>Less token burn on dead ends</li>
-            </ul>
-          </article>
-
-          <article class="kit-card kit-card-feature">
-            <div class="kit-head">
-              <code class="kit-file">persistence.mdc</code>
-              <span class="kit-tag tag-green">★ The Engine</span>
-            </div>
-            <h3>Cross-session memory via LEARNING_LOG.md</h3>
-            <p>Appends architectural decisions, refactor notes, and "we tried that" lessons. The hydrate prompt loads them at session start.</p>
-            <ul class="kit-points">
-              <li>ADR-style log entries</li>
-              <li>Session-start hydration protocol</li>
-              <li>Decisions carry across chats</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="kit-file-tree">
-          <h3>What the starter ZIP contains (free sample)</h3>
-          <pre>agentic-architect-starter/
-├── .cursor/rules/     9 × .mdc (directory-scoped)
-│   ├── arch-core.mdc, dotnet-di.mdc, persistence.mdc, bug-breaker.mdc
-│   ├── result-pattern.mdc, ef-core-reads.mdc, di-scoping.mdc
-│   ├── api-conventions.mdc, xunit-conventions.mdc
-├── templates/         LEARNING_LOG.md, ADR template, 3 worked examples
-├── prompts/           hydrate-learning-log.md (one-shot seed from repo)
-├── QUICKSTART.md      install + hydrate in ~5 minutes
-└── LICENSE            MIT — commit rules + log in team repos</pre>
-        </div>
-
-        <div class="bonus-stack">
-          <h3>In the free starter sample</h3>
-          <div class="bonus-grid">
-            <div class="bonus-item"><b>Nine .mdc rules</b><span>api-conventions, arch-core, bug-breaker, di-scoping, dotnet-di, ef-core-reads, persistence, result-pattern, xunit-conventions.</span></div>
-            <div class="bonus-item"><b>LEARNING_LOG template</b><span>Pre-seeded ADR-style entries for a typical .NET solution.</span></div>
-            <div class="bonus-item"><b>Hydrate prompt</b><span>Seeds the log from your existing codebase once.</span></div>
-            <div class="bonus-item"><b>Starter sample</b><span>Free sample of the Cursor rules, no account.</span></div>
-            <div class="bonus-item"><b>ADR templates</b><span>ADR-template.md and three worked examples.</span></div>
-            <div class="bonus-item"><b>MIT licence</b><span>Personal and commercial use permitted.</span></div>
-          </div>
-        </div>
-
-        <div class="section-cta">
-          <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
-          <a class="btn btn-ghost" href="learn/cursor-rules-dotnet.html">Cursor rules for .NET (guide)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== HOW IT WORKS ========== -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head center">
-          <span class="kicker">How It Works</span>
-          <h2>Install in three steps</h2>
-        </div>
-
-        <ol class="steps">
-          <li class="step">
-            <div class="step-num">01</div>
-            <h3>Download the ZIP</h3>
-            <p>One static ZIP, no checkout and no email gate: the nine <code>.mdc</code> rules, the <code>LEARNING_LOG.md</code> template, three worked ADR examples and the hydrate prompt.</p>
-          </li>
-          <li class="step">
-            <div class="step-num">02</div>
-            <h3>Drop into your project</h3>
-            <p>Copy <code>.cursor/rules/</code> into your repo root. Cursor auto-detects the rules. No build step. No CLI. No config files to edit.</p>
-          </li>
-          <li class="step">
-            <div class="step-num">03</div>
-            <h3>Initialize the Log</h3>
-            <p>Run the included "hydrate" prompt once. The AI seeds your <code>LEARNING_LOG.md</code> from your codebase and starts tracking decisions automatically.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ========== PROOF (no fabricated testimonials) ========== -->
-    <section id="proof" class="section">
-      <div class="container">
-        <div class="section-head center">
-          <span class="kicker">What engineers use it for</span>
-          <h2>Problems the kit was built to catch</h2>
-          <p class="lede">The rules are aimed at solo staff engineers and small .NET teams. Below is what they target, drawn from our published essays (not invented testimonials).</p>
-        </div>
-
-        <ul class="use-case-list">
-          <li>Context tax — cut the morning re-brief. <a href="blog/01-the-context-tax.html">Read the essay</a></li>
-          <li>Scoped → Singleton DI — catch captive dependencies before runtime. <a href="blog/02-scoped-singleton-di-bug.html">DI bug write-up</a></li>
-          <li>Hallucination loops — circuit breaker after repeated bad attempts. <a href="blog/03-cursor-hallucination-loop-breaker.html">Loop breaker</a></li>
-          <li>Result&lt;T&gt; regression — block <code>throw</code> in controllers. <a href="blog/04-cursor-result-not-throw.html">Result pattern</a></li>
-          <li>Cursor vs Rider — same rules on both tools. <a href="blog/05-cursor-vs-rider-dotnet.html">Comparison</a></li>
-          <li>EF Core guardrails — AsNoTracking, Include depth, N+1. <a href="blog/07-cursor-efcore-patterns.html">EF patterns</a></li>
-        </ul>
-
-        <blockquote class="proof-pull">
-          From our EF Core essay: teams reported data-layer PR review dropping from ~25 min to ~8 min after rule-governed Cursor usage (one production .NET 9 codebase, ~80 entity types). Your mileage will vary.
-        </blockquote>
-
-        <div class="proof-meta">
-          <div class="proof-meta-item"><b>Free</b><span>No account, no checkout.</span></div>
-          <div class="proof-meta-item"><b>MIT</b><span>Team repos OK</span></div>
-          <div class="proof-meta-item"><b>9</b><span>Scoped rules</span></div>
-        </div>
-
-        <div class="section-cta">
-          <a class="btn btn-primary btn-lg" href="#free-kit-signup">Install the free package</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== WHO IT'S FOR ========== -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="two-col">
-          <div class="two-col-card good">
-            <h3>✅ This is for you if…</h3>
-            <ul>
-              <li>You're a Senior / Staff / Principal engineer on a real .NET codebase.</li>
-              <li>You use Cursor daily and feel the "context tax" pain.</li>
-              <li>You care about architecture, not just shipping features.</li>
-              <li>You want the AI to be a partner, not a fancy autocomplete.</li>
-              <li>You want a system you can commit to your repo and onboard your team to.</li>
-            </ul>
-          </div>
-          <div class="two-col-card bad">
-            <h3>❌ This isn't for you if…</h3>
-            <ul>
-              <li>You're learning your first language. (Come back when you have a codebase to protect.)</li>
-              <li>You think "good enough" prompts are fine.</li>
-              <li>You don't use Cursor.</li>
-              <li>You don't write C#/.NET. (Rules are tuned for the .NET ecosystem.)</li>
-              <li>You'd rather pay a £30/mo SaaS than own your tooling.</li>
-            </ul>
-          </div>
-        </div>
+        <p class="lede center">A red build the agent cannot argue with, and a diagnostic the agent can read.</p>
       </div>
     </section>
 
@@ -608,8 +251,8 @@ Ask user which lookup method exists.</code></pre>
       <div class="container">
         <div class="section-head center">
           <span class="kicker">Install</span>
-          <h2>One command. Free, MIT-licensed, no account.</h2>
-          <p class="lede">The product is two NuGet packages. The free one, <code>AgenticArchitect.Guardrails</code>, installs the curated .NET async analyzers at error severity and fails a planted <code>async void</code> at build time as VSTHRD100.</p>
+          <h2>One command. Free, no account.</h2>
+          <p class="lede">The free package, <code>AgenticArchitect.Guardrails</code> 1.0.1, is on NuGet.org. It installs the curated .NET async analyzers at error severity and fails a planted <code>async void</code> at build time as VSTHRD100.</p>
         </div>
 
         <div class="ml-capture-center">
@@ -617,7 +260,7 @@ Ask user which lookup method exists.</code></pre>
           <p class="cta-spacer-bottom"><code>dotnet add package AgenticArchitect.Guardrails</code></p>
 
           <p class="ml-capture-fine">
-            Then build: a planted <code>async void</code> fails with VSTHRD100. Licensed under <a href="LICENSE.txt">MIT</a>. The nine Cursor <code>.mdc</code> rules stay as a free <a href="/downloads/agentic-architect-starter.zip" download>sample download</a>: a starter, not the product and not the install.
+            Then build: a planted <code>async void</code> fails with VSTHRD100. Licensed under <a href="LICENSE.txt">MIT</a>.
           </p>
         </div>
         </div>
@@ -629,7 +272,7 @@ Ask user which lookup method exists.</code></pre>
       <div class="container">
         <div class="section-head center">
           <span class="kicker">Pricing</span>
-          <h2>Free, or &pound;39 once. No subscription.</h2>
+          <h2>One free package. One paid package. No subscription.</h2>
           <p class="lede">Two packages, two commands. No account, no seat counting.</p>
         </div>
 
@@ -661,7 +304,7 @@ Ask user which lookup method exists.</code></pre>
 
           <div class="pricing-card">
             <h3>Paid — AgenticArchitect.Guardrails.Full</h3>
-            <p class="pricing-sub">One package with the Guardrails rules: GUARD-0001 service locator and GUARD-0002 ambient clock. Fails a planted service locator at build time as GUARD-0001.</p>
+            <p class="pricing-sub">One package with both guardrail rules: GUARD-0001 service locator and GUARD-0002 ambient clock. Fails a service locator at build time as GUARD-0001.</p>
 
             <div class="price-row">
               <span class="price-now">&pound;39</span>
@@ -671,20 +314,20 @@ Ask user which lookup method exists.</code></pre>
             <ul class="price-list">
               <li><span class="ok">✓</span> GUARD-0001 — service locator outside the composition root</li>
               <li><span class="ok">✓</span> GUARD-0002 — DateTime.Now/UtcNow, new Random(), Guid.NewGuid() in Domain/Application</li>
-              <li><span class="ok">✓</span> No subscription, no key, no seat counting</li>
+              <li><span class="ok">✓</span> One developer. No subscription, no licence key, no seat counting</li>
             </ul>
 
             <div class="pricing-trust">
               <span>⬇ One NuGet package</span>
-              <span>✉ Payhip gives you the package folder</span>
-              <span>↺ Refund by email</span>
+              <span>✉ Payhip gives you the package file</span>
+              <span>↺ 30-day refund</span>
             </div>
 
-            <a class="btn btn-primary btn-xl" href="#faq" aria-disabled="true">
-              Not on sale yet
+            <a class="btn btn-primary btn-xl" href="https://payhip.com/b/iBgnh">
+              Buy the Full package
             </a>
 
-            <p class="pricing-fine">When it goes on sale: add the package folder from Payhip as a NuGet source, then <code>dotnet add package AgenticArchitect.Guardrails.Full</code>.</p>
+            <p class="pricing-fine">The file is AgenticArchitect.Guardrails.Full 1.0.1. It is not on NuGet.org. Save it, then run <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;that folder&gt;</code>.</p>
           </div>
         </div>
 
@@ -692,7 +335,7 @@ Ask user which lookup method exists.</code></pre>
           <h3>Packages</h3>
           <div class="bonus-grid">
             <div class="bonus-item"><b>Free</b><span><code>AgenticArchitect.Guardrails</code>: the curated .NET async analyzers at error severity. MIT, no account, no update promise.</span></div>
-            <div class="bonus-item"><b>Paid</b><span><code>AgenticArchitect.Guardrails.Full</code>: GUARD-0001 and GUARD-0002 at error severity. &pound;39, one-time. Not on sale yet; the button says so until the package is published.</span></div>
+            <div class="bonus-item"><b>Paid</b><span><code>AgenticArchitect.Guardrails.Full</code>: GUARD-0001 and GUARD-0002 at error severity. One-time, one developer, not on NuGet.org.</span></div>
           </div>
         </div>
         <div class="value-math">
@@ -714,7 +357,7 @@ Ask user which lookup method exists.</code></pre>
         <div class="section-head center">
           <span class="kicker">Guides &amp; essays</span>
           <h2 id="ai-coding-rules">AI coding rules for .NET workflows</h2>
-          <p class="lede">Long-tail reads that link back to the kit. Start with the <a href="learn/cursor-rules-dotnet.html">Cursor rules for .NET overview</a>.</p>
+          <p class="lede">Long-tail reads on AI coding rules for .NET. Start with the <a href="learn/cursor-rules-dotnet.html">Cursor rules for .NET overview</a>.</p>
         </div>
         <div class="related-grid">
           <a class="related-card" href="learn/cursor-rules-dotnet.html"><b>Cursor rules for .NET</b><span>Scoped .mdc + LEARNING_LOG in one page</span></a>
@@ -739,48 +382,28 @@ Ask user which lookup method exists.</code></pre>
 
         <div class="faq">
           <details>
-            <summary>Isn't this just a few prompt files I could write myself?</summary>
-            <p>You could. We did, over a long time, across production .NET repos. The value is not one mega-prompt. It is directory-scoped loading (only relevant rules per file), the <code>LEARNING_LOG.md</code> protocol, and <code>bug-breaker.mdc</code> for retry loops. Writing a first draft is a weekend. Keeping it aligned with Cursor updates and your stack is ongoing work.</p>
+            <summary>What are the two packages?</summary>
+            <p><code>AgenticArchitect.Guardrails</code> is the free package, 1.0.1, on NuGet.org: the curated .NET async analyzers at error severity. <code>AgenticArchitect.Guardrails.Full</code> 1.0.1 is the paid package: it adds the two guardrail rules, GUARD-0001 and GUARD-0002.</p>
           </details>
           <details>
-            <summary>Prompts vs rules — what's the difference here?</summary>
-            <p>Prompts live in chat and vanish when the thread closes. <code>.mdc</code> rules live in <code>.cursor/rules/</code> and load automatically based on file path. The hydrate prompt runs once to seed <code>LEARNING_LOG.md</code>; after that, <code>persistence.mdc</code> maintains the log across sessions. Rules enforce. Prompts inform.</p>
-          </details>
-          <details>
-            <summary>Will this work with Cursor's built-in rules feature?</summary>
-            <p>Yes. That is what it is built for. The <code>.mdc</code> files plug into Cursor's native rules system.</p>
-          </details>
-          <details>
-            <summary>Does it work for non-.NET languages?</summary>
-            <p><code>persistence.mdc</code> and <code>bug-breaker.mdc</code> are language-agnostic. Seven of the 9 rules are tuned for C#/.NET (DI, EF Core, Result&lt;T&gt;, API, testing, and related guardrails). Non-.NET users get value from the persistence and circuit-breaker rules. The download is free, so you can judge the other seven for yourself.</p>
-          </details>
-          <details>
-            <summary>I'm a solo dev, not a team. Is this overkill?</summary>
-            <p>No. Solo staff engineers are the main audience. You still re-brief Cursor every session and still need boundaries enforced when you are the only reviewer. The free package is the whole free tier, so you can try it before buying the Full package.</p>
+            <summary>What does the paid package add?</summary>
+            <p>Two rules, both at error severity. GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails the build on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. Both fire at <code>dotnet build</code> and report a diagnostic the agent can read.</p>
           </details>
           <details>
             <summary>Is it a subscription?</summary>
-            <p>No. The free package costs nothing and never recurs; the Full package is a one-time &pound;39 payment, not a subscription.</p>
-          </details>
-          <details>
-            <summary>How is this different from generic "Cursor rules" repos on GitHub?</summary>
-            <p>Most public rules are one big file loaded on every prompt. Agentic Architect scopes rules by directory so only relevant guardrails activate. Most repos also skip persistence — no <code>LEARNING_LOG.md</code> workflow to carry decisions forward.</p>
-          </details>
-          <details>
-            <summary>What if my team doesn't want to adopt it?</summary>
-            <p>They do not have to. Rules sit in <code>.cursor/rules/</code> and the log is a markdown file. Keep them personal in <code>.gitignore</code>, or commit them for the team. MIT covers internal use; the paid Full package is optional, never required.</p>
+            <p>No. The free package costs nothing and never recurs; the Full package is a one-time payment, not a subscription.</p>
           </details>
           <details>
             <summary>How do I install it?</summary>
-            <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The paid package is <code>AgenticArchitect.Guardrails.Full</code>, &pound;39, not on sale yet. The starter ZIP above is a free sample of the Cursor rules, not the product and not the install.</p>
+            <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The paid package, AgenticArchitect.Guardrails.Full 1.0.1, is bought from the pricing section; the file is not on NuGet.org, so save it and run <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;that folder&gt;</code>.</p>
           </details>
           <details>
             <summary>Can my whole team use it?</summary>
-            <p>Yes. The MIT licence covers internal use in your org's repos — any number of repos, as long as you don't resell the rules as a competing product.</p>
+            <p>The free package is MIT-licensed. The paid Full package is for one developer, with no licence key.</p>
           </details>
           <details>
             <summary>What if it doesn't work for me?</summary>
-            <p>The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> and we will refund it.</p>
+            <p>The free package costs nothing, so there is nothing to refund on it. If you bought the Full package and it does not fit your repo, it has a 30-day refund.</p>
           </details>
         </div>
 
@@ -795,12 +418,12 @@ Ask user which lookup method exists.</code></pre>
       <div class="container">
         <div class="final-cta">
           <h2>Install the free package.</h2>
-          <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The paid package is &pound;39 and not on sale yet.</p>
-          <a class="btn btn-primary btn-xl" href="#free-kit-signup">
-            Install the free package ↓
+          <p>Run <code>dotnet add package AgenticArchitect.Guardrails</code> and build. The Full package adds both guardrail rules for one developer, one time.</p>
+          <a class="btn btn-primary btn-xl" href="https://payhip.com/b/iBgnh">
+            Buy the Full package ↓
           </a>
-          <a class="btn btn-ghost btn-lg cta-spacer-top" href="#pricing">
-            Compare both packages
+          <a class="btn btn-ghost btn-lg cta-spacer-top" href="#free-kit-signup">
+            Install the free package
           </a>
           <p class="final-fine">Free · MIT-licensed · No account, no email</p>
         </div>
@@ -814,12 +437,12 @@ Ask user which lookup method exists.</code></pre>
     <div class="container footer-inner">
       <div class="foot-brand">
         <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
-        <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
+        <p>Build-time guardrails for AI-written C#/.NET.</p>
       </div>
       <div class="foot-cols">
         <div>
           <h4>Product</h4>
-          <a href="#kit">What's Inside</a>
+          <a href="#rules">The Two Rules</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -834,15 +457,15 @@ Ask user which lookup method exists.</code></pre>
           <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
         </div>
         <div>
-          <h4>Download</h4>
-          <a href="#free-kit-signup">Free starter ZIP</a>
+          <h4>Install</h4>
+          <a href="#free-kit-signup">Free package</a>
         </div>
       </div>
     </div>
     <div class="container foot-bottom">
-      <span>© <span id="year">2026</span> Agentic Architect. MIT-licensed rules · Free download</span>
-      <span>MIT-licensed rules · Free download · No account</span>
-      <span>Published by Agentic Architect · Last reviewed 17 December 2026</span>
+      <span>© <span id="year">2026</span> Agentic Architect. Build-time guardrails for C#/.NET</span>
+      <span>Free package on NuGet.org · Paid package one-time</span>
+      <span>Published by Agentic Architect · Last reviewed 19 December 2026</span>
     </div>
   </footer>
 
@@ -858,14 +481,13 @@ Ask user which lookup method exists.</code></pre>
     <div class="modal-card">
       <button class="modal-close" data-close aria-label="Close">×</button>
       <div class="modal-eyebrow">Before you go</div>
-      <h3 id="exitTitle">Take the free sample rules with you.</h3>
+      <h3 id="exitTitle">Make dotnet build fail when AI-written C# breaks your architecture.</h3>
       <ul class="modal-list">
-        <li>✓ 9 specialist <code>.mdc</code> rules</li>
-        <li>✓ <code>LEARNING_LOG.md</code> protocol</li>
-        <li>✓ MIT-licensed, yours to keep</li>
-        <li>✓ No email, no checkout</li>
+        <li>✓ GUARD-0001: a service locator outside the composition root</li>
+        <li>✓ GUARD-0002: DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application</li>
+        <li>✓ A diagnostic the agent can read</li>
       </ul>
-      <a class="btn btn-primary btn-lg modal-cta" href="/downloads/agentic-architect-starter.zip" download>Download the free sample rules ↓</a>
+      <a class="btn btn-primary btn-lg modal-cta" href="https://payhip.com/b/iBgnh">Buy the Full package</a>
       <button class="modal-dismiss" data-close>No thanks</button>
     </div>
   </div>
