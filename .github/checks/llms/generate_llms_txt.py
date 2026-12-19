@@ -34,7 +34,7 @@ CONTENT = f"""# Agentic Architect
 
 Important notes:
 
-- Product: the .NET guardrail NuGet packages. Free install: `dotnet add package AgenticArchitect.Guardrails` (MIT, no account). Paid: `AgenticArchitect.Guardrails.Full`, GBP 39, not on sale yet.
+- Product: the .NET guardrail NuGet packages. Free install: `dotnet add package AgenticArchitect.Guardrails` (MIT, no account). Paid: `AgenticArchitect.Guardrails.Full`, GBP 39 one-time for one developer, 30-day refund, no licence key.
 - Free starter ZIP: a free sample of 9 `.mdc` Cursor rules and templates (MIT, no email gate). It is a sample, not the product and not the install.
 - Free sample: `arch-core-lite.mdc` on the site (no email required).
 - Audience: production .NET (Clean Architecture, MediatR, Result, EF Core).
