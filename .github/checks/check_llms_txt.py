@@ -25,9 +25,9 @@ import tempfile
 from pathlib import Path
 
 # sha256 of the vendored generator; keep in step with the engine copy.
-VENDOR_SHA256 = "08f9d91fdb82d11ca35ea1df0bdb9b50ece6fdd642f95ff7c1ce8f41dcfc95a6"
+VENDOR_SHA256 = "db4586969a4549802b7faf7e1bcc0961d76ccfe82c98077cba66ecd7900e168a"
 # blob in agenticstandardcontact-byte/affiliate-engine recorded when vendored.
-VENDOR_ENGINE_BLOB = "b0153bef0c9b52e5aa9539b6d37d58f00e4ea040"
+VENDOR_ENGINE_BLOB = "1a7fbeb0c7141d46c4a15dea1156e5e15e98695d"
 VENDOR_REL = ".github/checks/llms/generate_llms_txt.py"
 OUTPUT_REL = "llms.txt"
 MAX_DIFF_LINES = 60

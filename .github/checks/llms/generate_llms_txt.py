@@ -34,7 +34,8 @@ CONTENT = f"""# Agentic Architect
 
 Important notes:
 
-- Product: free starter download — 9 `.mdc` rules, templates, hydrate prompt, MIT license. No purchase, no checkout.
+- Product: the .NET guardrail NuGet packages. Free install: `dotnet add package AgenticArchitect.Guardrails` (MIT, no account). Paid: `AgenticArchitect.Guardrails.Full`, GBP 39, not on sale yet.
+- Free starter ZIP: a free sample of 9 `.mdc` Cursor rules and templates (MIT, no email gate). It is a sample, not the product and not the install.
 - Free sample: `arch-core-lite.mdc` on the site (no email required).
 - Audience: production .NET (Clean Architecture, MediatR, Result, EF Core).
 - Hardware pages are editorial comparisons with no affiliate links; prices are not stated on-site.
@@ -42,6 +43,7 @@ Important notes:
 ## Start here
 
 - [Homepage]({SITE}/): product overview and FAQ
+- [Install the free package]({SITE}/#free-kit-signup): `dotnet add package AgenticArchitect.Guardrails`, MIT, no account
 - [Cursor rules for .NET (learn hub)]({SITE}/learn/cursor-rules-dotnet.html): .mdc rule types, AGENTS.md, migrating .cursorrules
 - [Free arch-core-lite.mdc]({SITE}/arch-core-lite.mdc): layer-boundary rule sample
 - [RSS feed]({SITE}/feed.xml): daily rules and new essays
@@ -88,7 +90,7 @@ def main() -> int:
             "- Essay markdown mirrors (`blog/*.html.md`) are served with an `X-Robots-Tag: noindex` header (crawlable, not indexed); fetch them directly for agent ingestion. Canonical HTML lives at the matching `.html` URL.",
             f"- [Privacy Policy]({SITE}/privacy-policy.html)",
             f"- [Affiliate Disclosure]({SITE}/affiliate-disclosure.html)",
-            f"- [Free starter download]({SITE}/downloads/agentic-architect-starter.zip): 17 files, 9 Cursor rules, MIT licensed, no email gate",
+            f"- [Free sample rules (ZIP)]({SITE}/downloads/agentic-architect-starter.zip): 17 files, 9 Cursor rules, MIT licensed, no email gate - a free sample, not the product or the install",
             "",
         ]
     )
