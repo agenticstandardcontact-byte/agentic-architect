@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>Two rules and four pinned analyzers: what a .NET guardrail package actually is</title>
+  <meta name="description" content="What the free AgenticArchitect.Guardrails package pins (four Microsoft async analyzers at error) and what the paid Full package adds: GUARD-0001 and GUARD-0002." />
+  <meta name="keywords" content="dotnet build, analyzers, VSTHRD100, GUARD-0001, GUARD-0002, .NET" />
+  <link rel="canonical" href="https://agentic-architect.dev/blog/14-two-rules-and-four-pins.html" />
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml" />
+
+  <meta property="og:title" content="Two rules and four pinned analyzers: what a .NET guardrail package actually is" />
+  <meta property="og:description" content="What the free AgenticArchitect.Guardrails package pins (four Microsoft async analyzers at error) and what the paid Full package adds: GUARD-0001 and GUARD-0002." />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
+  <meta property="og:url" content="https://agentic-architect.dev/blog/14-two-rules-and-four-pins.html" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-20T22:30:00Z" />
+  <meta property="article:author" content="Agentic Architect" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <script src="../uet-head.js"></script>
+  <script src="../google-ads-head.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7251307599469890"
+       crossorigin="anonymous"></script>
+  <script data-goatcounter="https://agentic-architect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Two rules and four pinned analyzers: what a .NET guardrail package actually is",
+  "datePublished": "2026-12-20T22:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "Agentic Architect"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Agentic Architect",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://agentic-architect.dev/favicon.svg"
+    }
+  },
+  "image": "https://agentic-architect.dev/og-image.jpg?v=3",
+  "mainEntityOfPage": "https://agentic-architect.dev/blog/14-two-rules-and-four-pins.html",
+  "keywords": "dotnet build, analyzers, VSTHRD100, GUARD-0001, GUARD-0002, .NET"
+}
+  </script>
+</head><body>
+
+  <header class="nav">
+  <div class="container nav-inner" data-site-nav>
+      <a href="../" class="brand" aria-label="Agentic Architect home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2L3 9v14l13 7 13-7V9L16 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 14h12M10 18h12M10 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
+      </a>
+      <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+        <a href="../#problem">The Problem</a>
+        <a href="../#kit">What's Inside</a>
+        <a href="../#proof">Proof</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#faq">FAQ</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../hardware/">Hardware</a>
+        <a href="../learn/">Quick Fixes</a>
+        <a href="../#resources">Guides</a>
+        <div class="nav-menu-ctas">
+          <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm" download>Free sample rules</a>
+          <a href="../#free-kit-signup" class="btn btn-primary btn-sm">Install free package</a>
+        </div>
+      </nav>
+      <div class="nav-ctas">
+        <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm nav-cta-free" download>Free sample rules</a>
+        <a href="../#free-kit-signup" class="btn btn-primary btn-sm nav-cta-buy">Install free package</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  </div>
+</header>
+
+  <main>
+    <article class="post">
+      <div class="container post-narrow">
+        <div class="post-meta">
+          <time datetime="2026-12-20">December 20, 2026</time>
+          <span class="post-tag">.NET guardrails</span>
+          <span class="post-read-time">4 min read</span>
+        </div>
+
+        <h1>Two rules and four pinned analyzers: what a .NET guardrail package actually is</h1>
+        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio.</p>
+        <p class="post-lede">Most of what stops a bad build is free software. Here is the split, before the price rather than after it.</p>
+        <p class="post-buy-top"><a class="btn btn-accent btn-sm" href="https://payhip.com/b/iBgnh">Get the Full package &mdash; &pound;39 &rarr;</a></p>
+
+        <p><strong>What the free package does.</strong> <code>dotnet add package AgenticArchitect.Guardrails</code> (1.0.1) pins four Microsoft analyzers at error, so <code>dotnet build</code> fails on four async mistakes:</p>
+        <ul>
+          <li><code>VSTHRD100</code> - an <code>async void</code> method.</li>
+          <li><code>VSTHRD110</code> - an async call whose result is ignored.</li>
+          <li><code>CA2012</code> - a <code>ValueTask</code> used incorrectly.</li>
+          <li><code>CA2016</code> - a <code>CancellationToken</code> that is not forwarded.</li>
+        </ul>
+        <p>Those are Microsoft's analyzers, not ours. The package is the pin: a preset that sets the severity to error so the build stops, not just a squiggle nobody reads. Nothing else comes with it. No account, no email, no files to copy.</p>
+        <p><strong>What the paid package adds.</strong> AgenticArchitect.Guardrails.Full 1.0.1 adds two rules of ours, both at <code>dotnet build</code>:</p>
+        <ul>
+          <li><code>GUARD-0001</code> - a service locator outside the composition root.</li>
+          <li><code>GUARD-0002</code> - <code>DateTime.Now</code>/<code>UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> inside a Domain or Application assembly.</li>
+        </ul>
+        <p>Both are diagnostics only. Neither ships a code fix, because a wrong automatic fix is worse than a failure.</p>
+        <p><strong>Why two rules and not a framework.</strong> The four upstream analyzers already cover the async mistakes that bite .NET code written in a hurry. The two that are missing are the ones about where dependencies and time come from. A package that adds a whole second analyzer platform for that is a harder install for the same red build.</p>
+        <p><strong>What you get for the GBP 39.</strong> The <code>AgenticArchitect.Guardrails.Full</code> 1.0.1 <code>.nupkg</code> file, delivered by Payhip (it is not on NuGet.org), one developer, one-time, 30-day refund. Install: save the file, then from your project folder run <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;the folder you saved this file in&gt;</code>. That command was run against the Payhip-delivered 1.0.1 <code>.nupkg</code> at commit <code>7340ad7a8ff3a926e369f1935c61f8fc2d402855</code>: it added the package reference and both rules then ran at error.</p>
+        <p><strong>The buying test.</strong> If you have wired this yourself - the pins, the two analyzers, the ids, the messages - do not buy it. If you have not, the GBP 39 buys the wiring, the ids, the docs and the failure text, not the theory.</p>
+        <p><strong>Free first.</strong> <code>dotnet add package AgenticArchitect.Guardrails</code></p>
+        <p><strong>The paid package.</strong> https://payhip.com/b/iBgnh</p>
+        <p><strong>The sales page.</strong> https://agentic-architect.dev/guardrails.html</p>
+        <p><em>Written by Agentic Architect, an independent publisher and small software studio. AI tools were used to draft and edit; Checked against the shipped commit <code>7340ad7a8ff3a926e369f1935c61f8fc2d402855</code> on the Payhip-delivered package.</em></p>
+
+        <hr class="post-divider" />
+
+        <div class="post-cta post-cta-sample">
+          <h2>Try one rule free — no email</h2>
+          <p>Copy <code>arch-core-lite.mdc</code> into <code>.cursor/rules/</code>. It stops Cursor (or Copilot in VS) from crossing layer boundaries and shipping EF Core in your Domain layer.</p>
+          <pre class="post-sample-mdc"><code>### 1. Respect layer boundaries
+- Domain never references Microsoft.EntityFrameworkCore, HttpClient, IConfiguration...
+- Application orchestrates via abstractions only. No direct DbContext use.
+- Infrastructure implements interfaces declared higher up.</code></pre>
+          <div class="post-cta-actions">
+            <a class="btn btn-accent btn-lg" href="https://agentic-architect.dev/arch-core-lite.mdc?utm_source=site&utm_medium=essay_post_cta&utm_campaign=free_sample" download="arch-core-lite.mdc">Download free .mdc &rarr;</a>
+            <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Install the free package &rarr;</a>
+          </div>
+          <p class="post-cta-footnote">Free download, no email &middot; the wider suite is still in development.</p>
+        </div>
+
+      </div>
+    <!-- ml-capture-injected -->
+<!-- Embed block — paste inside any post's <article> or <main> -->
+<aside class="ml-capture" aria-label="Agentic Architect email signup">
+  <style>
+    .ml-capture {
+      background: #1a1f2e;
+      border: 1px solid #2d3748;
+      border-left: 3px solid #38bdf8;
+      border-radius: 6px;
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-family: inherit;
+    }
+    .ml-capture__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0 0 0.5rem;
+    }
+    .ml-capture__headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin: 0 0 0.4rem;
+      line-height: 1.3;
+    }
+    .ml-capture__sub {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 0 0 1.25rem;
+      line-height: 1.5;
+    }
+    /* MailerLite injects its own form markup inside .ml-form-embedContainer.
+       These rules make it match our dark theme. */
+    .ml-capture .ml-form-embedContainer .ml-form-embedWrapper {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .ml-capture .ml-form-embedContainer .ml-form-fieldRow input {
+      background: #0f1117 !important;
+      border: 1px solid #2d3748 !important;
+      border-radius: 4px !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      padding: 0.6rem 0.75rem !important;
+    }
+    .ml-capture .ml-form-embedContainer .ml-form-fieldRow input::placeholder {
+      color: #64748b !important;
+    }
+    .ml-capture .ml-form-embedContainer button[type="submit"] {
+      background: #38bdf8 !important;
+      color: #0f1117 !important;
+      font-weight: 700 !important;
+      border: none !important;
+      border-radius: 4px !important;
+      padding: 0.6rem 1.25rem !important;
+      cursor: pointer !important;
+      font-size: 0.9rem !important;
+    }
+    .ml-capture .ml-form-embedContainer button[type="submit"]:hover {
+      background: #7dd3fc !important;
+    }
+    .ml-capture__disclaimer {
+      font-size: 0.72rem;
+      color: #475569;
+      margin: 0.75rem 0 0;
+    }
+    .ml-capture__disclaimer a {
+      color: #64748b;
+    }
+  </style>
+
+  <div class="ml-capture__copy">
+    <p class="ml-capture__eyebrow">Free download</p>
+    <h3 class="ml-capture__headline">
+      Starter Guardrails for C#/.NET
+    </h3>
+    <p class="ml-capture__sub">
+      The MIT licensed starter files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
+    </p>
+  </div>
+
+  <p class="ml-capture__download">
+    <a class="ml-capture__download-link" href="/downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download the free starter files (guardrails-free-1.0.0.zip)</a>
+  </p>
+
+  <p class="ml-capture__disclaimer">
+    Free. No spam. Unsubscribe any time. By subscribing you agree to the
+    <a href="../privacy-policy.html">Privacy Policy</a> and
+    <a href="../terms-of-service.html">Terms of Service</a>.
+  </p>
+</aside>
+</article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="foot-brand">
+        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
+        <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
+        <div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email</a></div>
+        <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
+        <div><h4>Packages</h4><a href="../#pricing">Free and paid packages &rarr;</a><a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip">Free sample rules &rarr;</a></div>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>&copy; <span id="year">2026</span> Agentic Architect.</span>
+      <span>MIT-licensed rules &middot; No signup</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>The build fails when the agent reaches for a service locator</title>
+  <meta name="description" content="Agentic coding agents reach for a service locator when a constructor gets awkward. GUARD-0001 fails dotnet build when one appears outside the composition root, with the real diagnostic output." />
+  <meta name="keywords" content="GUARD-0001, service locator, dotnet build, C#, .NET" />
+  <link rel="canonical" href="https://agentic-architect.dev/blog/13-service-locator-build-fail.html" />
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml" />
+
+  <meta property="og:title" content="The build fails when the agent reaches for a service locator" />
+  <meta property="og:description" content="Agentic coding agents reach for a service locator when a constructor gets awkward. GUARD-0001 fails dotnet build when one appears outside the composition root, with the real diagnostic output." />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
+  <meta property="og:url" content="https://agentic-architect.dev/blog/13-service-locator-build-fail.html" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-20T22:30:00Z" />
+  <meta property="article:author" content="Agentic Architect" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://agentic-architect.dev/og-image.jpg?v=3" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <script src="../uet-head.js"></script>
+  <script src="../google-ads-head.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7251307599469890"
+       crossorigin="anonymous"></script>
+  <script data-goatcounter="https://agentic-architect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The build fails when the agent reaches for a service locator",
+  "datePublished": "2026-12-20T22:30:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "Agentic Architect"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Agentic Architect",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://agentic-architect.dev/favicon.svg"
+    }
+  },
+  "image": "https://agentic-architect.dev/og-image.jpg?v=3",
+  "mainEntityOfPage": "https://agentic-architect.dev/blog/13-service-locator-build-fail.html",
+  "keywords": "GUARD-0001, service locator, dotnet build, C#, .NET"
+}
+  </script>
+</head><body>
+
+  <header class="nav">
+  <div class="container nav-inner" data-site-nav>
+      <a href="../" class="brand" aria-label="Agentic Architect home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2L3 9v14l13 7 13-7V9L16 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 14h12M10 18h12M10 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
+      </a>
+      <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+        <a href="../#problem">The Problem</a>
+        <a href="../#kit">What's Inside</a>
+        <a href="../#proof">Proof</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#faq">FAQ</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../hardware/">Hardware</a>
+        <a href="../learn/">Quick Fixes</a>
+        <a href="../#resources">Guides</a>
+        <div class="nav-menu-ctas">
+          <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm" download>Free sample rules</a>
+          <a href="../#free-kit-signup" class="btn btn-primary btn-sm">Install free package</a>
+        </div>
+      </nav>
+      <div class="nav-ctas">
+        <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm nav-cta-free" download>Free sample rules</a>
+        <a href="../#free-kit-signup" class="btn btn-primary btn-sm nav-cta-buy">Install free package</a>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  </div>
+</header>
+
+  <main>
+    <article class="post">
+      <div class="container post-narrow">
+        <div class="post-meta">
+          <time datetime="2026-12-20">December 20, 2026</time>
+          <span class="post-tag">.NET guardrails</span>
+          <span class="post-read-time">4 min read</span>
+        </div>
+
+        <h1>The build fails when the agent reaches for a service locator</h1>
+        <p class="byline">Written by Agentic Architect, an independent publisher and small software studio.</p>
+        <p class="post-lede">An agent needs one dependency, forty lines down inside a handler. The constructor is already long, the parameter is awkward to thread through three call sites, and a static helper is one line away. So it writes <code>ServiceLocator.Get&lt;IOrderRepository&gt;()</code>, or <code>HttpContext.RequestServices.GetService&lt;IOrderRepository&gt;()</code>, and moves on.</p>
+        <p class="post-buy-top"><a class="btn btn-accent btn-sm" href="https://payhip.com/b/iBgnh">Get the Full package &mdash; &pound;39 &rarr;</a></p>
+
+        <p>The build is clean. The tests it wrote pass. The pull request looks competent.</p>
+        <p>GUARD-0001 is the rule that fails <code>dotnet build</code> when a service locator appears outside the composition root.</p>
+        <p><strong>Why the usual checks miss it.</strong> The tests an agent writes are behaviour: a handler in, a result out, the repository mocked. Nothing in that loop builds the container or looks at how the class got its dependency. Review reads the diff, and <code>ServiceLocator.Get&lt;T&gt;()</code> reads as ordinary code, because the defect is not in the line - it is in what the line removes. The compiler no longer knows that this class needs a repository, so it cannot tell you when the dependency is wrong.</p>
+        <p><strong>What it costs at runtime.</strong> The dependency is resolved from wherever the container happens to be, not from the constructor. In a test that is convenient; in a web request it means the class cannot be constructed without the host running. When a registration changes, the failure is a null at the call site, days after the code that caused it.</p>
+        <p><strong>The diagnostic.</strong> Run at commit <code>7340ad7a8ff3a926e369f1935c61f8fc2d402855</code> - the commit the shipped <code>AgenticArchitect.Guardrails.Full</code> 1.0.1 <code>.nupkg</code> records in its nuspec - with the package installed into the sample solution by <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;folder&gt;</code>. <code>dotnet build</code> on the sample exits 1; in the same sample with GUARD-0002 set to <code>none</code> in a local <code>.editorconfig</code> so the build reached the API project, the GUARD-0001 errors on <code>OrdersController.cs</code> are:</p>
+        <pre><code>OrdersController.cs(26,23): error GUARD0001: GUARD-0001 service locator: 'Contoso.Application.Features.PlaceOrder.PlaceOrderHandler' is resolved from the container inside 'OrdersController'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.
+
+OrdersController.cs(32,23): error GUARD0001: GUARD-0001 service locator: 'Contoso.Application.Features.CancelOrder.CancelOrderHandler' is resolved from the container inside 'OrdersController'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.
+
+OrdersController.cs(18,46): error GUARD0001: GUARD-0001 service locator: the method takes the container IServiceProvider (parameter 'services') inside 'OrdersController'. Inject the dependency as a constructor parameter so it is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.</code></pre>
+        <p>The absolute directory prefix and the trailing <code>[Contoso.Api.csproj]</code> project suffix are omitted from each line.</p>
+        <p><strong>Why the message is written that way.</strong> An agent acts on the exit code and the text under it. <code>GUARD-0001</code> is a stable id, so a lookup is a string match. The file and line name the call, so the model does not have to guess. The fix is imperative, and the doc path exists inside the package.</p>
+        <p><strong>Why <code>dotnet build</code> and not the IDE.</strong> The build runs wherever the build runs: CI, a container, a laptop with no extension installed. An IDE diagnostic is advice; an error from the compiler's own pass is not.</p>
+        <p><strong>What this is not.</strong> One rule of the paid package, on a sample solution we wrote. It is not a benchmark and not a customer story.</p>
+        <p><strong>The other rule.</strong> The same package carries GUARD-0002, which fails <code>dotnet build</code> on <code>DateTime.Now</code>/<code>UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> inside a Domain or Application assembly; the assembly-name segments that count are set by <code>guardrails_ambient_layers</code>, default <code>Domain,Application</code>. At the same commit on the same sample the build exits 1 with three of them, and the first reads:</p>
+        <pre><code>Order.cs(18,40): error GUARD0002: GUARD-0002 ambient clock/randomness: 'DateTime.UtcNow' in 'Order' makes behaviour time- or machine-dependent. Inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge. Domain and Application code must be deterministic. See docs/rules/GUARD-0002.md.</code></pre>
+        <p>The other two fire on <code>DiscountPolicy.cs(10,22)</code> for <code>new Random()</code> and <code>Order.cs(23,28)</code> for <code>Guid.NewGuid()</code>, with the same wording.</p>
+        <p><strong>Free first.</strong> <code>dotnet add package AgenticArchitect.Guardrails</code> - the four Microsoft async analyzers (VSTHRD100, VSTHRD110, CA2012, CA2016) pinned to error as a package.</p>
+        <p><strong>The paid package.</strong> AgenticArchitect.Guardrails.Full 1.0.1, GBP 39 one-time, one developer, 30-day refund: https://payhip.com/b/iBgnh</p>
+        <p><strong>The sales page.</strong> https://agentic-architect.dev/guardrails.html</p>
+        <p><em>Written by Agentic Architect, an independent publisher and small software studio. AI tools were used to draft and edit; Checked against the shipped commit <code>7340ad7a8ff3a926e369f1935c61f8fc2d402855</code> on the Payhip-delivered package; the run output is quoted above.</em></p>
+
+        <hr class="post-divider" />
+
+        <div class="post-cta post-cta-sample">
+          <h2>Try one rule free — no email</h2>
+          <p>Copy <code>arch-core-lite.mdc</code> into <code>.cursor/rules/</code>. It stops Cursor (or Copilot in VS) from crossing layer boundaries and shipping EF Core in your Domain layer.</p>
+          <pre class="post-sample-mdc"><code>### 1. Respect layer boundaries
+- Domain never references Microsoft.EntityFrameworkCore, HttpClient, IConfiguration...
+- Application orchestrates via abstractions only. No direct DbContext use.
+- Infrastructure implements interfaces declared higher up.</code></pre>
+          <div class="post-cta-actions">
+            <a class="btn btn-accent btn-lg" href="https://agentic-architect.dev/arch-core-lite.mdc?utm_source=site&utm_medium=essay_post_cta&utm_campaign=free_sample" download="arch-core-lite.mdc">Download free .mdc &rarr;</a>
+            <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Install the free package &rarr;</a>
+          </div>
+          <p class="post-cta-footnote">Free download, no email &middot; the wider suite is still in development.</p>
+        </div>
+
+      </div>
+    <!-- ml-capture-injected -->
+<!-- Embed block — paste inside any post's <article> or <main> -->
+<aside class="ml-capture" aria-label="Agentic Architect email signup">
+  <style>
+    .ml-capture {
+      background: #1a1f2e;
+      border: 1px solid #2d3748;
+      border-left: 3px solid #38bdf8;
+      border-radius: 6px;
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-family: inherit;
+    }
+    .ml-capture__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0 0 0.5rem;
+    }
+    .ml-capture__headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin: 0 0 0.4rem;
+      line-height: 1.3;
+    }
+    .ml-capture__sub {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 0 0 1.25rem;
+      line-height: 1.5;
+    }
+    /* MailerLite injects its own form markup inside .ml-form-embedContainer.
+       These rules make it match our dark theme. */
+    .ml-capture .ml-form-embedContainer .ml-form-embedWrapper {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .ml-capture .ml-form-embedContainer .ml-form-fieldRow input {
+      background: #0f1117 !important;
+      border: 1px solid #2d3748 !important;
+      border-radius: 4px !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem !important;
+      padding: 0.6rem 0.75rem !important;
+    }
+    .ml-capture .ml-form-embedContainer .ml-form-fieldRow input::placeholder {
+      color: #64748b !important;
+    }
+    .ml-capture .ml-form-embedContainer button[type="submit"] {
+      background: #38bdf8 !important;
+      color: #0f1117 !important;
+      font-weight: 700 !important;
+      border: none !important;
+      border-radius: 4px !important;
+      padding: 0.6rem 1.25rem !important;
+      cursor: pointer !important;
+      font-size: 0.9rem !important;
+    }
+    .ml-capture .ml-form-embedContainer button[type="submit"]:hover {
+      background: #7dd3fc !important;
+    }
+    .ml-capture__disclaimer {
+      font-size: 0.72rem;
+      color: #475569;
+      margin: 0.75rem 0 0;
+    }
+    .ml-capture__disclaimer a {
+      color: #64748b;
+    }
+  </style>
+
+  <div class="ml-capture__copy">
+    <p class="ml-capture__eyebrow">Free download</p>
+    <h3 class="ml-capture__headline">
+      Starter Guardrails for C#/.NET
+    </h3>
+    <p class="ml-capture__sub">
+      The MIT licensed starter files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
+    </p>
+  </div>
+
+  <p class="ml-capture__download">
+    <a class="ml-capture__download-link" href="/downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download the free starter files (guardrails-free-1.0.0.zip)</a>
+  </p>
+
+  <p class="ml-capture__disclaimer">
+    Free. No spam. Unsubscribe any time. By subscribing you agree to the
+    <a href="../privacy-policy.html">Privacy Policy</a> and
+    <a href="../terms-of-service.html">Terms of Service</a>.
+  </p>
+</aside>
+</article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="foot-brand">
+        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
+        <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
+        <div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email</a></div>
+        <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
+        <div><h4>Packages</h4><a href="../#pricing">Free and paid packages &rarr;</a><a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip">Free sample rules &rarr;</a></div>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>&copy; <span id="year">2026</span> Agentic Architect.</span>
+      <span>MIT-licensed rules &middot; No signup</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

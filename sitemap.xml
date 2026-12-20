@@ -103,6 +103,24 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://agentic-architect.dev/blog/13-service-locator-build-fail.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://agentic-architect.dev/blog/14-two-rules-and-four-pins.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://agentic-architect.dev/blog/15-dotnet-build-agent-contract.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://agentic-architect.dev/blog/12-cursor-database-schema-efcore.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
