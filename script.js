@@ -438,11 +438,30 @@
     if (!footer) return;
     const cols = footer.querySelector('.foot-cols');
     if (!cols) return;
+    const { prefix } = getNavContext();
+    const scriptEl = document.querySelector('script[src$="script.js"]');
+    const base = scriptEl ? scriptEl.getAttribute('src').replace(/script\.js$/, '') : prefix;
+    /* #174: the bar is brand + Pricing + Blog + Buy for £39 on every page, so each page's
+       Product column keeps Hardware, Quick Fixes and Guides reachable. */
+    const product = Array.from(cols.querySelectorAll('div')).find(
+      (col) => (col.querySelector('h4') || {}).textContent === 'Product'
+    );
+    if (product && !product.querySelector('a[href$="hardware/"]')) {
+      const hardware = document.createElement('a');
+      hardware.href = base + 'hardware/';
+      hardware.textContent = 'Hardware';
+      const fixes = document.createElement('a');
+      fixes.href = base + 'learn/';
+      fixes.textContent = 'Quick Fixes';
+      const guides = document.createElement('a');
+      guides.href = base + 'index.html#resources';
+      guides.textContent = 'Guides';
+      product.append(hardware, fixes, guides);
+    }
     const support = Array.from(cols.querySelectorAll('div')).find(
       (col) => (col.querySelector('h4') || {}).textContent === 'Support'
     );
     if (!support || support.querySelector('a[href$="about.html"]')) return;
-    const { prefix } = getNavContext();
     const about = document.createElement('a');
     about.href = prefix + 'about.html';
     about.textContent = 'About';
