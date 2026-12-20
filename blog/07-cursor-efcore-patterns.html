@@ -107,6 +107,7 @@
         <h1>How to use Cursor AI with <strong>Entity Framework Core</strong> (without blowing up your database)</h1>
         <p class="byline">Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 10 December 2026.</p>
         <p class="post-lede">You ask Cursor to add a simple API endpoint. It generates a working controller. You glance at the EF Core code. <code>.Include().ThenInclude().ThenInclude()</code> — three levels deep, no <code>AsNoTracking()</code>, and a <code>ToListAsync()</code> that materialises 50,000 rows. Congratulations: your AI assistant just authored a production incident. Here's how to stop it — permanently, automatically, before the code hits your PR.</p>
+        <p class="post-buy-top"><a class="btn btn-accent btn-sm" href="https://payhip.com/b/iBgnh">Get the Full package &mdash; &pound;39 &rarr;</a></p>
 
         <h2>The silent database killer in your AI pair programmer</h2>
         <p>Cursor AI is genuinely excellent at generating .NET code. It understands your domain models, your repository patterns, your controller structure. But there's one area where it consistently fails — and fails <em>dangerously</em> — and that's Entity Framework Core.</p>
@@ -202,15 +203,15 @@ var active = await _context.Users
         </div>
         <p>None of these is exotic. They are the defaults the model falls back to when nothing in its context says otherwise, which is why a short, scoped rule changes the output so reliably. Your SQL logs and query plans are the place to confirm it on your own codebase.</p>
         <h2>Install the EF Core guardrail in 60 seconds</h2>
-        <p>The Agentic Architect kit ships with a ready-to-use <code>ef-core-reads.mdc</code> rule. Here's the install flow:</p>
+        <p>The free sample ZIP includes a ready-to-use <code>ef-core-reads.mdc</code> rule. Here's the install flow:</p>
         <ol>
           <li>Install the free package — <code>dotnet add package AgenticArchitect.Guardrails</code>, MIT, no account; the Cursor rules ZIP stays a <a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip">free sample</a>.</li>
-          <li>Copy <code>ef-core-reads.mdc</code> into your <code>.cursor/rules/</code> directory, nested inside a data-access subfolder.</li>
+          <li>The <code>ef-core-reads.mdc</code> sample rule is optional: copy it into your <code>.cursor/rules/</code> directory, nested inside a data-access subfolder; the install is the NuGet package.</li>
           <li>Open any file in your Infrastructure project. Cursor picks up the rule automatically.</li>
           <li>Write your next prompt normally. Watch the AI start adding <code>AsNoTracking()</code> <em>without you asking</em>.</li>
         </ol>
         <h2>Beyond EF Core: install the free package</h2>
-        <p>The <code>ef-core-reads.mdc</code> rule is part of the seven-file free starter. Together they cover the stack a .NET service is actually made of:</p>
+        <p>The <code>ef-core-reads.mdc</code> rule is part of the free sample ZIP. Together they cover the stack a .NET service is actually made of:</p>
         <ul>
           <li><strong><code>result-pattern.mdc</code></strong> — prevents <code>throw</code> inside domain logic, enforces <code>Result<T></code> throughout the pipeline.</li>
           <li><strong><code>di-scoping.mdc</code></strong> — stops a Scoped service being captured by a Singleton in .NET DI.</li>
@@ -251,19 +252,20 @@ var active = await _context.Users
 
         <div class="post-cta">
           <h2>Free package: one command for .NET async guardrails</h2>
-          <p><code>dotnet add package AgenticArchitect.Guardrails</code> fails a planted <code>async void</code> at build time as VSTHRD100. MIT, no account. The nine Cursor <code>.mdc</code> rules stay a free <a href="../downloads/agentic-architect-starter.zip">sample download</a>, not the install.</p>
+          <p><code>dotnet add package AgenticArchitect.Guardrails</code> fails a planted <code>async void</code> at build time as VSTHRD100. MIT, no account.</p>
           <a class="btn btn-accent btn-lg" href="../#free-kit-signup">Install the free package &rarr;</a>
         </div>
 
         <div class="post-cta post-cta-suite">
-          <h3>The wider suite is in development</h3>
-          <p>The product is the two NuGet packages: the free <code>AgenticArchitect.Guardrails</code> and the &pound;39 <code>AgenticArchitect.Guardrails.Full</code>. The Cursor <code>.mdc</code> rules stay as a free sample download, MIT-licensed, and yours to keep.</p>
+          <h3>Go further with the Full package</h3>
+          <p>The product is the two NuGet packages: the free <code>AgenticArchitect.Guardrails</code> and <code>AgenticArchitect.Guardrails.Full</code>, &pound;39 one-time for one developer, 30-day refund, no licence key.</p>
+          <a class="btn btn-accent btn-lg" href="https://payhip.com/b/iBgnh">Buy for &pound;39 &rarr;</a>
         </div>
 
       </div>
     <!-- ml-capture-injected -->
 <!-- Embed block — paste inside any post's <article> or <main> -->
-<aside class="ml-capture" aria-label="Free starter kit signup">
+<aside class="ml-capture" aria-label="Agentic Architect email signup">
   <style>
     .ml-capture {
       background: #1a1f2e;
@@ -342,12 +344,12 @@ var active = await _context.Users
       Starter Guardrails for C#/.NET
     </h3>
     <p class="ml-capture__sub">
-      Seven MIT licensed files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
+      The MIT licensed starter files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
     </p>
   </div>
 
   <p class="ml-capture__download">
-    <a class="ml-capture__download-link" href="/downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download the seven-file starter (guardrails-free-1.0.0.zip)</a>
+    <a class="ml-capture__download-link" href="/downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download the free starter files (guardrails-free-1.0.0.zip)</a>
   </p>
 
   <p class="ml-capture__disclaimer">
