@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The .NET Guardrail Suite — Agentic Architect</title>
-  <meta name="description" content="A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule: seven GUARD rules, four curated analyzers pinned at error, offline package set. Solo and Team, one-time.">
+  <meta name="description" content="A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule: seven GUARD rules, four curated analyzers pinned at error. One NuGet package, AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer.">
   <link rel="canonical" href="https://agentic-architect.dev/guardrails.html">
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
   <link rel="stylesheet" href="styles.css" />
@@ -95,7 +95,7 @@
       </table>
       </div>
 
-      <p class="guard-note" style="max-width:70ch;">The bundle documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
+      <p class="guard-note" style="max-width:70ch;">The Full package documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
 
       <h3 id="plain-english" style="margin-top:34px;">Every technical term above, in plain English</h3>
       <p style="max-width:70ch;color:var(--text-dim);">The rule table uses a handful of .NET words a buyer may not work with daily. Each is defined here once, so nothing above has to be taken on trust.</p>
@@ -143,7 +143,7 @@
       <span class="kicker">What a failure looks like</span>
       <h2>A red build, an id, and a fix the agent can act on</h2>
       <p style="max-width:70ch;color:var(--text-dim);">A violation fails <code>dotnet build</code> or <code>dotnet test</code> with a <code>GUARD-xxxx</code> id, the file and the line. The id resolves to one documentation page, so the agent's next step is a fix rather than a guess.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The bundle carries the contract as a file: <code>agents/AGENTS.md</code> tells the agent to run build and test before claiming done, to fix <code>GUARD-xxxx</code> diagnostics, and never to suppress one without a comment naming the id. <code>agents/cursor/commands/verify.md</code> is a one-line instruction that runs both.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package carries the contract as a file: <code>agents/AGENTS.md</code> tells the agent to run build and test before claiming done, to fix <code>GUARD-xxxx</code> diagnostics, and never to suppress one without a comment naming the id. <code>agents/cursor/commands/verify.md</code> is a one-line instruction that runs both.</p>
       <p style="max-width:70ch;color:var(--text-dim);">It also ships a sample solution twice: <code>samples/before</code> violates all seven rules and must fail, and <code>samples/after</code> fixes them and must pass. You can see the enforcement work before you point it at your own repo.</p>
     </div>
   </section>
@@ -151,9 +151,9 @@
   <section class="section section-alt" id="pricing">
     <div class="container">
       <span class="kicker">What it costs</span>
-      <h2>Free starter, Solo, or Team</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">Both paid tiers are a one-time payment for the same bundle; the difference is the seat count and who may use it. There is nothing to renew and no subscription.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">What you buy is the bundle as it ships on the day you buy it. There is no subscription, nothing to renew, and no promise of future updates: the version described on this page is the version that arrives.</p>
+      <h2>Free package, or the Full package</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package is a one-time payment of &pound;39 for one developer, on any number of machines that developer uses. There is nothing to renew and no subscription.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">What you buy is the package as it ships on the day you buy it. There is no subscription, nothing to renew, and no promise of future updates: the version described on this page is the version that arrives.</p>
 
       <div class="tier-grid">
         <div class="tier-card">
@@ -167,32 +167,20 @@
           </ul>
         </div>
         <div class="tier-card">
-          <h3>Solo</h3>
+          <h3>AgenticArchitect.Guardrails.Full</h3>
           <p class="tier-price">&pound;39 <span>one-time</span></p>
           <ul>
             <li><b>One developer</b>, on any number of machines that developer uses</li>
             <li>All seven GUARD rules, the preset and the rule docs</li>
-            <li>The offline package set</li>
-            <li>30-day refund</li>
+            <li>Delivered through Payhip as one NuGet package file (<code>.nupkg</code>)</li>
+            <li>30-day refund, no licence key</li>
           </ul>
-          <button type="button" class="tier-cta" disabled="disabled" aria-disabled="true">Buy Solo &mdash; &pound;39</button>
-        </div>
-        <div class="tier-card">
-          <h3>Team</h3>
-          <p class="tier-price">&pound;119 <span>one-time</span></p>
-          <ul>
-            <li><b>Up to ten developers</b> inside one organisation</li>
-            <li>Identical bundle to Solo</li>
-            <li>For internal products only, no resale</li>
-            <li>30-day refund</li>
-          </ul>
-          <button type="button" class="tier-cta" disabled="disabled" aria-disabled="true">Buy Team &mdash; &pound;119</button>
+          <a class="btn btn-accent btn-lg" style="display:block;text-align:center;margin-top:18px;" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a>
         </div>
       </div>
 
       <div style="margin-top:32px;">
-        <span class="buy-dark">Buy buttons are disabled until a test purchase confirms delivery</span>
-        <p class="buy-dark-note" style="max-width:70ch;">The buttons above are disabled on purpose. They go live when a test purchase has confirmed that Payhip emails the download and that the delivered file installs; until then there is nothing here to click, and the prices above are what the checkout will charge: one-time, in GBP, with any tax applied by Payhip at checkout.</p>
+        <p class="buy-dark-note" style="max-width:70ch;">The Full package is delivered through Payhip: it takes the payment and emails the download link to the address on the order, usually within a few minutes. The download is the <code>AgenticArchitect.Guardrails.Full</code> NuGet package file (<code>.nupkg</code>).</p>
         <p class="buy-dark-note" style="max-width:70ch;">Refunds: 30 days from purchase, no interrogation. Email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> with your order email or receipt and we refund through Payhip. The full terms are on the <a href="terms-of-service.html">prices and terms page</a>.</p>
       </div>
     </div>
@@ -203,10 +191,9 @@
       <span class="kicker">After you pay</span>
       <h2>What lands in your inbox, and what it needs</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Payhip is the shop: it takes the payment and emails a download link to the address on the order, usually within a few minutes. Check the spam folder before emailing us, because a first-time sender from a payment provider lands there more often than anyone would like.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">It is a 52.2 MB zip (49.8 MiB): 149 files in eight folders in the Solo bundle, and the same count in Team. Inside are the analyzer packages, the test project, the preset, the sample solution and the verification script. Download it on a normal connection rather than a phone tether.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The install steps ship inside the archive: <code>README.md</code> describes the layout, <code>scripts/preflight.ps1</code> checks the machine before anything is added, and <code>scripts/add-to-solution.ps1</code> (with its <code>.sh</code> twin) adds the bundle to an existing solution.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The paid bundle is the offline one. The NuGet packages are committed inside the zip with a relative-path <code>nuget.config</code>, so <code>dotnet build</code> and <code>dotnet test</code> restore from the bundle with no feed and no credentials. That matters on a hardened build agent, on a train, and in any repo where adding a package source needs three approvals.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The source ships. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, with the seat count written into the licence file.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The download is the <code>AgenticArchitect.Guardrails.Full</code> package file (<code>.nupkg</code>): one NuGet package carrying all seven GUARD rules with their diagnostics, the preset and the rule docs. Download it on a normal connection rather than a phone, and keep the file.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It installs with the standard NuGet tooling: point <code>dotnet add package</code> at the folder you saved the file to, or add that folder as a local package source. There is no account, no feed to subscribe to and no licence key.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, for one developer.</p>
     </div>
   </section>
 
@@ -216,7 +203,7 @@
       <h2>The free starter is the entry point</h2>
       <p style="max-width:70ch;color:var(--text-dim);">The free starter is seven files: <code>README.md</code>, an MIT <code>LICENSE</code>, <code>.editorconfig</code>, <code>Directory.Build.props</code>, <code>agents/AGENTS.md</code>, and a two-file sample project. It is the workspace the paid rules drop into, and it is the honest way to see whether any of this fits how you work.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip, and it is MIT licensed with no email gate and no account.</p>
-      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free starter is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The paid bundle is the offline one; that is the difference the money buys, along with the seven GUARD rules.</p>
+      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free package is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The Full package is one package file carrying all seven GUARD rules and the preset; that is the difference the money buys.</p>
       <p style="margin-top:18px;"><a class="btn btn-primary" href="downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download guardrails-free-1.0.0.zip</a></p>
       <p class="buy-dark-note" style="margin-top:12px;max-width:70ch;">Size <strong>4,604 B</strong> (4.5 KB), SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all;">ca1c886cb1a63b18300d8df20bf0aea6a1468361dc30e515f2fd836c3ed75737</code>. Seven files, MIT licensed, no email gate, no account.</p>
       <p class="guard-note" style="margin-top:12px;max-width:70ch;">The zip is served from this site at <code>/downloads/guardrails-free-1.0.0.zip</code>. The size and SHA-256 above are the published file's own, so you can verify the archive you downloaded is the one described here.</p>
@@ -230,8 +217,8 @@
       <h2>The four a buyer actually asks</h2>
 
       <div class="faq-item">
-        <h3>Do I need the free starter before Solo or Team?</h3>
-        <p>No. Both paid tiers carry the same preset, rule docs and samples. The free starter is the low-risk way to see the shape of the thing, and the paid bundle replaces it rather than sitting on top of it.</p>
+        <h3>Do I need the free package before the Full package?</h3>
+        <p>No. The free package is the low-risk way to see the shape of the thing; the Full package carries all seven GUARD rules, the preset, the rule docs and the samples, and is what the money buys.</p>
       </div>
       <div class="faq-item">
         <h3>Does it work on .NET 10?</h3>
