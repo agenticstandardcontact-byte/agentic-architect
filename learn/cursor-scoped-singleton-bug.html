@@ -92,7 +92,9 @@
 
         <p class="post-lede">You asked Cursor to add caching, retry, or background work to a .NET service. It returned compiling, test-passing code that ships a captured-dependency lifetime bug to production. This is the most expensive class of .NET DI mistake — and AI assistants make it constantly, because the patterns they learned from blog posts and Stack Overflow snippets almost never show DI registration. Here is the short answer, what's actually happening at runtime, and the 60-second rule that catches the bug at the constructor.</p>
 
-        <h2>The short answer</h2>
+                <p>Two terms, defined once so the rest of this page can use them. <strong>Dependency injection (DI)</strong> is how a .NET app builds a class by handing it the other objects it needs as constructor parameters, so the class never constructs its own collaborators and the container decides what it gets. Each of those objects is registered with a <strong>lifetime</strong>, which is the rule for how long one built instance is reused: <strong>Singleton</strong> means one instance for the whole running application, <strong>Scoped</strong> means one instance shared by a single incoming request and then discarded, and <strong>Transient</strong> means a fresh instance every time it is resolved.</p>
+
+<h2>The short answer</h2>
         <p>A class registered as <code>Singleton</code> that takes a <code>Scoped</code> service in its constructor will <strong>capture</strong> that scoped instance for the lifetime of the application. Every request after the first one shares the same captured object — including any <code>DbContext</code>, repository, or unit-of-work it reaches through. The result is silent state corruption, not a clean exception.</p>
         <p>The fix is to audit every constructor before merge: <em>if the consumer is Singleton and any parameter is Scoped or Transient, refuse the suggestion or inject <code>IServiceScopeFactory</code> instead.</em></p>
 
@@ -127,9 +129,9 @@
         </div>
 
         <div class="post-cta">
-          <h3>Get the nine starter rules, free</h3>
+          <h3>Install the free package</h3>
           <p><code>result-pattern.mdc</code>, <code>di-scoping.mdc</code>, <code>ef-core-reads.mdc</code> and a <code>LEARNING_LOG.md</code> template. No card.</p>
-          <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Free starter &rarr;</a>
+          <a class="btn btn-primary btn-lg" href="../#free-kit-signup">Install free package &rarr;</a>
         </div>
 
       </div>
@@ -146,7 +148,7 @@
         <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
         <div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email</a></div>
         <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a></div>
-        <div><h4>Free</h4><a href="../#free-kit-signup">Get the starter rules</a></div>
+        <div><h4>Free</h4><a href="../#free-kit-signup">Install the free package</a></div>
       </div>
     </div>
     <div class="container foot-bottom">
