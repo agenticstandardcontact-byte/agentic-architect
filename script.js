@@ -415,17 +415,8 @@
       `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
 
     const links = [
-      link(ctx.hash('problem'), 'The Problem', false),
-      link(ctx.hash('kit'), "What's Inside", false),
-      link(ctx.hash('proof'), 'Proof', false),
       link(ctx.hash('pricing'), 'Pricing', false),
-      link(ctx.hash('faq'), 'FAQ', false),
       link(ctx.blogHref, 'Blog', ctx.section === 'blog'),
-      link(ctx.hardwareHref, 'Hardware', ctx.section === 'hardware'),
-      link(ctx.learnHref, 'Quick Fixes', ctx.section === 'learn'),
-      link(ctx.hash('resources'), 'Guides', false),
-      link(ctx.aboutHref, 'About', ctx.section === 'about'),
-      link(ctx.contactHref, 'Contact', ctx.section === 'contact'),
     ].join('\n        ');
 
     mount.innerHTML =
@@ -433,14 +424,9 @@
       BRAND_MARK + '</a>' +
       `<nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
         ${links}
-        <div class="nav-menu-ctas">
-          <a href="${ctx.freeKitHref}" class="btn btn-ghost btn-sm">Install free package</a>
-          <a href="https://payhip.com/b/iBgnh" class="btn btn-primary btn-sm nav-cta-buy">Buy the Full package</a>
-        </div>
       </nav>` +
       `<div class="nav-ctas">
-        <a href="${ctx.freeKitHref}" class="btn btn-ghost btn-sm nav-cta-free">Install free package</a>
-        <a href="https://payhip.com/b/iBgnh" class="btn btn-primary btn-sm nav-cta-buy">Buy the Full package</a>
+        <a href="${ctx.hash('pricing')}" class="btn btn-primary btn-sm nav-cta-buy">Buy for \u00a339</a>
       </div>` +
       '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">' +
       '<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>';
@@ -452,11 +438,30 @@
     if (!footer) return;
     const cols = footer.querySelector('.foot-cols');
     if (!cols) return;
+    const { prefix } = getNavContext();
+    const scriptEl = document.querySelector('script[src$="script.js"]');
+    const base = scriptEl ? scriptEl.getAttribute('src').replace(/script\.js$/, '') : prefix;
+    /* #174: the bar is brand + Pricing + Blog + Buy for £39 on every page, so each page's
+       Product column keeps Hardware, Quick Fixes and Guides reachable. */
+    const product = Array.from(cols.querySelectorAll('div')).find(
+      (col) => (col.querySelector('h4') || {}).textContent === 'Product'
+    );
+    if (product && !product.querySelector('a[href$="hardware/"]')) {
+      const hardware = document.createElement('a');
+      hardware.href = base + 'hardware/';
+      hardware.textContent = 'Hardware';
+      const fixes = document.createElement('a');
+      fixes.href = base + 'learn/';
+      fixes.textContent = 'Quick Fixes';
+      const guides = document.createElement('a');
+      guides.href = base + 'index.html#resources';
+      guides.textContent = 'Guides';
+      product.append(hardware, fixes, guides);
+    }
     const support = Array.from(cols.querySelectorAll('div')).find(
       (col) => (col.querySelector('h4') || {}).textContent === 'Support'
     );
     if (!support || support.querySelector('a[href$="about.html"]')) return;
-    const { prefix } = getNavContext();
     const about = document.createElement('a');
     about.href = prefix + 'about.html';
     about.textContent = 'About';
