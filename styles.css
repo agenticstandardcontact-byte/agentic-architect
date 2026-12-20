@@ -2689,6 +2689,7 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
   .sim-build { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  .sim-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.72rem; }
   .sim-terminal .terminal-body { font-size: 0.72rem; }
   .sim-terminal .terminal-body p { white-space: normal; overflow-wrap: anywhere; }
 }
