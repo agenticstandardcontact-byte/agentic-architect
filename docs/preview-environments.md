@@ -47,6 +47,10 @@ In that URL `rg-agentic-architect` is the **resource group**, the folder Azure k
 
 Before: three environments - `default` (production), `88` and `138`. An environment name is not a pull-request number by rule: `88` is the environment for PR #132, matched by its source branch, and it was stale because that pull request is closed; `138` was in use by an open pull request and was kept. Running `python tools/swa_previews.py prune --apply` deleted `88`, and `status` then reported `RESULT environments=2 stale=0`.
 
+## Rendering a PR head without a preview
+
+When the three slots are all held and a preview cannot deploy, render the PR head from a local checkout instead: `python tools/render_gate.py --site <checkout> --page <page> --label "PR #<n> head <sha>"` runs headless Chrome at 1280, 1024 and 375, checks header-nav geometry and writes PNGs plus `report.json` to `artifacts/render-gate/` (not committed); exit 0 is PASS.
+
 ## Still open
 
 The bare `BadRequest` message is produced by the Azure deployment action, so making it name the cause and the fix means adding a step to the deploy workflow, which is deploy configuration and needs tech-lead approval before anyone edits it.
