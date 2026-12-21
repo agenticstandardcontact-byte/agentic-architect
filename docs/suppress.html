@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppressing a GUARD rule, and when that is legitimate &mdash; Agentic Architect</title>
+  <meta name="description" content="The two GUARD analyzer rules report at error by default. How to silence one for a single line, a member or a project with Roslyn's own mechanisms, and when a suppression is a decision worth recording rather than a way to get green.">
+  <link rel="canonical" href="https://agentic-architect.dev/docs/suppress.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <meta property="og:title" content="Suppressing a GUARD rule, and when that is legitimate" />
+  <meta property="og:description" content="How to suppress GUARD-0001 or GUARD-0002 on a line, a member or a build, and when suppressing is the right call." />
+  <meta property="og:url" content="https://agentic-architect.dev/docs/suppress.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
+    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
+    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
+    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .doc-table td code { overflow-wrap: anywhere; }
+    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
+    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
+    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
+    .red-label { color: var(--bad); font-weight: 600; }
+    .green-label { color: var(--good); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="../blog/">Blog</a>
+      <a href="../hardware/">Hardware</a>
+      <a href="../learn/">Quick Fixes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+        <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Suppressing a rule
+      </nav>
+      <span class="kicker">Rules and suppressions</span>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Suppressing a GUARD rule, and when that is legitimate</h1>
+      <p class="lede" style="max-width:70ch;">Both GUARD rules report at error by default, so on a codebase that has never been checked they will fail the build at every site. This page shows the three ways to silence one rule at the narrowest scope that fits, what each one costs, and how to tell a deliberate exception from a green build that checked less than it claims. Product facts come from the live <a href="../guardrails.html">guardrail suite</a> page and the shipped Full 1.0.1 package README.</p>
+
+      <h2 id="terms" style="margin-top:36px;">The words this page uses</h2>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Term</th><th>What it means here</th></tr></thead>
+        <tbody>
+          <tr><td>Analyzer</td><td>A plug-in to the C# compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for a code review.</td></tr>
+          <tr><td>Diagnostic id</td><td>The code a compiler message carries. Each GUARD rule has a compiler id (<code>GUARD0001</code>) and a canonical id (<code>GUARD-0001</code>); suppression uses the compiler id.</td></tr>
+          <tr><td>Severity</td><td>How loudly a diagnostic reports: <em>error</em> fails the build, <em>warning</em> reports without failing it, <em>none</em> stays silent.</td></tr>
+          <tr><td>Suppression</td><td>Any of Roslyn's own ways to switch a diagnostic off for some scope: a pragma around lines, an attribute on a member, or an entry in a file that covers the whole project.</td></tr>
+          <tr><td><code>.editorconfig</code></td><td>A settings file the compiler reads for the severity of each diagnostic id.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="defaults" style="margin-top:36px;">What fires, and when</h2>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Compiler id</th><th>Canonical id</th><th>Fires on</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;">GUARD0001</td><td style="white-space:nowrap;">GUARD-0001</td><td><code>dotnet build</code></td><td>A service locator: resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root.</td></tr>
+          <tr><td style="white-space:nowrap;">GUARD0002</td><td style="white-space:nowrap;">GUARD-0002</td><td><code>dotnet build</code></td><td>Ambient clock or randomness: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="max-width:70ch;color:var(--text-dim);">Both rules report at error by default with nothing to switch on for them to fire, and a violation fails <code>dotnet build</code> or <code>dotnet test</code> with a <code>GUARD-xxxx</code> id, the file and the line. On day one on an existing codebase, expect one error per call site until you either fix it or suppress it.</p>
+
+      <h2 id="adopt" style="margin-top:36px;">Adopting rule by rule instead of a wall of errors</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The two rules are separate diagnostic ids, so you can pick them off in order. An <code>.editorconfig</code> at the solution root lets you set a severity per id: <code>warning</code> reports the same message without failing the build, and <code>none</code> silences it. Start by demoting the rule that fires most in your legacy code, fix the other one, then promote the demoted rule back to <span class="red-label">error</span>.</p>
+      <pre class="doc-code"><code># .editorconfig - demote one rule while the other stays an error
+[*.cs]
+dotnet_diagnostic.GUARD0001.severity = warning</code></pre>
+      <p class="doc-note">A demoted rule is a temporary setting, not a fix: a warning does not fail the build, so it blocks nothing until the line is set back to <code>error</code>.</p>
+
+      <h2 id="ways" style="margin-top:36px;">Three ways to suppress, narrowest first</h2>
+      <h3>1. Around lines: a pragma</h3>
+      <p style="max-width:70ch;color:var(--text-dim);">For one statement or one line. The diagnostic disappears for the lines between the two pragmas and nowhere else.</p>
+      <pre class="doc-code"><code>#pragma warning disable GUARD0001 // legacy handler: resolves from the container until the DI refactor in #123
+var handler = services.GetRequiredService&lt;ILegacyHandler&gt;();
+#pragma warning restore GUARD0001</code></pre>
+
+      <h3>2. On a member: an attribute</h3>
+      <p style="max-width:70ch;color:var(--text-dim);">For a whole method or property, which is the usual scope for a legacy class you cannot change yet. <code>[SuppressMessage]</code> is copied into the metadata of the assembly, so the exception stays visible to anyone reading the compiled code or the build output.</p>
+      <pre class="doc-code"><code>using System.Diagnostics.CodeAnalysis;
+
+[SuppressMessage("Guardrails", "GUARD0001", Justification = "Composition root of the legacy module; removed with #123")]
+private IServiceProvider ResolveLegacy() =&gt; _services;</code></pre>
+      <p class="doc-note">Use the category and id the compiler prints in the diagnostic message (the message always names the <code>GUARD-xxxx</code> id, the file and the line).</p>
+
+      <h3>3. For the whole build: an <code>.editorconfig</code> entry or a global suppression</h3>
+      <p style="max-width:70ch;color:var(--text-dim);">The widest scope and the one to use last: <code>dotnet_diagnostic.GUARD0002.severity = none</code> in <code>.editorconfig</code>, or a <code>[SuppressMessage]</code> in a <code>GlobalSuppressions.cs</code> at project level. Every violation of that id in that scope stops reporting, including new code written next week.</p>
+
+      <h2 id="legitimate" style="margin-top:36px;">When a suppression is the right call</h2>
+      <ul style="max-width:70ch;color:var(--text-dim);">
+        <li><strong>An edge of the system.</strong> The composition root and startup wiring are where the container is supposed to be reached; the rule targets service location outside that point.</li>
+        <li><strong>A line you are about to delete.</strong> A pragma with the ticket id in the comment keeps a legacy call site from failing the build until the refactor lands.</li>
+        <li><strong>Time or randomness that is genuinely at the boundary of the system</strong>, not inside Domain or Application logic the rule is protecting.</li>
+      </ul>
+      <p style="max-width:70ch;color:var(--text-dim);">What makes a suppression legitimate is the record around it, not the syntax. The suite's own agent contract tells an agent never to suppress a GUARD diagnostic without a comment naming the id, so a suppression without a reason in the same diff is a review problem: the next reader cannot tell an exception from a mistake.</p>
+
+      <h2 id="not" style="margin-top:36px;">What not to do</h2>
+      <ul style="max-width:70ch;color:var(--text-dim);">
+        <li>Do not set <code>none</code> for a rule project-wide to get a green build: that is the green build that checked less than it claims, and nothing shows it.</li>
+        <li>Do not suppress without naming the id and the reason in a comment on the same line.</li>
+        <li>Do not treat a demoted rule (severity <code>warning</code>) as adopted: warnings do not fail the build.</li>
+      </ul>
+
+      <p style="max-width:70ch;color:var(--text-dim);margin-top:28px;"><a href="../guardrails.html">Next: the guardrail suite page, with what each rule catches, the packages and the pricing &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="../#kit">What's Inside</a>
+        <a href="../guardrails.html">Guardrail suite</a>
+        <a href="../guardrails.html#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-service.html">Prices &amp; Terms</a>
+        <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="../guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free package, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://agentic-architect.dev/docs/suppress.html#webpage",
+      "url": "https://agentic-architect.dev/docs/suppress.html",
+      "name": "Suppressing a GUARD rule, and when that is legitimate",
+      "description": "The two GUARD analyzer rules report at error by default. How to silence one for a single line, a member or a project with Roslyn's own mechanisms, and when a suppression is a decision worth recording rather than a way to get green.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guardrail suite", "item": "https://agentic-architect.dev/guardrails.html" },
+        { "@type": "ListItem", "position": 3, "name": "Suppressing a rule", "item": "https://agentic-architect.dev/docs/suppress.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="../script.js" defer></script>
+</body>
+</html>
