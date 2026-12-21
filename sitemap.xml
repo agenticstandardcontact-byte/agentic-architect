@@ -115,6 +115,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://agentic-architect.dev/blog/16-get-required-service-build-fail.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://agentic-architect.dev/blog/15-dotnet-build-agent-contract.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
