@@ -24,6 +24,7 @@
     .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
     .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
     .doc-table td:first-child { color: var(--text); white-space: nowrap; }
+    .doc-table td.id-cell { white-space: nowrap; }
     .doc-table tr:last-child td { border-bottom: none; }
     .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .doc-table td code { overflow-wrap: anywhere; }
@@ -86,8 +87,8 @@
       <table class="doc-table">
         <thead><tr><th>Compiler id</th><th>Canonical id</th><th>Fires on</th><th>What it catches</th></tr></thead>
         <tbody>
-          <tr><td>GUARD0001</td><td>GUARD-0001</td><td><code>dotnet build</code></td><td>Resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root</td></tr>
-          <tr><td>GUARD0002</td><td>GUARD-0002</td><td><code>dotnet build</code></td><td><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application code</td></tr>
+          <tr><td>GUARD0001</td><td class="id-cell">GUARD-0001</td><td><code>dotnet build</code></td><td>Resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root</td></tr>
+          <tr><td>GUARD0002</td><td class="id-cell">GUARD-0002</td><td><code>dotnet build</code></td><td><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application code</td></tr>
         </tbody>
       </table>
       </div>
