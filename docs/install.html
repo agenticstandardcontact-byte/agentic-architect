@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install and verify AgenticArchitect.Guardrails &mdash; Agentic Architect</title>
+  <meta name="description" content="What the free AgenticArchitect.Guardrails package and the Full package each contain, how to install the free one, and a red-build to green-build walkthrough showing GUARD-0001 and GUARD-0002 fire.">
+  <link rel="canonical" href="https://agentic-architect.dev/docs/install.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <meta property="og:title" content="Install and verify AgenticArchitect.Guardrails" />
+  <meta property="og:description" content="What each package contains, the free install, and a rule that fails the build then passes after the fix." />
+  <meta property="og:url" content="https://agentic-architect.dev/docs/install.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
+    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
+    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
+    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .doc-table td code { overflow-wrap: anywhere; }
+    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
+    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
+    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
+    .red-label { color: var(--bad); font-weight: 600; }
+    .green-label { color: var(--good); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="../blog/">Blog</a>
+      <a href="../hardware/">Hardware</a>
+      <a href="../learn/">Quick Fixes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+        <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Install and verify
+      </nav>
+      <span class="kicker">Install &amp; verify</span>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Install and verify AgenticArchitect.Guardrails</h1>
+      <p class="lede" style="max-width:70ch;">What each package contains, how to install the free one, and a build that fails on a guardrail rule and then passes after the fix. Every statement here comes from the shipped packages and their README.</p>
+
+      <h2 id="packages" style="margin-top:36px;">What is in each package</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">Two packages carry this suite and they do different jobs. The free package pins third-party analyzers we did not write. The Full package carries the two GUARD analyzers we did write.</p>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Package</th><th>What it contains</th></tr></thead>
+        <tbody>
+          <tr><td>AgenticArchitect.Guardrails (free, on NuGet.org)</td><td>Four third-party analyzers pinned at error severity: <code>VSTHRD100</code> and <code>VSTHRD110</code> (from <code>Microsoft.VisualStudio.Threading.Analyzers</code>), <code>CA2012</code> and <code>CA2016</code>. We did not write those analyzers and do not claim to.</td></tr>
+          <tr><td>AgenticArchitect.Guardrails.Full</td><td>Two Roslyn analyzers we wrote: <code>GUARD-0001</code>, service locator outside the composition root, and <code>GUARD-0002</code>, ambient clock or randomness in a deterministic layer. Diagnostics only, no code fixes; both run at error by default.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="doc-note" style="margin-top:12px;">No GUARD id comes from the free package. Only GUARD-0001 and GUARD-0002 ship in the Full package; the wider GUARD catalogue documented in the dotnet-guardrails repository does not ship in the package.</p>
+
+      <h2 id="free-install" style="margin-top:36px;">1. Install the free package</h2>
+      <pre class="doc-code"><code>dotnet add package AgenticArchitect.Guardrails</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">Run it in the project that should carry the pinned rules. The package brings in <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so a build with an empty NuGet cache needs the network once; after that first restore the analyzers are on disk.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The free install is the zero-risk way to see the shape of the suite: no account, no email address and nothing to configure. What it does not add is GUARD-0001 or GUARD-0002. Those two come with the Full package.</p>
+
+      <h2 id="full" style="margin-top:36px;">2. Add the two GUARD analyzers</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package carries one analyzer DLL. Add it to your build and both rules report at error by default, with nothing to switch on for them to fire. The message uses the canonical id (<code>GUARD-0001</code>), while the compiler id is the C# identifier Roslyn requires (<code>GUARD0001</code>) - that compiler id is the key an <code>.editorconfig</code> sets severities with.</p>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Compiler id</th><th>Canonical id</th><th>Fires on</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>GUARD0001</td><td>GUARD-0001</td><td><code>dotnet build</code></td><td>Resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root</td></tr>
+          <tr><td>GUARD0002</td><td>GUARD-0002</td><td><code>dotnet build</code></td><td><code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code> in Domain or Application code</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="doc-note" style="margin-top:12px;">GUARD-0002 decides what counts as a deterministic layer from the assembly name; the <code>guardrails_ambient_layers</code> setting changes it.</p>
+
+      <h2 id="red-green" style="margin-top:36px;">3. See a rule fire, then pass</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">Here is GUARD-0002 on a small domain class. The build stops on the rule before any test runs.</p>
+      <p style="margin:10px 0 0;"><span class="red-label">Red build</span></p>
+      <pre class="doc-code"><code>// Domain/OrderPricing.cs
+namespace Contoso.Domain;
+
+public sealed class OrderPricing
+{
+    public DateTime QuotedAt() =&gt; DateTime.UtcNow;
+}</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">The build prints a line with this text. <code>{0}</code> is the expression that was flagged and <code>{1}</code> is the type it appears in:</p>
+      <pre class="doc-code"><code>error GUARD0002: GUARD-0002 ambient clock/randomness: '{0}' in '{1}' makes behaviour time- or machine-dependent. Inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge. Domain and Application code must be deterministic. See docs/rules/GUARD-0002.md.</code></pre>
+      <p style="margin:10px 0 0;"><span class="green-label">Green build</span></p>
+      <pre class="doc-code"><code>// Domain/OrderPricing.cs
+namespace Contoso.Domain;
+
+public sealed class OrderPricing(TimeProvider time)
+{
+    public DateTime QuotedAt() =&gt; time.GetUtcNow().UtcDateTime;
+}</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">Same build, no rule id: the dependency is now visible in the constructor, which is the fix the message names.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">GUARD-0001 works the same way. A class that resolves a service from the container outside the composition root fails with this text, where <code>{0}</code> is the service being resolved and <code>{1}</code> is the type that resolved it:</p>
+      <pre class="doc-code"><code>error GUARD0001: GUARD-0001 service locator: {0} is resolved from the container inside '{1}'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">The green version takes the service as a constructor parameter and lets dependency injection supply it. The rule is satisfied by the shape of the type, not by a suppression.</p>
+
+      <h2 id="requirements" style="margin-top:36px;">Requirements</h2>
+      <ul style="max-width:70ch;color:var(--text-dim);">
+        <li><strong>Your solution must build first.</strong> The rules run over compiled assemblies, so a red build has to be fixed before a guardrail can see anything.</li>
+        <li><strong>.NET 8 or later.</strong> The two GUARD analyzers target <code>netstandard2.0</code>, so they load in any SDK-style build.</li>
+        <li><strong>The .NET 10 SDK for the guard test project.</strong> The architecture tests target <code>net10.0</code>, so <code>dotnet --version</code> must report 10.x before you run them. On a machine with only the .NET 9 SDK that project fails to restore with <code>NETSDK1045</code> - a missing SDK, not a guardrail finding.</li>
+      </ul>
+
+      <h2 id="buy" style="margin-top:36px;">Price and terms</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">AgenticArchitect.Guardrails.Full is &pound;39 one-time for one developer, on any number of machines that developer uses, with a 30-day refund and no licence key. The <a href="../terms-of-service.html">prices and terms page</a> states the licence and refund in full.</p>
+      <p style="margin-top:18px;"><a class="btn btn-accent btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
+      <p style="max-width:70ch;color:var(--text-dim);margin-top:22px;">The full rule catalogue, the free starter download and the FAQ are on the <a href="../guardrails.html">guardrail suite page</a>. Worked fixes for the patterns these rules catch are in <a href="../learn/">Quick Fixes</a>, and the long-form essays are in the <a href="../blog/">blog</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="../#kit">What's Inside</a>
+        <a href="../guardrails.html">Guardrail suite</a>
+        <a href="../guardrails.html#pricing">Pricing</a>
+        <a href="install.html">Install &amp; verify</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-service.html">Prices &amp; Terms</a>
+        <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="../guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free package, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://agentic-architect.dev/docs/install.html#webpage",
+      "url": "https://agentic-architect.dev/docs/install.html",
+      "name": "Install and verify AgenticArchitect.Guardrails",
+      "description": "What the free AgenticArchitect.Guardrails package and the Full package each contain, how to install the free one, and a red-build to green-build walkthrough showing GUARD-0001 and GUARD-0002 fire.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guardrail suite", "item": "https://agentic-architect.dev/guardrails.html" },
+        { "@type": "ListItem", "position": 3, "name": "Install and verify", "item": "https://agentic-architect.dev/docs/install.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="../script.js" defer></script>
+</body>
+</html>
