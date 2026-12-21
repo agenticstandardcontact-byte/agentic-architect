@@ -53,6 +53,7 @@ Important notes:
 - [Cursor rules vs Roslyn analyzers]({SITE}/compare.html): where build-time analyzers cover more than the GUARD rules, where the Full package is narrower, and when not to buy
 - [Where your code runs, terms and provenance]({SITE}/trust.html): the package's no-telemetry statement, licence and refund terms, and how to report a false positive
 - [Suppressing a GUARD rule]({SITE}/docs/suppress.html): the three ways to silence one rule at the narrowest scope, and when a suppression is a legitimate exception
+- [Where the analyzer runs]({SITE}/docs/editors.html): Visual Studio, Rider, VS Code and Cursor - the tested configuration and what each tool gets from the package
 
 ## Best essays (citation-ready)
 
