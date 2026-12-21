@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make the red build block the merge: GitHub Actions and Azure DevOps &mdash; Agentic Architect</title>
+  <meta name="description" content="How the GUARD analyzer turns a dotnet build in your pipeline into a gate: what to paste into a GitHub Actions workflow or an Azure DevOps pipeline, and how to make the failing check block the merge.">
+  <link rel="canonical" href="https://agentic-architect.dev/docs/ci.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <meta property="og:title" content="Make the red build block the merge: GitHub Actions and Azure DevOps" />
+  <meta property="og:description" content="The analyzer fails dotnet build; your branch policy makes that failure block the merge. What to paste in GitHub Actions and Azure DevOps." />
+  <meta property="og:url" content="https://agentic-architect.dev/docs/ci.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
+    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
+    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
+    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .doc-table td code { overflow-wrap: anywhere; }
+    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
+    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
+    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
+    .red-label { color: var(--bad); font-weight: 600; }
+    .green-label { color: var(--good); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="../blog/">Blog</a>
+      <a href="../hardware/">Hardware</a>
+      <a href="../learn/">Quick Fixes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+        <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> CI
+      </nav>
+      <span class="kicker">Continuous integration</span>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Make the red build block the merge: GitHub Actions and Azure DevOps</h1>
+      <p class="lede" style="max-width:70ch;">The GUARD analyzer ships as a build-time plug-in, so it fires wherever <code>dotnet build</code> runs, your laptop or your pipeline. This page shows what to put in a pipeline so the rule runs on every change, and which setting turns a failed build into a merge that is actually blocked. Every statement about the product here comes from the live <a href="../guardrails.html">guardrail suite</a> page and the shipped Full 1.0.1 package README.</p>
+
+      <h2 id="terms" style="margin-top:36px;">The words this page uses</h2>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Term</th><th>What it means here</th></tr></thead>
+        <tbody>
+          <tr><td>Analyzer</td><td>A plug-in to the C# compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for a code review.</td></tr>
+          <tr><td><code>dotnet build</code></td><td>The .NET SDK command that compiles a project. It also restores (downloads) the NuGet packages the project lists before compiling.</td></tr>
+          <tr><td>CI pipeline</td><td>A continuous integration pipeline: the service that runs those commands for you on every push or pull request. GitHub Actions and Azure DevOps Pipelines are two of them.</td></tr>
+          <tr><td>Job / step</td><td>A job is one unit of work in a pipeline, run on a fresh machine; a step is one command or action inside it.</td></tr>
+          <tr><td>Status check</td><td>The pass or fail a pipeline job reports back to the pull request.</td></tr>
+          <tr><td>Required check</td><td>A status check the host is told to insist on before a pull request can be merged. In GitHub it is set in branch protection; in Azure DevOps it is a branch policy called Build validation.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="why" style="margin-top:36px;">Why a pipeline sees the rule at all</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">There is nothing CI-specific to install. The Full package adds one analyzer DLL to your project, and the compiler loads it on every build of that project. When code breaks a rule, the build fails with a <code>GUARD-xxxx</code> id, the file and the line, and the pipeline step running the build reports failure. The rule therefore fires in the same place locally and in CI; the only difference is that in CI the failure is visible to the pull request.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">One consequence to be clear about: a failed build stops the <span class="red-label">pipeline job</span>, not the merge, unless the host is configured to require that job. That configuration is the second half of this page.</p>
+
+      <h2 id="install" style="margin-top:36px;">1. Put the package in the build</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The rules live in the Full package. Add it once, from the folder you saved the <code>.nupkg</code> (the NuGet package file bought through Payhip) into:</p>
+      <pre class="doc-code"><code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;that folder&gt;</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">Because it is a normal package reference, the pipeline restores it with the project and nothing extra has to be pasted for the analyzer to load. The free package, added with <code>dotnet add package AgenticArchitect.Guardrails</code>, pins third-party analyzers and does not contain <code>GUARD-0001</code> or <code>GUARD-0002</code>; see <a href="../guardrails.html">the guardrail suite</a> for the two packages side by side, and for the walkthrough of a build that fails on a rule then passes after the fix.</p>
+      <p class="doc-note">The analyzers target netstandard2.0 so they load into older projects; .NET 10 is the tested configuration.</p>
+
+      <h2 id="github-actions" style="margin-top:36px;">2. GitHub Actions: what to paste</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">A workflow is a YAML file in <code>.github/workflows/</code> of the repository. The one below checks the code out, installs the .NET SDK and runs <code>dotnet build</code>; that is the whole integration, because the analyzer comes in with the package.</p>
+      <pre class="doc-code"><code>name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build --configuration Release</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">To make that job a gate: open the repository's <strong>Settings &rarr; Branches &rarr; Branch protection rules</strong>, add a rule for your default branch, tick <strong>Require status checks to pass before merging</strong> and pick the <code>build</code> job. From then on the merge button stays blocked while the job is red, and the agent or developer sees the <code>GUARD-xxxx</code> id in the job log.</p>
+      <p class="doc-note">The <code>dotnet-version</code> line pins the tested configuration (.NET 10). The workflow file is ordinary SDK setup; it contains nothing specific to this suite beyond the package reference already in your project.</p>
+
+      <h2 id="azure-devops" style="margin-top:36px;">3. Azure DevOps: what to paste</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">In Azure DevOps the pipeline is <code>azure-pipelines.yml</code> at the root of the repository (or a file chosen in the pipeline definition). The same two things are needed: a .NET SDK on the agent and a <code>dotnet build</code> step.</p>
+      <pre class="doc-code"><code>trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: '10.0.x'
+  - script: dotnet build --configuration Release
+    displayName: dotnet build (GUARD rules fail this step)</code></pre>
+      <p style="max-width:70ch;color:var(--text-dim);">To make that step a gate: open <strong>Repos &rarr; Branches</strong>, choose the branch, then <strong>Branch policies</strong>, and enable <strong>Build validation</strong> pointing at this pipeline. A pull request into that branch then cannot complete while the build is failing.</p>
+
+      <h2 id="failure" style="margin-top:36px;">What a failure looks like in the log</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">A violation fails <code>dotnet build</code> or <code>dotnet test</code> with a <code>GUARD-xxxx</code> id, the file and the line. Each rule has a compiler id and a canonical id; both are shown so the diagnostic is easy to find in a log or an issue.</p>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Compiler id</th><th>Canonical id</th><th>Fires on</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;">GUARD0001</td><td style="white-space:nowrap;">GUARD-0001</td><td><code>dotnet build</code></td><td>A service locator: resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root.</td></tr>
+          <tr><td style="white-space:nowrap;">GUARD0002</td><td style="white-space:nowrap;">GUARD-0002</td><td><code>dotnet build</code></td><td>Ambient clock or randomness: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="limits" style="margin-top:36px;">What this page does not do for you</h2>
+      <ul style="max-width:70ch;color:var(--text-dim);">
+        <li>A required check blocks a merge only on the branch the policy covers; a pipeline that is green because the build step never ran proves nothing.</li>
+        <li>The analyzer reports at error severity by default, with nothing to switch on for the two rules to fire.</li>
+        <li>Suppressing a rule, and when that is legitimate, is a separate topic; the rule list and what each rule catches stay on the <a href="../guardrails.html">guardrail suite</a> page.</li>
+      </ul>
+
+      <p style="max-width:70ch;color:var(--text-dim);margin-top:28px;"><a href="../guardrails.html">Both packages, what each contains and what they cost, are on the guardrail suite page &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="../#kit">What's Inside</a>
+        <a href="../guardrails.html">Guardrail suite</a>
+        <a href="../guardrails.html#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-service.html">Prices &amp; Terms</a>
+        <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="../guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free package, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://agentic-architect.dev/docs/ci.html#webpage",
+      "url": "https://agentic-architect.dev/docs/ci.html",
+      "name": "Make the red build block the merge: GitHub Actions and Azure DevOps",
+      "description": "How the GUARD analyzer turns a dotnet build in your pipeline into a gate: what to paste into a GitHub Actions workflow or an Azure DevOps pipeline, and how to make the failing check block the merge.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guardrail suite", "item": "https://agentic-architect.dev/guardrails.html" },
+        { "@type": "ListItem", "position": 3, "name": "CI", "item": "https://agentic-architect.dev/docs/ci.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="../script.js" defer></script>
+</body>
+</html>
