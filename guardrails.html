@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The .NET Guardrail Suite — Agentic Architect</title>
-  <meta name="description" content="A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule: seven GUARD rules, four curated analyzers pinned at error. One NuGet package, AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer.">
+  <meta name="description" content="A guardrail suite for C#/.NET that fails the build and dotnet test when an AI agent breaks an architectural rule: the GUARD analyzer with two rules, GUARD-0001 and GUARD-0002, four curated analyzers pinned at error. One NuGet package, AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer.">
   <link rel="canonical" href="https://agentic-architect.dev/guardrails.html">
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
   <link rel="stylesheet" href="styles.css" />
@@ -68,15 +68,15 @@
       <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests (unit tests that check how projects depend on each other) that run against compiled assemblies (the .dll files a build produces), a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Three words carry the rest of this page. <strong>Dependency injection</strong> is the way a .NET application is handed the services it needs, by name and from one central list, instead of each class creating them for itself. <strong>EF Core</strong> is Microsoft's database library for .NET: its types are the ones that read and write the database, which is why only the Infrastructure layer may use them. An <strong>analyzer</strong> is a plug-in to the compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for review.</p>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 17 December 2026</p>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 20 December 2026</p>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
       <span class="kicker">What it catches</span>
-      <h2>Seven GUARD rules, each with a documentation page</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">Two are analyzers we wrote, four are architecture tests over compiled assemblies (unit tests, run on the built .dll files, that check which project may call which), and one is a dependency-injection graph test. Each id has a page in <code>docs/rules/</code> that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
+      <h2>The GUARD rule catalogue, and what the Full package ships</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package ships the GUARD analyzer with two rules we wrote, <code>GUARD-0001</code> and <code>GUARD-0002</code>. The table below is the full catalogue as documented in the dotnet-guardrails repository: alongside those two there are four architecture-test rules over compiled assemblies (unit tests, run on the built .dll files, that check which project may call which) and one dependency-injection graph test, and none of those ship in the package. Each id has a page in <code>docs/rules/</code> in the dotnet-guardrails repository that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
 
       <div class="guard-table-wrap">
       <table class="guard-table">
@@ -95,7 +95,7 @@
       </table>
       </div>
 
-      <p class="guard-note" style="max-width:70ch;">The Full package documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
+      <p class="guard-note" style="max-width:70ch;">The rule catalogue also documents an eighth id, <code>GUARD-0008</code>, which is not an enforcement rule: it reports a <code>layers</code> entry in <code>guardrails.json</code> that no project produces, because such an entry would silently drop assemblies from the architecture rules&rsquo; target sets and leave a green build that checked less than it claims.</p>
 
       <h3 id="plain-english" style="margin-top:34px;">Every technical term above, in plain English</h3>
       <p style="max-width:70ch;color:var(--text-dim);">The rule table uses a handful of .NET words a buyer may not work with daily. Each is defined here once, so nothing above has to be taken on trust.</p>
@@ -144,7 +144,7 @@
       <h2>A red build, an id, and a fix the agent can act on</h2>
       <p style="max-width:70ch;color:var(--text-dim);">A violation fails <code>dotnet build</code> or <code>dotnet test</code> with a <code>GUARD-xxxx</code> id, the file and the line. The id resolves to one documentation page, so the agent's next step is a fix rather than a guess.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The Full package carries the contract as a file: <code>agents/AGENTS.md</code> tells the agent to run build and test before claiming done, to fix <code>GUARD-xxxx</code> diagnostics, and never to suppress one without a comment naming the id. <code>agents/cursor/commands/verify.md</code> is a one-line instruction that runs both.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">It also ships a sample solution twice: <code>samples/before</code> violates all seven rules and must fail, and <code>samples/after</code> fixes them and must pass. You can see the enforcement work before you point it at your own repo.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">It also ships a sample solution twice: <code>samples/before</code> violates both shipped GUARD rules and must fail, and <code>samples/after</code> fixes them and must pass. You can see the enforcement work before you point it at your own repo.</p>
     </div>
   </section>
 
@@ -171,7 +171,7 @@
           <p class="tier-price">&pound;39 <span>one-time</span></p>
           <ul>
             <li><b>One developer</b>, on any number of machines that developer uses</li>
-            <li>All seven GUARD rules, the preset and the rule docs</li>
+            <li>The GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code>, the preset and the rule docs</li>
             <li>Delivered through Payhip as one NuGet package file (<code>.nupkg</code>)</li>
             <li>30-day refund, no licence key</li>
           </ul>
@@ -191,7 +191,7 @@
       <span class="kicker">After you pay</span>
       <h2>What lands in your inbox, and what it needs</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Payhip is the shop: it takes the payment and emails a download link to the address on the order, usually within a few minutes. Check the spam folder before emailing us, because a first-time sender from a payment provider lands there more often than anyone would like.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The download is the <code>AgenticArchitect.Guardrails.Full</code> package file (<code>.nupkg</code>): one NuGet package carrying all seven GUARD rules with their diagnostics, the preset and the rule docs. Download it on a normal connection rather than a phone, and keep the file.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The download is the <code>AgenticArchitect.Guardrails.Full</code> package file (<code>.nupkg</code>): one NuGet package carrying the GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code> and their diagnostics, the preset and the rule docs. Download it on a normal connection rather than a phone, and keep the file.</p>
       <p style="max-width:70ch;color:var(--text-dim);">It installs with the standard NuGet tooling: point <code>dotnet add package</code> at the folder you saved the file to, or add that folder as a local package source. There is no account, no feed to subscribe to and no licence key.</p>
       <p style="max-width:70ch;color:var(--text-dim);">There is no licence key, no activation, no expiry, no telemetry and no phone-home. The licence is trust-based and it is a licence, not a lock: <em>licensed, not sold</em>, for one developer.</p>
     </div>
@@ -203,7 +203,7 @@
       <h2>The free starter is the entry point</h2>
       <p style="max-width:70ch;color:var(--text-dim);">The free starter is seven files: <code>README.md</code>, an MIT <code>LICENSE</code>, <code>.editorconfig</code>, <code>Directory.Build.props</code>, <code>agents/AGENTS.md</code>, and a two-file sample project. It is the workspace the paid rules drop into, and it is the honest way to see whether any of this fits how you work.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip, and it is MIT licensed with no email gate and no account.</p>
-      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free package is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The Full package is one package file carrying all seven GUARD rules and the preset; that is the difference the money buys.</p>
+      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free package is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The Full package is one package file carrying the GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code> and the preset; that is the difference the money buys.</p>
       <p style="margin-top:18px;"><a class="btn btn-primary" href="downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download guardrails-free-1.0.0.zip</a></p>
       <p class="buy-dark-note" style="margin-top:12px;max-width:70ch;">Size <strong>4,604 B</strong> (4.5 KB), SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all;">ca1c886cb1a63b18300d8df20bf0aea6a1468361dc30e515f2fd836c3ed75737</code>. Seven files, MIT licensed, no email gate, no account.</p>
       <p class="guard-note" style="margin-top:12px;max-width:70ch;">The zip is served from this site at <code>/downloads/guardrails-free-1.0.0.zip</code>. The size and SHA-256 above are the published file's own, so you can verify the archive you downloaded is the one described here.</p>
@@ -218,7 +218,7 @@
 
       <div class="faq-item">
         <h3>Do I need the free package before the Full package?</h3>
-        <p>No. The free package is the low-risk way to see the shape of the thing; the Full package carries all seven GUARD rules, the preset, the rule docs and the samples, and is what the money buys.</p>
+        <p>No. The free package is the low-risk way to see the shape of the thing; the Full package carries <code>GUARD-0001</code> and <code>GUARD-0002</code>, the preset, the rule docs and the samples, and is what the money buys.</p>
       </div>
       <div class="faq-item">
         <h3>Does it work on .NET 10?</h3>
