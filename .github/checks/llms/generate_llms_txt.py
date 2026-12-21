@@ -52,6 +52,7 @@ Important notes:
 - [Make the red build block the merge]({SITE}/docs/ci.html): the GitHub Actions and Azure DevOps setup that makes a GUARD failure block the merge
 - [Cursor rules vs Roslyn analyzers]({SITE}/compare.html): where build-time analyzers cover more than the GUARD rules, where the Full package is narrower, and when not to buy
 - [Where your code runs, terms and provenance]({SITE}/trust.html): the package's no-telemetry statement, licence and refund terms, and how to report a false positive
+- [Suppressing a GUARD rule]({SITE}/docs/suppress.html): the three ways to silence one rule at the narrowest scope, and when a suppression is a legitimate exception
 
 ## Best essays (citation-ready)
 
