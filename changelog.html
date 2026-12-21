@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardrails changelog: AgenticArchitect.Guardrails 1.0.1 | Agentic Architect</title>
+  <meta name="description" content="Release record for the Agentic Architect guardrail packages: version 1.0.1 of the free AgenticArchitect.Guardrails package and of the GBP 39 Full package, dated from the NuGet listing and the dotnet-guardrails repository.">
+  <link rel="canonical" href="https://agentic-architect.dev/changelog.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .copy-block p, .copy-block li { max-width: 70ch; color: var(--text-dim); line-height: 1.75; }
+    .copy-block h2 { font-size: 1.35rem; margin: 34px 0 10px; color: var(--text); }
+    .copy-block h3 { font-size: 1.08rem; margin: 22px 0 8px; color: var(--text); }
+    .copy-block code { font-size: 0.88em; overflow-wrap: anywhere; }
+    .copy-block a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+    .copy-block p.chg-source { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-top: -2px; }
+    .release-tag { display: inline-block; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 3px 10px; margin-left: 10px; vertical-align: middle; }
+    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="blog/">Blog</a>
+      <a href="hardware/">Hardware</a>
+      <a href="learn/">Quick Fixes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> Changelog</nav>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Guardrails changelog</h1>
+      <div class="copy-block">
+        <p>Release record for the Agentic Architect guardrail packages: what each version contains, when it was published, and where the fact comes from. One version is documented in the dotnet-guardrails repository today: 1.0.1.</p>
+        <h2 id="release-1-0-1">1.0.1 <span class="release-tag">19 December 2026</span></h2>
+        <h3>Free package: <code>AgenticArchitect.Guardrails</code> 1.0.1</h3>
+        <p>Published on NuGet.org. The NuGet registration index (NuGet's published record of each package version) lists 1.0.1 as published 2026-12-19T17:36:09Z.</p>
+        <p class="chg-source">Source: api.nuget.org registration index for <code>agenticarchitect.guardrails</code>, version 1.0.1 <code>published</code> field, read 2026-12-21.</p>
+        <p>Pins four Microsoft async analyzers (the code checks that run during a build) at error severity: <code>VSTHRD100</code>, <code>VSTHRD110</code>, <code>CA2012</code> and <code>CA2016</code>. The severities sit in a globalconfig file (a build-wide file that sets analyzer severities). It contains no architecture rules.</p>
+        <p class="chg-source">Source: <code>build/agenticarchitect.guardrails.globalconfig</code> lines 3-6 and the nuspec description (the package's descriptor file) in the AgenticArchitect.Guardrails 1.0.1 <code>.nupkg</code> (the package file).</p>
+        <h3>Full package: <code>AgenticArchitect.Guardrails.Full</code> 1.0.1</h3>
+        <p>Adds two Roslyn analyzers (the code checks that run during the build) as build-time errors: <code>GUARD-0001</code> (service locator outside the composition root) and <code>GUARD-0002</code> (ambient clock or randomness in a deterministic layer). The compiler ids are <code>GUARD0001</code> and <code>GUARD0002</code>.</p>
+        <p class="chg-source">Source: dotnet-guardrails <code>docs/rules/GUARD-0001.md</code> and <code>GUARD-0002.md</code> at main <code>4ef6b86cd2</code>; Full package <code>README.md</code> lines 1-8 and 34-36.</p>
+        <p>Sold as a package file delivered by Payhip, at GBP 39 one-time for one developer. The Full package is not on NuGet.org.</p>
+        <p class="chg-source">Source: <a href="terms-of-service.html">terms-of-service.html</a>, "What we sell, and what it costs"; the Full package <code>README.md</code>.</p>
+        <h3>Both packages in this release</h3>
+        <p>Packed from the dotnet-guardrails repository at commit <code>7340ad7a8f</code> ("feat(#59): pack both packages at 1.0.1 from this repo", 2026-12-19T14:16:44Z), merged to main at <code>4ef6b86cd2</code> (2026-12-19T15:06:14Z). Earlier changes in the same week were documentation and sample fixes that shipped inside the same first 1.0.1 pack, not separate releases.</p>
+        <p class="chg-source">Source: dotnet-guardrails commit history read 2026-12-21 at main <code>4ef6b86cd2de996981ccd36edd7387a3e032f279</code>.</p>
+        <h2 id="earlier-versions">Earlier versions</h2>
+        <p>None are documented. The dotnet-guardrails repository holds no tags and no published releases, and commit <code>7340ad7a8f</code> is the first that packs either package at a version. No earlier version number is listed here because none is recorded.</p>
+        <p class="chg-source">Source: dotnet-guardrails tags and releases endpoints returned empty lists, read 2026-12-21 at main <code>4ef6b86cd2</code>.</p>
+        <h2 id="install">Install</h2>
+        <p>Free package, one command: <code>dotnet add package AgenticArchitect.Guardrails</code>. The Full package arrives as a <code>.nupkg</code> file from Payhip; the install command and the terms are on <a href="faq.html">the FAQ</a> and in <a href="guardrails.html">the guardrail suite</a>.</p>
+        <p>Buy the Full package (GBP 39 one-time): <a href="https://payhip.com/b/iBgnh">https://payhip.com/b/iBgnh</a></p>
+        <p>Facts on this page were read on 21 December 2026 from the artefacts named under each item. When a newer version is documented in the repository, this page is the record of it.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="guardrails.html#pricing">Guardrail suite</a>
+        <a href="faq.html">FAQ</a>
+        <a href="changelog.html">Changelog</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Prices &amp; Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free starter, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

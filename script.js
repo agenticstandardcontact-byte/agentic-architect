@@ -461,6 +461,14 @@
     /* #319: the buyer FAQ is a page, so the footer FAQ link points at it. */
     const faqLink = cols.querySelector('a[href$="#faq"]');
     if (faqLink) faqLink.setAttribute('href', base + 'faq.html');
+    /* #320: the changelog page sits next to FAQ in the footer Product column. */
+    const faqAnchor = product ? product.querySelector('a[href$="faq.html"]') : null;
+    if (faqAnchor && !product.querySelector('a[href$="changelog.html"]')) {
+      const changelog = document.createElement('a');
+      changelog.href = base + 'changelog.html';
+      changelog.textContent = 'Changelog';
+      faqAnchor.after(changelog);
+    }
     const support = Array.from(cols.querySelectorAll('div')).find(
       (col) => (col.querySelector('h4') || {}).textContent === 'Support'
     );
