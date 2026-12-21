@@ -23,6 +23,7 @@ Important notes:
 - [Cursor rules vs Roslyn analyzers](https://agentic-architect.dev/compare.html): where build-time analyzers cover more than the GUARD rules, where the Full package is narrower, and when not to buy
 - [Where your code runs, terms and provenance](https://agentic-architect.dev/trust.html): the package's no-telemetry statement, licence and refund terms, and how to report a false positive
 - [Suppressing a GUARD rule](https://agentic-architect.dev/docs/suppress.html): the three ways to silence one rule at the narrowest scope, and when a suppression is a legitimate exception
+- [Where the analyzer runs](https://agentic-architect.dev/docs/editors.html): Visual Studio, Rider, VS Code and Cursor - the tested configuration and what each tool gets from the package
 
 ## Best essays (citation-ready)
 - [The context tax](https://agentic-architect.dev/blog/01-the-context-tax.html.md): why Cursor forgets your stack every session
