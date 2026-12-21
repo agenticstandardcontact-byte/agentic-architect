@@ -19,7 +19,7 @@
   font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #e6eaf2;
+  color: var(--text);
   margin: 0 0 0.5rem;
 }
 .trust-meta { color: var(--text-dim); font-size: 0.875rem; }
@@ -34,13 +34,13 @@
 .trust-page h2 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #e6eaf2;
+  color: var(--text);
   margin: 2.5rem 0 0.85rem;
 }
 .trust-page h3 {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #e6eaf2;
+  color: var(--text);
   margin: 1.75rem 0 0.6rem;
 }
 .trust-page p { margin-bottom: 1rem; line-height: 1.7; }
@@ -117,11 +117,11 @@
 
 /* Draft markers - must be gone before merge. grep -n "trust-placeholder" */
 .trust-placeholder {
-  background: rgba(255, 196, 0, 0.14);
-  border: 1px dashed rgba(255, 196, 0, 0.55);
+  background: rgba(244, 183, 64, 0.14);
+  border: 1px dashed rgba(244, 183, 64, 0.55);
   border-radius: 4px;
   padding: 0.05rem 0.3rem;
-  color: #ffc400;
+  color: var(--warn);
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85em;
 }
