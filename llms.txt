@@ -19,6 +19,9 @@ Important notes:
 - [RSS feed](https://agentic-architect.dev/feed.xml): daily rules and new essays
 - [About](https://agentic-architect.dev/about.html): who runs the site, how content is produced, how corrections are handled
 - [Contact](https://agentic-architect.dev/contact.html): support, refunds, corrections - one email address, no form
+- [Make the red build block the merge](https://agentic-architect.dev/docs/ci.html): the GitHub Actions and Azure DevOps setup that makes a GUARD failure block the merge
+- [Cursor rules vs Roslyn analyzers](https://agentic-architect.dev/compare.html): where build-time analyzers cover more than the GUARD rules, where the Full package is narrower, and when not to buy
+- [Where your code runs, terms and provenance](https://agentic-architect.dev/trust.html): the package's no-telemetry statement, licence and refund terms, and how to report a false positive
 
 ## Best essays (citation-ready)
 - [The context tax](https://agentic-architect.dev/blog/01-the-context-tax.html.md): why Cursor forgets your stack every session

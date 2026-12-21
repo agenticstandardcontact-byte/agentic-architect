@@ -84,7 +84,7 @@
       <h2 id="install" style="margin-top:36px;">1. Put the package in the build</h2>
       <p style="max-width:70ch;color:var(--text-dim);">The rules live in the Full package. Add it once, from the folder you saved the <code>.nupkg</code> (the NuGet package file bought through Payhip) into:</p>
       <pre class="doc-code"><code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;that folder&gt;</code></pre>
-      <p style="max-width:70ch;color:var(--text-dim);">Because it is a normal package reference, the pipeline restores it with the project and nothing extra has to be pasted for the analyzer to load. The free package, added with <code>dotnet add package AgenticArchitect.Guardrails</code>, pins third-party analyzers and does not contain <code>GUARD-0001</code> or <code>GUARD-0002</code>; see <a href="install.html">Install and verify</a> for the two packages side by side, and for the walkthrough of a build that fails on a rule then passes after the fix.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">Because it is a normal package reference, the pipeline restores it with the project and nothing extra has to be pasted for the analyzer to load. The free package, added with <code>dotnet add package AgenticArchitect.Guardrails</code>, pins third-party analyzers and does not contain <code>GUARD-0001</code> or <code>GUARD-0002</code>; see <a href="../guardrails.html">the guardrail suite</a> for the two packages side by side, and for the walkthrough of a build that fails on a rule then passes after the fix.</p>
       <p class="doc-note">The analyzers target netstandard2.0 so they load into older projects; .NET 10 is the tested configuration.</p>
 
       <h2 id="github-actions" style="margin-top:36px;">2. GitHub Actions: what to paste</h2>
@@ -126,8 +126,8 @@ steps:
       <table class="doc-table">
         <thead><tr><th>Compiler id</th><th>Canonical id</th><th>Fires on</th><th>What it catches</th></tr></thead>
         <tbody>
-          <tr><td>GUARD0001</td><td>GUARD-0001</td><td><code>dotnet build</code></td><td>A service locator: resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root.</td></tr>
-          <tr><td>GUARD0002</td><td>GUARD-0002</td><td><code>dotnet build</code></td><td>Ambient clock or randomness: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application.</td></tr>
+          <tr><td style="white-space:nowrap;">GUARD0001</td><td style="white-space:nowrap;">GUARD-0001</td><td><code>dotnet build</code></td><td>A service locator: resolving from the container (<code>IServiceProvider</code>, <code>GetService</code>, <code>GetRequiredService</code>) outside the composition root.</td></tr>
+          <tr><td style="white-space:nowrap;">GUARD0002</td><td style="white-space:nowrap;">GUARD-0002</td><td><code>dotnet build</code></td><td>Ambient clock or randomness: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application.</td></tr>
         </tbody>
       </table>
       </div>
@@ -139,7 +139,7 @@ steps:
         <li>Suppressing a rule, and when that is legitimate, is a separate topic; the rule list and what each rule catches stay on the <a href="../guardrails.html">guardrail suite</a> page.</li>
       </ul>
 
-      <p style="max-width:70ch;color:var(--text-dim);margin-top:28px;"><a href="install.html">Next: install both packages and watch a rule fail the build, then pass &rarr;</a></p>
+      <p style="max-width:70ch;color:var(--text-dim);margin-top:28px;"><a href="../guardrails.html">Both packages, what each contains and what they cost, are on the guardrail suite page &rarr;</a></p>
     </div>
   </section>
 
@@ -157,7 +157,6 @@ steps:
         <a href="../#kit">What's Inside</a>
         <a href="../guardrails.html">Guardrail suite</a>
         <a href="../guardrails.html#pricing">Pricing</a>
-        <a href="install.html">Install &amp; verify</a>
       </div>
       <div>
         <h4>Support</h4>
