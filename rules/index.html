@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardrail rule reference: GUARD ids, free and paid &mdash; Agentic Architect</title>
+  <meta name="description" content="Every rule the AgenticArchitect.Guardrails packages ship: the four third-party analyzer ids the free package pins at error severity, and GUARD-0001 and GUARD-0002 in the Full package, each with what fails the build.">
+  <link rel="canonical" href="https://agentic-architect.dev/rules/index.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <meta property="og:title" content="Guardrail rule reference: GUARD ids, free and paid" />
+  <meta property="og:description" content="One row per rule the free and Full AgenticArchitect.Guardrails packages ship: the id, what fails the build, and which package contains it." />
+  <meta property="og:url" content="https://agentic-architect.dev/rules/index.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://agentic-architect.dev/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
+    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
+    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
+    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .doc-table td code { overflow-wrap: anywhere; }
+    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
+    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
+    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
+    .red-label { color: var(--bad); font-weight: 600; }
+    .green-label { color: var(--good); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="../blog/">Blog</a>
+      <a href="../hardware/">Hardware</a>
+      <a href="../learn/">Quick Fixes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+        <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Rule reference
+      </nav>
+      <span class="kicker">Rule reference</span>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">The guardrail rule reference</h1>
+      <p class="lede" style="max-width:70ch;">One row per rule the two packages ship: the id that appears in the build output, what fails the build, and which package contains it. The ids are read from the shipped packages themselves, not from a plan.</p>
+
+      <h2 id="free" style="margin-top:36px;">Free package: AgenticArchitect.Guardrails 1.0.1</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The free package on NuGet.org ships <code>Microsoft.VisualStudio.Threading.Analyzers</code> and a global config that pins four third-party rule ids at error severity. We did not write those analyzers and do not claim to.</p>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Id</th><th>What fails the build</th><th>Ships in</th></tr></thead>
+        <tbody>
+          <tr><td><code>VSTHRD100</code></td><td>An <code>async void</code> method: the caller cannot await it, so an exception thrown inside it cannot be caught.</td><td>Free</td></tr>
+          <tr><td><code>VSTHRD110</code></td><td>An asynchronous call whose returned task is not awaited or observed, so a failure inside it is lost.</td><td>Free</td></tr>
+          <tr><td><code>CA2012</code></td><td>A <code>ValueTask</code> used incorrectly, for example awaited or consumed more than once.</td><td>Free</td></tr>
+          <tr><td><code>CA2016</code></td><td>A method that accepts a <code>CancellationToken</code> is called without passing the token through.</td><td>Free</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="doc-note">VSTHRD100 and VSTHRD110 are the analyzer's own titles, read from the assembly inside the free package. CA2012 and CA2016 are .NET SDK analyzer rules; the free package pins their severity at error in its global config.</p>
+
+      <h2 id="full" style="margin-top:36px;">Full package: AgenticArchitect.Guardrails.Full 1.0.1</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package contains the two GUARD analyzers we wrote. Both run at build time, so the failure arrives in <code>dotnet build</code> with a compiler id the agent can read and act on.</p>
+      <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Id</th><th>What fails the build</th><th>Ships in</th></tr></thead>
+        <tbody>
+          <tr><td><code>GUARD-0001</code></td><td>Service locator outside the composition root: a parameter of type <code>IServiceProvider</code>, a call to <code>GetService</code>, or any extension method whose first parameter is <code>IServiceProvider</code> such as <code>GetRequiredService&lt;T&gt;()</code>. Types named <code>Program</code>, <code>Startup</code>, <code>CompositionRoot</code> and the other composition roots listed in the rule's settings are exempt.</td><td>Full</td></tr>
+          <tr><td><code>GUARD-0002</code></td><td>Ambient clock or randomness in a deterministic layer: <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> with no seed, or <code>Guid.NewGuid()</code> in an assembly whose name carries a deterministic layer segment, <code>Domain</code> and <code>Application</code> by default.</td><td>Full</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="doc-note">Compiler ids in the build output are <code>GUARD0001</code> and <code>GUARD0002</code>. Each rule has a page in the rule catalogue of the <code>dotnet-guardrails</code> repository.</p>
+
+      <h2 id="catalogue" style="margin-top:36px;">Ids that are in neither package</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The <code>dotnet-guardrails</code> repository also documents <code>GUARD-0003</code> to <code>GUARD-0008</code> in its <code>docs/rules</code> directory. They are catalogue entries: neither shipped package contains them, so they do not fail a build today. Treat them as the design record until a package ships one.</p>
+
+      <h2 id="install" style="margin-top:36px;">Install and buy</h2>
+      <p style="max-width:70ch;color:var(--text-dim);">The free package installs with one command and needs no account: <code>dotnet add package AgenticArchitect.Guardrails</code>. The <a href="../docs/install.html">install and verify page</a> walks through the command, what each package holds, and a build that fails on a guardrail rule then passes after the fix.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The Full package is AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer, with a 30-day refund and no licence key. The <a href="../terms-of-service.html">prices and terms page</a> states the licence; the <a href="../guardrails.html">guardrail suite page</a> has the FAQ and the free starter.</p>
+      <p style="margin-top:18px;"><a class="btn btn-accent btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="../#kit">What's Inside</a>
+        <a href="../guardrails.html">Guardrail suite</a>
+        <a href="../guardrails.html#pricing">Pricing</a>
+        <a href="../docs/install.html">Install &amp; verify</a>
+        <a href="../rules/index.html">Rule reference</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-service.html">Prices &amp; Terms</a>
+        <a href="../affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="../guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free package, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://agentic-architect.dev/rules/index.html#webpage",
+      "url": "https://agentic-architect.dev/rules/index.html",
+      "name": "Guardrail rule reference: GUARD ids, free and paid",
+      "description": "Every rule the AgenticArchitect.Guardrails packages ship: the four third-party analyzer ids the free package pins at error severity, and GUARD-0001 and GUARD-0002 in the Full package, each with what fails the build.",
+      "isPartOf": { "@id": "https://agentic-architect.dev/#website" },
+      "publisher": { "@id": "https://agentic-architect.dev/#organization" },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentic-architect.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Guardrail suite", "item": "https://agentic-architect.dev/guardrails.html" },
+        { "@type": "ListItem", "position": 3, "name": "Rule reference", "item": "https://agentic-architect.dev/rules/index.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="../script.js" defer></script>
+</body>
+</html>
