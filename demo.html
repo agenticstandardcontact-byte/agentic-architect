@@ -60,35 +60,7 @@
         <span class="demo-progress" id="demoProgress" role="status" aria-live="polite">29 lines. Press Replay to step through the output.</span>
       </div>
 
-      <pre class="demo-term" id="demoTerm" tabindex="0" aria-label="Simulated build output">    <span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span>
-    <span class="demo-line demo-dim">  Determining projects to restore...</span>
-    <span class="demo-line demo-dim">  All projects are up-to-date for restore.</span>
-    <span class="demo-line demo-dim">  Contoso.Domain -&gt; Contoso.Domain.dll</span>
-    <span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span>
-    <span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span>
-    <span class="demo-line demo-err">OrdersController.cs(26,23): error GUARD0001: GUARD-0001 service locator: 'Contoso.Application.Features.PlaceOrder.PlaceOrderHandler' is resolved from the container inside 'OrdersController'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.</span>
-    <span class="demo-line demo-err">Build FAILED.</span>
-    <span class="demo-line demo-dim">    0 Warning(s)</span>
-    <span class="demo-line demo-dim">    1 Error(s)</span>
-    <span class="demo-line demo-dim">Time Elapsed 00:00:01.84</span>
-    <span class="demo-line demo-fix">  Fix: add the service to the constructor and let DI supply it.</span>
-    <span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span>
-    <span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span>
-    <span class="demo-line demo-ok">Build succeeded.</span>
-    <span class="demo-line demo-dim">    0 Warning(s)</span>
-    <span class="demo-line demo-dim">    0 Error(s)</span>
-    <span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span>
-    <span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span>
-    <span class="demo-line demo-err">Order.cs(18,40): error GUARD0002: GUARD-0002 ambient clock/randomness: 'DateTime.UtcNow' in 'Order' makes behaviour time- or machine-dependent. Inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge. Domain and Application code must be deterministic. See docs/rules/GUARD-0002.md.</span>
-    <span class="demo-line demo-err">Build FAILED.</span>
-    <span class="demo-line demo-dim">    0 Warning(s)</span>
-    <span class="demo-line demo-dim">    1 Error(s)</span>
-    <span class="demo-line demo-fix">  Fix: inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge.</span>
-    <span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span>
-    <span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span>
-    <span class="demo-line demo-ok">Build succeeded.</span>
-    <span class="demo-line demo-dim">    0 Warning(s)</span>
-    <span class="demo-line demo-dim">    0 Error(s)</span></pre>
+      <pre class="demo-term" id="demoTerm" tabindex="0" aria-label="Simulated build output"><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Determining projects to restore...</span><span class="demo-line demo-dim">  All projects are up-to-date for restore.</span><span class="demo-line demo-dim">  Contoso.Domain -&gt; Contoso.Domain.dll</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span><span class="demo-line demo-err">OrdersController.cs(26,23): error GUARD0001: GUARD-0001 service locator: 'Contoso.Application.Features.PlaceOrder.PlaceOrderHandler' is resolved from the container inside 'OrdersController'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.</span><span class="demo-line demo-err">Build FAILED.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    1 Error(s)</span><span class="demo-line demo-dim">Time Elapsed 00:00:01.84</span><span class="demo-line demo-fix">  Fix: add the service to the constructor and let DI supply it.</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span><span class="demo-line demo-ok">Build succeeded.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    0 Error(s)</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-err">Order.cs(18,40): error GUARD0002: GUARD-0002 ambient clock/randomness: 'DateTime.UtcNow' in 'Order' makes behaviour time- or machine-dependent. Inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge. Domain and Application code must be deterministic. See docs/rules/GUARD-0002.md.</span><span class="demo-line demo-err">Build FAILED.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    1 Error(s)</span><span class="demo-line demo-fix">  Fix: inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge.</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-ok">Build succeeded.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    0 Error(s)</span></pre>
       <p class="demo-note">With JavaScript off or <code>prefers-reduced-motion</code> set, the full output is shown as plain text above.</p>
     </div>
   </section>
