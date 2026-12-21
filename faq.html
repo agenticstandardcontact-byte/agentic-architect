@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ: the free .NET guardrail package and the GBP 39 Full package | Agentic Architect</title>
+  <meta name="description" content="Short answers on what the free AgenticArchitect.Guardrails package enforces, what AgenticArchitect.Guardrails.Full adds, install, licence, refunds, updates and .NET versions.">
+  <link rel="canonical" href="https://agentic-architect.dev/faq.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .copy-block p, .copy-block li { max-width: 70ch; color: var(--text-dim); line-height: 1.75; }
+    .copy-block h2 { font-size: 1.35rem; margin: 34px 0 10px; color: var(--text); }
+    .copy-block code { font-size: 0.88em; overflow-wrap: anywhere; }
+    .copy-block a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+    .copy-block p.faq-source { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-top: -2px; }
+    h1, h2, .lede, p, li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="blog/">Blog</a>
+      <a href="hardware/">Hardware</a>
+      <a href="learn/">Quick Fixes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> FAQ</nav>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">FAQ</h1>
+      <div class="copy-block">
+        <h2 id="q-what-is-the-free-package-and-what-does-it-alread">What is the free package, and what does it already enforce?</h2>
+        <p><code>AgenticArchitect.Guardrails</code> 1.0.1 is a NuGet package that pins four third-party analyzers at error severity: VSTHRD100, VSTHRD110, CA2012 and CA2016. Source: AgenticArchitect.Guardrails 1.0.1 <code>.nupkg</code> global config <code>build/agenticarchitect.guardrails.globalconfig</code>, lines 3-6; read 2026-12-21.</p>
+        <p>They are Microsoft's analyzers, not ours: the repository README says "free third-party analyzers (VSTHRD100, VSTHRD110, CA2012, CA2016) pinned to error ... We did not write those analyzers and we do not claim to." Source: dotnet-guardrails <code>README.md</code> lines 13-16.</p>
+        <p>The package's own NuGet description says it brings "curated async analyzers ... No architecture rules." Source: <code>AgenticArchitect.Guardrails.nuspec</code> description in the 1.0.1 <code>.nupkg</code>.</p>
+        <p>It is free to install from NuGet.org and needs no account or email address. Source: <a href="https://agentic-architect.dev/terms-of-service.html">https://agentic-architect.dev/terms-of-service.html</a>, "What we sell, and what it costs", Free package row (price column).</p>
+        <h2 id="q-what-does-the-full-package-add">What does the Full package add?</h2>
+        <p><code>AgenticArchitect.Guardrails.Full</code> 1.0.1 contains two Roslyn analyzers, GUARD-0001 and GUARD-0002, both at error by default, diagnostics only with no code fixes. Source: Full package <code>README.md</code> lines 1-8 and the <code>.nupkg</code> entry list (12 entries, read 2026-12-21).</p>
+        <p>GUARD-0001 catches a service locator (<code>IServiceProvider</code>, <code>GetRequiredService</code>, <code>GetService</code>) outside the composition root; GUARD-0002 catches <code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code> and <code>Guid.NewGuid()</code> in Domain or Application layers. Source: Full package <code>README.md</code> lines 7-8.</p>
+        <p>The canonical ids are GUARD-0001 and GUARD-0002 as written in messages; the compiler ids you set severities with are GUARD0001 and GUARD0002. Source: Full package <code>README.md</code> lines 34-36.</p>
+        <h2 id="q-how-do-i-install-each-one">How do I install each one?</h2>
+        <p>Free package, one command: <code>dotnet add package AgenticArchitect.Guardrails</code>. Source: terms-of-service.html table listing <code>AgenticArchitect.Guardrails from NuGet.org</code>.</p>
+        <p>Full package: it is not on NuGet.org. Save the <code>.nupkg</code> file Payhip gives you, then run <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;the folder you saved this file in&gt;</code>. Source: Full package <code>README.md</code> lines 12-16.</p>
+        <p>That command is the whole install; both rules then run at error and no <code>.editorconfig</code> is needed. Source: Full package <code>README.md</code> lines 18-19.</p>
+        <p>The optional <code>.editorconfig</code> block for changing the composition-root types, the ambient layers or a severity is in the Full package README lines 21-32.</p>
+        <h2 id="q-what-does-it-cost-and-who-is-the-licence-for">What does it cost, and who is the licence for?</h2>
+        <p>The Full package is GBP 39 one-time for one developer, on any number of machines that developer uses; there is no subscription and nothing to renew. Source: terms-of-service.html, "What we sell, and what it costs" and "Licence".</p>
+        <p>Payhip takes the payment and emails the download link to the address on the order. Source: terms-of-service.html, "Delivery".</p>
+        <p>The free package is GBP 0. Source: terms-of-service.html, "What we sell, and what it costs", Free package row.</p>
+        <p>Buy the Full package (GBP 39 one-time): <a href="https://payhip.com/b/iBgnh">https://payhip.com/b/iBgnh</a></p>
+        <h2 id="q-what-is-the-licence">What is the licence?</h2>
+        <p>Full package: licensed, not sold; your purchase grants a non-exclusive, non-transferable licence for one developer to use it in that developer's projects; you may read, rebuild and modify the source for your own use; you may not redistribute it, resell it, or publish it as a package. Source: <code>LICENSE.txt</code> inside AgenticArchitect.Guardrails.Full 1.0.1, lines 5-7.</p>
+        <p>There is no licence key, activation server or expiry date. Source: terms-of-service.html, "Licence"; the Full package <code>LICENSE.txt</code> line 12 states "Nothing in this package phones home, expires, or needs a licence key."</p>
+        <p>Free package: it carries its own <code>LICENSE.txt</code> inside the package file; read it before you install. Source: <code>LICENSE.txt</code> inside AgenticArchitect.Guardrails 1.0.1 <code>.nupkg</code> (662 B, read 2026-12-21 04:2xZ).</p>
+        <h2 id="q-can-i-get-a-refund">Can I get a refund?</h2>
+        <p>Yes: any paid purchase can be refunded within 30 days of the purchase date, for any reason. Source: terms-of-service.html, "Refunds".</p>
+        <p>Email agenticstandardcontact@gmail.com with your order email or receipt; the refund is processed through Payhip. Source: terms-of-service.html, "Refunds". The contact page says refunds normally complete within one working day of your email. Source: contact.html.</p>
+        <h2 id="q-does-the-package-send-anything-over-the-network-">Does the package send anything over the network, or collect telemetry?</h2>
+        <p>The Full package contains no network code: its two analyzers are four C# source files (<code>AmbientClockAnalyzer.cs</code>, <code>AnalyzerConfig.cs</code>, <code>GuardrailIds.cs</code>, <code>ServiceLocatorAnalyzer.cs</code>) and the compiled DLL, none of which calls <code>HttpClient</code>, <code>WebClient</code>, <code>WebRequest</code>, <code>Socket</code>, <code>Dns</code>, <code>Process.Start</code> or <code>Registry</code>. Source: the four <code>source/*.cs</code> files in the Full <code>.nupkg</code> scanned 2026-12-21 (no match for those names); same scan of the two DLLs.</p>
+        <p>The package README itself states "Nothing here phones home, expires or needs a key." Source: Full package <code>README.md</code> line 52.</p>
+        <p>The free package needs the network once: a build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers 17.14.15</code>. Source: terms-of-service.html, "Delivery".</p>
+        <h2 id="q-how-do-updates-arrive">How do updates arrive?</h2>
+        <p>They do not arrive by themselves. "There is no updates subscription, no expiry and no renewal, and nothing on this site promises a future version." Source: terms-of-service.html, "What we sell, and what it costs".</p>
+        <p>The Full package arrives as a file; there is no feed to subscribe to. Source: terms-of-service.html, "Delivery".</p>
+        <p>The Full package carries its four analyzer source files, and the README gives the rebuild command if Roslyn moves past the pinned <code>Microsoft.CodeAnalysis.CSharp 4.8.0</code>. Source: Full package <code>README.md</code> lines 42-50.</p>
+        <h2 id="q-which-net-versions-does-it-support">Which .NET versions does it support?</h2>
+        <p>The two Full analyzers are built for <code>netstandard2.0</code> and against Roslyn <code>Microsoft.CodeAnalysis.CSharp 4.8.0</code>. Source: Full <code>.nupkg</code> entry <code>lib/netstandard2.0/Guardrails.Analyzers.dll</code> and its <code>README.md</code> lines 44-45.</p>
+        <p>The repository README's requirement of a ".NET 8 or later" solution and the ".NET 10 SDK" belongs to its architecture-test harness (GUARD-0003 to GUARD-0007), which is not part of the Full package. Source: dotnet-guardrails <code>README.md</code> lines 97-102 and 55-56; Full <code>.nupkg</code> entry list contains no test kit.</p>
+        <p>No per-SDK support matrix for the two analyzers is published; the source is included so a team can rebuild against its own Roslyn version. Source: Full package <code>README.md</code> lines 44-50.</p>
+        <h2 id="q-what-support-is-there-if-something-does-not-work">What support is there if something does not work?</h2>
+        <p>There is no support promise: the README, the docs and the acceptance test are the support surface, plus the 30-day refund. Source: Full package <code>LICENSE.txt</code> lines 9-10 and dotnet-guardrails <code>README.md</code> lines 231-233.</p>
+        <p>For a false positive or a bug, email agenticstandardcontact@gmail.com with the rule id, the compiler message and the smallest code that reproduces it; we aim to reply within two working days UK time. Source: contact.html.</p>
+        <p>There is no ticket portal, chatbot or phone line. Source: contact.html.</p>
+        <h2 id="q-is-there-a-team-tier-or-a-zip-bundle">Is there a Team tier or a zip bundle?</h2>
+        <p>No Team tier: the licence in the Full package grants a "non-exclusive, non-transferable licence for one developer to use it in that developer's projects". Source: <code>LICENSE.txt</code> inside AgenticArchitect.Guardrails.Full 1.0.1 (606 B, 13 lines, re-read 2026-12-21 04:2xZ), lines 5-6.</p>
+        <p>The Full package is one package file with 12 entries: the two analyzers (compiled twice, under <code>analyzers/dotnet/cs</code> and <code>lib/netstandard2.0</code>), their four source files, README, LICENSE and the nuspec. Source: AgenticArchitect.Guardrails.Full 1.0.1 <code>.nupkg</code> entry list, read 2026-12-21.</p>
+        <p>The price is GBP 39 one-time for one developer: <a href="https://payhip.com/b/iBgnh">https://payhip.com/b/iBgnh</a></p>
+        <h2 id="q-should-i-buy-the-full-package-if-my-solution-is-">Should I buy the Full package if my solution is a single project?</h2>
+        <p>Consider whether two build-time diagnostics are worth GBP 39 to you. GUARD-0001 needs a composition root to allow resolving from; GUARD-0002 needs Domain or Application layers to target (its defaults are <code>Domain,Application</code>). Source: Full package <code>README.md</code> lines 7-8 and 30-31 (<code>guardrails_composition_root_types</code> default <code>Program,Startup,CompositionRoot</code>; <code>guardrails_ambient_layers</code> default <code>Domain,Application</code>). The free package is the same async rules at no cost, so start there. Source: terms-of-service.html table.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="guardrails.html#pricing">Guardrail suite</a>
+        <a href="https://agentic-architect.dev/#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Prices &amp; Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free starter, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

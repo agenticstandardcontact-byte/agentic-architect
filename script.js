@@ -458,6 +458,9 @@
       guides.textContent = 'Guides';
       product.append(hardware, fixes, guides);
     }
+    /* #319: the buyer FAQ is a page, so the footer FAQ link points at it. */
+    const faqLink = cols.querySelector('a[href$="#faq"]');
+    if (faqLink) faqLink.setAttribute('href', base + 'faq.html');
     const support = Array.from(cols.querySelectorAll('div')).find(
       (col) => (col.querySelector('h4') || {}).textContent === 'Support'
     );
