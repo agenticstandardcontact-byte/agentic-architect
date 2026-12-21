@@ -193,6 +193,18 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://agentic-architect.dev/compare.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://agentic-architect.dev/trust.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://agentic-architect.dev/terms-of-service.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
