@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Agentic Architect — Daily Senior Rule</title>
+<title>Agentic Architect — Daily Senior Rule archive</title>
     <link>https://agentic-architect.dev/blog/</link>
-    <description>One practical Cursor + C#/.NET pattern per day. Field notes from building a stateful AI partner for production .NET codebases.</description>
+<description>The Daily Senior Rule series ran to Rule 43 on 16 December 2026; the 43 published rules remain here as an archive. Field notes from building a stateful AI partner for production .NET codebases.</description>
     <language>en-gb</language>
     <atom:link href="https://agentic-architect.dev/feed.xml" rel="self" type="application/rss+xml" />
 
