@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursor rules vs Roslyn analyzers for .NET guardrails | Agentic Architect</title>
+  <meta name="description" content="Cursor rules advise a model and can be ignored. Roslyn analyzers fail the build. Where build-time analyzers cover more than the GUARD rules, where the Full package is narrower, and when not to buy.">
+  <link rel="canonical" href="https://agentic-architect.dev/compare.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .copy-block p, .copy-block li { max-width: 70ch; color: var(--text-dim); line-height: 1.75; }
+    .copy-block h2 { font-size: 1.35rem; margin: 34px 0 10px; color: var(--text); }
+    .copy-block code { font-size: 0.88em; overflow-wrap: anywhere; }
+    .copy-block ul { margin: 10px 0 0; padding-left: 1.2em; }
+    .copy-block li { margin-bottom: 8px; }
+    .copy-block a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+    .copy-head h1 { font-size: 2.2rem; line-height: 1.18; margin: 14px 0 18px; color: var(--text); }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="blog/">Blog</a>
+      <a href="hardware/">Hardware</a>
+      <a href="learn/">Quick Fixes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> Cursor rules vs Roslyn analyzers for .NET guardrails</nav>
+      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Cursor rules vs Roslyn analyzers for .NET guardrails</h1>
+      <div class="copy-block">
+        <p style="max-width:70ch;color:var(--text-dim);font-size:1.08rem;line-height:1.75;">A Cursor rule is an instruction to the model. A Roslyn analyzer is a compiler diagnostic that fails <code>dotnet build</code>. If the goal is "an agent cannot ship this mistake", only the second one is an enforcement gate; the first is advice, and advice is worth having only when something else stops the case where it is ignored.</p>
+        <h2>What a Cursor rule can and cannot do</h2>
+        <p>Cursor rules are scoped instruction files (<code>.mdc</code>) that tell the model how to write code in part of a repository: which patterns to prefer, which to avoid, what conventions to follow. A model can ignore a rule, apply it inconsistently across a session, or write the forbidden call anyway when the task pulls it there, and nothing in the build stops it; a Cursor rule produces no diagnostic, no exit code and no error. Cursor rules are still useful: they improve first-draft code and cut review noise, which is why the free starter on this site is a set of them. They are the front half of the guardrail; they are not the gate.</p>
+        <h2>What a Roslyn analyzer does</h2>
+        <p>A Roslyn analyzer runs inside the C# compiler, on every <code>dotnet build</code> and in the IDE, and reports a diagnostic id at a severity you configure. At error severity a finding stops the build with a non-zero exit code, with the file and line in the compiler output, and the same check runs on a developer's machine and in CI. It is deterministic: same source, same finding, no model in the loop.</p>
+        <h2>What the free package covers</h2>
+        <p><code>dotnet add package AgenticArchitect.Guardrails</code> installs a severity configuration that pins four third-party analyzer ids at error severity (VSTHRD100, VSTHRD110, CA2012, CA2016), per the dotnet-guardrails README. Source: affiliate-engine#307 rev 4. It costs nothing, is MIT licensed, and needs the network once for package restore. Source: terms-of-service.html.</p>
+        <h2>What the Full package adds</h2>
+        <p>The Full package contains two Roslyn analyzers, GUARD-0001 and GUARD-0002, both shipped at error by default with no code fixes. Source: Full package README as quoted in affiliate-engine#307 rev 4. GUARD-0001 flags service-locator use (<code>IServiceProvider</code>, <code>GetRequiredService</code>, <code>GetService</code>) outside the composition root. Source: Full package README, #307 rev 4. GUARD-0002 flags ambient clock and randomness (<code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code>) in Domain or Application code. Source: Full package README, #307 rev 4. The package is AgenticArchitect.Guardrails.Full 1.0.1, GBP 39 one-time for one developer with a 30-day refund, delivered as a package file from Payhip and not published on NuGet.org; the install command is quoted on <a href="trust.html">/trust.html</a>. Source: terms-of-service.html; site#169 product record; #307 rev 4.</p>
+        <h2>Where general analyzers and architecture tools cover more</h2>
+        <p>The .NET SDK analyzers and the third-party analyzers the free package pins cover API-usage and async/threading categories that the two GUARD analyzers do not. Source: #307 rev 4 (free package contents). Architecture-test kits check layer and dependency rules over compiled assemblies, which is a wider net than a per-call diagnostic. Source: #307 rev 4 [category statement only]. This page names no vendor's product: whether a particular tool catches a given pattern depends on its own rules and its configuration, so test any candidate on your own solution before choosing it. The comparison here is by category only. The GUARD analyzers are narrower on purpose: they check two patterns that fail in production but compile cleanly, at the point the call is written.</p>
+        <h2>Do not buy the Full package if</h2>
+        <ul>
+          <li>You need enforcement of layer boundaries or dependency-direction rules across projects: an architecture-test kit is the right tool, the two GUARD analyzers do not do that.</li>
+          <li>You want automatic fixes: GUARD-0001 and GUARD-0002 are diagnostics only, with no code fixes. Source: Full package README, #307 rev 4.</li>
+          <li>You want an IDE extension, a dashboard or a report: the package is a build-time analyzer set.</li>
+          <li>You expect more than the two build rules listed above in the package.</li>
+          <li>You need a support contract or an SLA: the docs, the samples, the acceptance script and the refund are the support surface. Source: dotnet-guardrails README.</li>
+          <li>You have not installed the free package yet: try <code>dotnet add package AgenticArchitect.Guardrails</code> first.</li>
+        </ul>
+        <div class="copy-cta" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:20px 24px;margin-top:28px;background:var(--bg-3);">
+        <p>Start free: <code>dotnet add package AgenticArchitect.Guardrails</code> (version 1.0.1 on NuGet.org).</p>
+        <p>Full package: GBP 39 one-time, one developer, 30-day refund. Buy at <a href="https://payhip.com/b/iBgnh">https://payhip.com/b/iBgnh</a>.</p>
+        <p>Read the terms on <a href="terms-of-service.html">/terms-of-service.html</a> and where things run on <a href="trust.html">/trust.html</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="guardrails.html#pricing">Guardrail suite</a>
+        <a href="compare.html">Cursor rules vs analyzers</a>
+        <a href="trust.html">Trust and provenance</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Prices &amp; Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free starter, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
