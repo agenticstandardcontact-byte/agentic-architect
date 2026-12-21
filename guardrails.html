@@ -41,7 +41,7 @@
 </head>
 <body>
 
-<header class="nav">
+<header class="nav nav-skip-inject">
   <div class="container nav-inner" data-site-nav>
     <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
     <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
@@ -51,7 +51,9 @@
       <a href="learn/">Quick Fixes</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="https://payhip.com/b/iBgnh" class="btn btn-primary btn-sm nav-cta-buy">Buy for &pound;39</a>
     </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
 </header>
 
@@ -64,9 +66,9 @@
       </nav>
       <span class="kicker">.NET guardrail suite</span>
       <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Prompting asks. The compiler enforces.</h1>
-      <p class="lede" style="max-width:70ch;">A guardrail suite for C#/.NET that makes <code>dotnet build</code> and <code>dotnet test</code> fail when an AI agent breaks an architectural rule, and prints the failure in a form the agent can read and fix itself.</p>
+      <p class="lede" style="max-width:70ch;">A Roslyn analyzer for C#/.NET that makes <code>dotnet build</code> fail when an AI agent breaks an architectural rule, and prints the failure as a GUARD id the agent can read and fix itself.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is a curated rule set pinned at error severity, architecture tests (unit tests that check how projects depend on each other) that run against compiled assemblies (the .dll files a build produces), a dependency-injection graph test, and failure text with stable <code>GUARD-xxxx</code> ids so an agent's own loop can self-correct before a human sees the pull request.</p>
+      <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is two build-time rules in one package: <code>GUARD-0001</code> fails the build on a service locator outside the composition root, <code>GUARD-0002</code> fails it on <code>DateTime.Now</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application, and each failure carries a stable GUARD id an agent can read and fix.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Three words carry the rest of this page. <strong>Dependency injection</strong> is the way a .NET application is handed the services it needs, by name and from one central list, instead of each class creating them for itself. <strong>EF Core</strong> is Microsoft's database library for .NET: its types are the ones that read and write the database, which is why only the Infrastructure layer may use them. An <strong>analyzer</strong> is a plug-in to the compiler that adds its own errors and warnings to a build, so a rule it carries fails the build rather than waiting for review.</p>
       <p style="font-size:0.84rem;color:var(--text-muted);margin-top:22px;">Published by Agentic Architect &middot; Last reviewed: 20 December 2026</p>
     </div>
@@ -75,7 +77,7 @@
   <section class="section section-alt">
     <div class="container">
       <span class="kicker">What it catches</span>
-      <h2>The GUARD rule catalogue, and what the Full package ships</h2>
+      <h2>Two rules ship: GUARD-0001 and GUARD-0002</h2>
       <p style="max-width:70ch;color:var(--text-dim);">The Full package ships the GUARD analyzer with two rules we wrote, <code>GUARD-0001</code> and <code>GUARD-0002</code>. The table below is the full catalogue as documented in the dotnet-guardrails repository: alongside those two there are four architecture-test rules over compiled assemblies (unit tests, run on the built .dll files, that check which project may call which) and one dependency-injection graph test, and none of those ship in the package. Each id has a page in <code>docs/rules/</code> in the dotnet-guardrails repository that states what fires it, why it matters, the fix, the legitimate exception, and how to suppress it properly.</p>
 
       <div class="guard-table-wrap">
@@ -171,7 +173,7 @@
           <p class="tier-price">&pound;39 <span>one-time</span></p>
           <ul>
             <li><b>One developer</b>, on any number of machines that developer uses</li>
-            <li>The GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code>, the preset and the rule docs</li>
+            <li>The GUARD analyzer with two rules, <code>GUARD-0001</code> and <code>GUARD-0002</code>, delivered as one NuGet package file (<code>.nupkg</code>)</li>
             <li>Delivered through Payhip as one NuGet package file (<code>.nupkg</code>)</li>
             <li>30-day refund, no licence key</li>
           </ul>
@@ -218,7 +220,7 @@
 
       <div class="faq-item">
         <h3>Do I need the free package before the Full package?</h3>
-        <p>No. The free package is the low-risk way to see the shape of the thing; the Full package carries <code>GUARD-0001</code> and <code>GUARD-0002</code>, the preset, the rule docs and the samples, and is what the money buys.</p>
+        <p>No. The free package is the low-risk way to see the shape of the thing; the Full package adds <code>GUARD-0001</code> and <code>GUARD-0002</code> at error severity in one NuGet package file, and is what the money buys.</p>
       </div>
       <div class="faq-item">
         <h3>Does it work on .NET 10?</h3>
