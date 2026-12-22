@@ -2914,3 +2914,7 @@ pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-siz
 .aa-docgrid .aa-prose > h2{margin-top:36px}
 @media (max-width:1199px){.aa-docgrid{grid-template-columns:240px minmax(0,1fr)}.aa-doctoc{display:none}}
 @media (max-width:1023px){.aa-subnav{display:block}.aa-docgrid{grid-template-columns:minmax(0,1fr);padding-top:24px}.aa-docside{display:none}}
+
+/* gate 13 (A5): the shared header's focus ring follows its surface - cobalt-600 on the white navbar and panel (.aa-navbar), white on the #12161c topbar strip. */
+header.nav.aa-global a:focus-visible, header.nav.aa-global button:focus-visible { outline-color: var(--cobalt-600); }
+header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
