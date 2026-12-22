@@ -13,15 +13,6 @@
   <link rel="canonical" href="https://agentic-architect.dev/trust.html">
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .copy-block p, .copy-block li { max-width: 70ch; color: var(--text-dim); line-height: 1.75; }
-    .copy-block h2 { font-size: 1.35rem; margin: 34px 0 10px; color: var(--text); }
-    .copy-block code { font-size: 0.88em; overflow-wrap: anywhere; }
-    .copy-block ul { margin: 10px 0 0; padding-left: 1.2em; }
-    .copy-block li { margin-bottom: 8px; }
-    .copy-block a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
-    .copy-head h1 { font-size: 2.2rem; line-height: 1.18; margin: 14px 0 18px; color: var(--text); }
-  </style>
 </head>
 <body>
 
@@ -43,32 +34,39 @@
 </header>
 
 <main data-theme="light">
+  <div class="container t2-grid">
+    <article class="aa-t2">
 
-  <section class="section">
-    <div class="container">
       <nav class="trust-breadcrumb" aria-label="Breadcrumb"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> Where your code runs, terms and provenance</nav>
-      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Where your code runs, terms and provenance</h1>
+      <h1>Where your code runs, terms and provenance</h1>
       <div class="copy-block">
-        <p style="max-width:70ch;color:var(--text-dim);font-size:1.08rem;line-height:1.75;">This page lists the facts a senior .NET engineer needs before running the analyzers at work: what the packages are, what the paid package states about telemetry, what the licence and refund terms are, and what to do when a rule fires on code you believe is correct.</p>
-        <h2>Where the code runs</h2>
+        <p class="lede">This page lists the facts a senior .NET engineer needs before running the analyzers at work: what the packages are, what the paid package states about telemetry, what the licence and refund terms are, and what to do when a rule fires on code you believe is correct.</p>
+        <h2 id="d1">Where the code runs</h2>
         <p>Both packages are Roslyn analyzers and build configuration. Roslyn analyzers run inside the C# compiler during <code>dotnet build</code> and in the IDE, on your machine and in your CI. Source: dotnet-guardrails README. The free package comes from NuGet.org through normal <code>dotnet add package</code> restore. Source: terms-of-service.html. The Full package is a package file delivered by Payhip; you save it locally and install from that folder with <code>dotnet add package AgenticArchitect.Guardrails.Full --version 1.0.1 --source &lt;the folder you saved the file in&gt;</code>. Source: terms-of-service.html; Full package README. Neither package runs a process of its own. The Full package holds one analyzer DLL and its four C# source files (source/AmbientClockAnalyzer.cs, source/AnalyzerConfig.cs, source/GuardrailIds.cs, source/ServiceLocatorAnalyzer.cs); the free package holds Microsoft's threading analyzer DLLs plus a props file and a global analyzer config. Source: zip listings of AgenticArchitect.Guardrails.Full.1.0.1.nupkg (12 entries) and AgenticArchitect.Guardrails 1.0.1 (10 entries), read 2026-12-21.</p>
-        <h2>Provenance</h2>
+        <h2 id="d2">Provenance</h2>
         <p>Free package: AgenticArchitect.Guardrails 1.0.1 on NuGet.org, MIT licensed, source repository dotnet-guardrails (GitHub), and the dotnet-guardrails README is the support surface. Source: terms-of-service.html; guardrails repo tree main. Full package: AgenticArchitect.Guardrails.Full 1.0.1, a file sold through Payhip, not published on NuGet.org; the Full README states "This file is not on nuget.org". Source: Full package README. The Full package contains two Roslyn analyzers, GUARD-0001 and GUARD-0002 (Full package README). Rule documentation lives in docs/rules/ in the dotnet-guardrails repository (GUARD-0001.md to GUARD-0008.md, 8 files, listing read 2026-12-20); this site has no rule pages yet. Source: dotnet-guardrails contents listing at main.</p>
-        <h2>Telemetry</h2>
+        <h2 id="d3">Telemetry</h2>
         <p>The Full package README states: "Nothing here phones home, expires or needs a key." Source: Full package README. That is the package's own statement. What this site can add, read 2026-12-21: the four C# source files in the Full package contain no HttpClient, WebClient, WebRequest, Socket, Dns, Process.Start, Registry or File API call, and the free package ships no code of its own beyond a props file and a global analyzer config that sets four diagnostics to error. Source: source/*.cs in AgenticArchitect.Guardrails.Full.1.0.1.nupkg and build/* in AgenticArchitect.Guardrails 1.0.1, read 2026-12-21. This website uses cookie-free analytics (GoatCounter) and, on some pages, advertising cookies only with consent; that concerns the site, not the analyzer packages. Details: <a href="privacy-policy.html">/privacy-policy.html</a>.</p>
-        <h2>Terms and refunds</h2>
+        <h2 id="d4">Terms and refunds</h2>
         <p>Full package: GBP 39 one-time, a licence for one developer on any number of machines that developer uses, no licence key, no activation server, no expiry date, 30-day refund through Payhip for any reason. Source: terms-of-service.html. Refunds: email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> from the order address or with the receipt, with "refund" in the subject; the contact page states refunds are processed through the checkout provider and normally complete within one working day of the email. Source: contact.html. Full terms: <a href="terms-of-service.html">/terms-of-service.html</a>. Privacy: <a href="privacy-policy.html">/privacy-policy.html</a>. Contact: <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a>.</p>
-        <h2>How to report a false positive</h2>
+        <h2 id="d5">How to report a false positive</h2>
         <p>If GUARD-0001 or GUARD-0002 fires on code you believe is correctly using the framework, email <a href="mailto:agenticstandardcontact@gmail.com">agenticstandardcontact@gmail.com</a> with: the diagnostic id, the file and line, the smallest code snippet that reproduces it, and the package version you installed (1.0.1). The dotnet-guardrails README states there is "No support promise: the docs, the samples and the acceptance script are the support surface, plus the refund", so a correction to a rule is not a contracted response; a report still helps, and the refund is covered below. The contact page states replies aim within two working days (UK time). Source: contact.html. To silence a rule for a project or a solution, set its compiler-id severity to none in the <code>.editorconfig</code> at the solution root: under <code>[*.cs]</code>, write <code>dotnet_diagnostic.GUARD0001.severity = none</code> or <code>dotnet_diagnostic.GUARD0002.severity = none</code>. The Full package README documents the same keys under the canonical ids. Tested 2026-12-20 on a copy of the sample solution at commit 7340ad7a8ff3a926e369f1935c61f8fc2d402855: with <code>dotnet_diagnostic.GUARD0002.severity = none</code> in a local <code>.editorconfig</code>, GUARD-0002 no longer failed the build and the GUARD-0001 errors on OrdersController.cs appeared instead.</p>
-        <div class="copy-cta" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:20px 24px;margin-top:28px;background:var(--bg-3);">
+        <div class="copy-cta">
         <p>Start free: <code>dotnet add package AgenticArchitect.Guardrails</code>.</p>
         <p>Full package: GBP 39 one-time, one developer, 30-day refund. Buy at <a href="https://payhip.com/b/iBgnh">https://payhip.com/b/iBgnh</a>.</p>
         <p>Read the full terms on <a href="terms-of-service.html">/terms-of-service.html</a> and the comparison on <a href="compare.html">/compare.html</a>.</p>
         </div>
       </div>
-    </div>
-  </section>
-
+    </article>
+    <aside class="aa-doctoc" aria-label="On this page">
+      <p class="aa-toc__title">On this page</p>
+      <a href="#d1">Where the code runs</a>
+      <a href="#d2">Provenance</a>
+      <a href="#d3">Telemetry</a>
+      <a href="#d4">Terms and refunds</a>
+      <a href="#d5">How to report a false positive</a>
+    </aside>
+  </div>
 </main>
 
 <footer class="footer" data-aa-global>

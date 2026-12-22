@@ -2918,3 +2918,74 @@ pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-siz
 /* gate 13 (A5): the shared header's focus ring follows its surface - cobalt-600 on the white navbar and panel (.aa-navbar), white on the #12161c topbar strip. */
 header.nav.aa-global a:focus-visible, header.nav.aa-global button:focus-visible { outline-color: var(--cobalt-600); }
 header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
+
+/* #352 (DESIGN.md 6.2): T2 light pages - one centred column (max 760px) with an On this page column at >= 1200px, prose per 2.2. */
+.t2-grid{display:grid;grid-template-columns:minmax(0,760px) 200px;justify-content:space-between;gap:32px;padding-block:32px 64px}
+.t2-grid>*{min-width:0}
+@media (max-width:1199px){.t2-grid{grid-template-columns:minmax(0,1fr)}.t2-grid .aa-doctoc{display:none}}
+.aa-t2{font-size:16px;line-height:28px;color:var(--fg)}
+.aa-t2 h1{font-size:36px;line-height:44px;font-weight:800;letter-spacing:-.01em;color:var(--fg);margin:14px 0 18px}
+.aa-t2 h2{font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.01em;color:var(--fg);margin:40px 0 12px}
+.aa-t2 h3{font-size:20px;line-height:28px;font-weight:700;color:var(--fg);margin:28px 0 8px}
+.aa-t2 p{margin:0 0 16px;color:var(--fg-2);max-width:70ch}
+.aa-t2 .lede,.aa-t2 p.lede{font-size:18px;line-height:28px;max-width:70ch;color:var(--fg-2);margin:16px 0}
+.aa-t2 ul,.aa-t2 ol{margin:0 0 16px;padding-left:1.2em}
+.aa-t2 li{margin-bottom:8px;color:var(--fg-2)}
+.aa-t2 a:not(.btn){color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.aa-t2 p.faq-source{font-size:13px;line-height:20px;color:var(--fg-muted);margin-top:-8px}
+.aa-t2-faq h2{font-size:22px;line-height:30px;font-weight:800;border-top:1px solid var(--border);padding-top:24px;margin:24px 0 8px}
+.aa-t2 code{font-size:14px;line-height:20px}
+@media (max-width:720px){.aa-t2{font-size:16px;line-height:26px}.aa-t2 h1{font-size:28px;line-height:36px}.aa-t2 h2{font-size:22px;line-height:30px;margin-top:32px}.aa-t2 .lede,.aa-t2 p.lede{font-size:16px;line-height:26px}}
+/* ported from trust.css (about, contact) onto the v2 tokens */
+.aa-t2 .trust-breadcrumb{font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1.5rem;}
+.aa-t2 .trust-breadcrumb a{color: var(--text-dim); text-decoration: none;}
+.aa-t2 .trust-breadcrumb a:hover{color: var(--accent); text-decoration: underline;}
+.aa-t2 .trust-breadcrumb span{margin: 0 0.35rem;}
+.aa-t2 .trust-header{margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line);}
+.aa-t2 .trust-header h1{font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin: 0 0 0.5rem;}
+.aa-t2 .trust-meta{color: var(--text-dim); font-size: 0.875rem;}
+.aa-t2 .trust-lede{font-size: 1.1rem; line-height: 1.7; color: var(--text); margin-bottom: 2rem;}
+.aa-t2 a{color: var(--accent);}
+.aa-t2 a.btn-accent,.aa-t2 a.btn-accent-stack,.aa-t2 a.btn-stack{color: #fff;}
+.aa-t2 a:hover{text-decoration: underline;}
+.aa-t2 ul,.aa-t2 ol{margin: 0 0 1.25rem 1.25rem; line-height: 1.75;}
+.aa-t2 li{margin-bottom: 0.5rem;}
+.aa-t2 code{font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.35rem;}
+.aa-t2 .trust-table{width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.925rem;}
+.aa-t2 .trust-table th{text-align: left; padding: 0.6rem 0.75rem; background: var(--panel); color: var(--text-dim); font-weight: 600; border-bottom: 1px solid var(--line);}
+.aa-t2 .trust-table td{padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6;}
+.aa-t2 .trust-table tr:last-child td{border-bottom: none;}
+.aa-t2 .trust-address{background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem;}
+.aa-t2 .trust-address p{margin: 0;}
+.aa-t2 .trust-address-label{font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.35rem !important;}
+.aa-t2 .trust-address-value{font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.1rem; word-break: break-all; margin-bottom: 0.5rem !important;}
+.aa-t2 .trust-address-value a{text-decoration: none;}
+.aa-t2 .trust-address-note{color: var(--text-dim); font-size: 0.875rem;}
+.aa-t2 .trust-callout{background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 2rem 0 0;}
+.aa-t2 .trust-callout p:last-child{margin-bottom: 0;}
+.aa-t2 /* Draft markers - must be gone before merge. grep -n "trust-placeholder" */
+.trust-placeholder{background: rgba(244, 183, 64, 0.14); border: 1px dashed rgba(244, 183, 64, 0.55); border-radius: 4px; padding: 0.05rem 0.3rem; color: var(--warn); font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;}
+.aa-t2{padding: 3rem 1.1rem 4rem;}
+.aa-t2 .trust-header h1{font-size: 1.75rem;}
+.aa-t2 .trust-table{font-size: 0.85rem;}
+.aa-t2 .trust-table th,.aa-t2 .trust-table td{padding: 0.5rem;}
+/* #352: stack.html inside the light scope */
+.stack-page{max-width:760px;margin:0 auto;padding:32px 0 64px}
+.stack-page .stack-header h1{font-size:36px;line-height:44px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
+.stack-page .stack-header .subtitle{color:var(--fg-2)}
+.stack-page .stack-category__title{font-size:22px;line-height:30px;font-weight:800;color:var(--fg);border-bottom:1px solid var(--border)}
+.stack-page .stack-card{background:var(--card);border:1px solid var(--border)}
+.stack-page .stack-card__name{color:var(--fg)}
+.stack-page .stack-card__role,.stack-page .stack-card__link{color:var(--link)}
+.stack-page .stack-card__desc{color:var(--fg-2)}
+.stack-page .back-link{color:var(--link)}
+.stack-page .stack-signup.ml-capture{--text:var(--fg);--text-dim:var(--fg-2);--text-muted:var(--fg-muted);--accent:var(--link);--link:var(--link);--line:var(--border);--code-bg:var(--surface-alt)}
+.stack-page .stack-signup__headline,.stack-page .stack-signup__eyebrow,.stack-page .stack-signup .ml-capture__eyebrow,.stack-page .stack-signup .ml-capture__sub,.stack-page .stack-signup .ml-capture__headline{color:var(--fg)}
+.stack-page .stack-signup .ml-capture__download, .stack-page .stack-signup .ml-capture__download a, .stack-page .stack-signup .ml-capture__download-link{color:var(--cobalt-600)}
+.stack-page .stack-signup__disclaimer{color:var(--fg-muted)}
+
+/* #352 QA fix (QA on e1e1320): T2 column capped at 760px when the aside is hidden; guardrails dark T2 hero H1 48/58 and section H2 32/40 700 per DESIGN.md 2.2 / 6.2. */
+.t2-grid>.aa-t2{max-width:760px}
+.guardrails-page h1{font-size:48px;line-height:58px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
+.guardrails-page h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
+@media (max-width:720px){.guardrails-page h2{font-size:26px;line-height:34px}}
