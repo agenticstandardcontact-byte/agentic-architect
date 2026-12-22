@@ -85,7 +85,10 @@ def footer_html(p):
     ]
     cs = []
     for name, links in cols:
-        cs.append('<div><h4>%s</h4>%s</div>' % (name, ''.join('<a href="%s"%s>%s</a>' % (h, ' data-cookie-settings' if h == '#' else '', t) for h, t in links)))
+        def lk(h):
+            # same-page anchors, mailto and external URLs stay as written; site paths are prefixed by page depth
+            return h if h.startswith(('#', 'http', 'mailto:')) else p + h
+        cs.append('<div><h4>%s</h4>%s</div>' % (name, ''.join('<a href="%s"%s>%s</a>' % (lk(h), ' data-cookie-settings' if h == '#' else '', t) for h, t in links)))
     return ('<footer class="footer" data-aa-global>\n'
             '  <div class="container aa-foot-brand">%s<p>Build-time guardrails for AI-written C#/.NET.</p></div>\n'
             '  <div class="container foot-cols">%s</div>\n'
