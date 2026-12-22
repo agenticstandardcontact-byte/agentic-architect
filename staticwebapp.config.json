@@ -50,11 +50,6 @@
       "statusCode": 301
     },
     {
-      "route": "/downloads/",
-      "redirect": "/guardrails.html",
-      "statusCode": 301
-    },
-    {
       "route": "/downloads/index.html",
       "redirect": "/guardrails.html",
       "statusCode": 301
