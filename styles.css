@@ -2775,6 +2775,7 @@ header.nav.aa-global .nav-toggle{display:none}
 footer.footer[data-aa-global]{background:#0b0e13;color:#dbe0e7;border-top:0;padding:48px 0 64px}
 .aa-foot-brand{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 24px 40px}
 .aa-foot-brand .brand-mono{font-size:20px;line-height:28px;font-weight:500;color:#fff}
+.aa-foot-brand .brand-mono .brand-name{color:#fff}
 .aa-foot-brand .brand-bracket{color:#8fb0ff}
 .aa-foot-brand p{font-size:15px;line-height:24px;color:#dbe0e7;margin:0;max-width:none}
 .footer[data-aa-global] .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:0 24px}
