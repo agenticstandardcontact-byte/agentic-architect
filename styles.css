@@ -2873,3 +2873,24 @@ pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-siz
 .post-table-wrap table,.hw-table-wrap table,[data-theme] table:not(.guard-table){font-size:14px;line-height:22px}
 .post-table-wrap th,.hw-table-wrap th,[data-theme] table:not(.guard-table) th,.post-table-wrap td,.hw-table-wrap td,[data-theme] table:not(.guard-table) td{padding:10px 12px}
 }
+
+/* #350 (DESIGN.md 6.1, 9.6): the audience line is the hero eyebrow, then the CTAs, then the value paragraph as four icon points. */
+.hero .hero-copy-center p.hero-audience { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--kicker); max-width: none; margin: 0 0 16px; }
+.hero-points { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1040px; margin: 32px auto 0; padding: 0; text-align: left; }
+.hero-points li { display: flex; gap: 12px; font-size: 15px; line-height: 22px; color: var(--dark-text-dim); }
+.hero-points b { font-weight: 700; color: var(--dark-text); }
+.hero-points .hero-point-icon { flex: none; width: 32px; height: 32px; margin-top: 2px; color: var(--kicker); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1024px) { .hero-points { grid-template-columns: repeat(2, 1fr); max-width: 720px; gap: 16px 32px; } }
+@media (max-width: 640px) { .hero-points { grid-template-columns: 1fr; gap: 16px; } }
+
+/* #350 QA fix: hero geometry per DESIGN.md 6.1 / mockup.css (.aa-hero): 56/48 padding (40/32 at <=720), h1 48/58 800, title 20/30 max 640, CTA gap 24 (12 at <=720); content-height, not full viewport. */
+.hero { padding: 56px 0 48px; min-height: 0; }
+.hero .hero-brand, .hero-copy-center .hero-brand { font-size: 48px; line-height: 58px; font-weight: 800; letter-spacing: -.01em; }
+.hero-copy-center .hero-title { font-size: 20px; line-height: 30px; max-width: 640px; }
+.hero-cta-row-center { gap: 24px; }
+@media (max-width: 720px) {
+  .hero { padding: 40px 0 32px; }
+  .hero .hero-brand, .hero-copy-center .hero-brand { font-size: 32px; line-height: 40px; }
+  .hero-copy-center .hero-title { font-size: 17px; line-height: 26px; }
+  .hero-cta-row-center { gap: 12px; }
+}
