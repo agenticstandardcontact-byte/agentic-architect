@@ -193,35 +193,29 @@
 
     <!-- ========== HERO ========== -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="grid-overlay"></div>
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+  <div class="container hero-inner hero-inner-center">
+    <div class="hero-copy hero-copy-center">
+      <p class="hero-audience">For a .NET developer whose AI coding agent writes C#.</p>
+      <h1 class="hero-brand">Agentic Architect</h1>
+      <p class="hero-title">Make dotnet build fail when AI-written C# breaks your architecture</p>
+      <div class="hero-cta-row hero-cta-row-center">
+        <a class="btn btn-primary btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package</a>
+        <a class="btn btn-ghost btn-lg" href="#pricing">Compare free and paid</a>
       </div>
-
-      <div class="container hero-inner hero-inner-center">
-        <div class="hero-copy hero-copy-center">
-          <h1 class="hero-brand">Agentic Architect</h1>
-
-          <p class="hero-title">
-            Make dotnet build fail when AI-written C# breaks your architecture
-          </p>
-
-          <p class="hero-value">
-            GUARD-0001 fails the build on a service locator outside the composition root. GUARD-0002 fails it on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application. A red build the agent cannot argue with. A diagnostic the agent can read.
-          </p>
-
-          <p class="hero-audience">
-            For a .NET developer whose AI coding agent writes C#.
-          </p>
-
-          <div class="hero-cta-row hero-cta-row-center">
-            <a class="btn btn-primary btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package</a>
-            <a class="btn btn-ghost btn-lg" href="#pricing">Compare free and paid</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <ul class="hero-points">
+        <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg><span><b>GUARD-0001</b> fails the build on a service locator outside the composition root.</span></li>
+        <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>GUARD-0002</b> fails it on DateTime.Now, new Random() or Guid.NewGuid() in Domain or Application.</span></li>
+        <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M12 8v5M12 16.5v.01"/></svg><span><b>A red build</b> the agent cannot argue with.</span></li>
+        <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span><b>A diagnostic</b> the agent can read.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
     <!-- ========== THE TWO RULES ========== -->
     <section id="rules" class="section">
@@ -298,7 +292,7 @@
 
         <div class="pricing-wrap">
           <div class="pricing-card">
-            <h3>Free — AgenticArchitect.Guardrails</h3>
+            <h3>Free — AgenticArchitect.<wbr>Guardrails</h3>
             <p class="pricing-sub">The curated .NET async analyzers as a NuGet package. Fails a planted <code>async void</code> at build time as VSTHRD100.</p>
 
             <div class="price-row">
@@ -323,7 +317,7 @@
           </div>
 
           <div class="pricing-card">
-            <h3>Paid — AgenticArchitect.Guardrails.Full</h3>
+            <h3>Paid — AgenticArchitect.<wbr>Guardrails.<wbr>Full</h3>
             <p class="pricing-sub">One package with both guardrail rules: GUARD-0001 service locator and GUARD-0002 clock and randomness. Fails a service locator at build time as GUARD-0001.</p>
 
             <p class="pricing-buyline">The Full package is &pound;39 one-time for one developer, with a 30-day refund and no licence key.</p>
