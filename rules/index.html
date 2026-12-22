@@ -19,21 +19,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <style>
-    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
-    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
-    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
-    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
-    .doc-table tr:last-child td { border-bottom: none; }
-    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .doc-table td code { overflow-wrap: anywhere; }
-    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
-    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
-    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
-    .red-label { color: var(--bad); font-weight: 600; }
-    .green-label { color: var(--good); font-weight: 600; }
-  </style>
 </head>
 <body>
 
@@ -55,19 +40,32 @@
 </header>
 
 <main data-theme="light">
-
-  <section class="section">
-    <div class="container">
+  <div class="aa-subnav"><div class="container aa-subnav__in">
+      <a href="../install.html">Install &amp; verify</a>
+      <a href="../ci.html">CI</a>
+      <a href="../editors.html">Where the analyzer runs</a>
+      <a href="../suppress.html">Suppressing a rule</a>
+      <a aria-current="page" href="index.html">Rule reference</a>
+  </div></div>
+  <div class="container aa-docgrid">
+    <aside class="aa-docside" aria-label="Docs">
+      <p class="aa-side__title">Guardrail suite</p>
+      <a class="aa-side__link" href="../install.html">Install &amp; verify</a>
+      <a class="aa-side__link" href="../ci.html">CI</a>
+      <a class="aa-side__link" href="../editors.html">Where the analyzer runs</a>
+      <a class="aa-side__link" href="../suppress.html">Suppressing a rule</a>
+      <a class="aa-side__link" aria-current="page" href="index.html">Rule reference</a>
+    </aside>
+    <article class="aa-prose">
       <nav class="trust-breadcrumb" aria-label="Breadcrumb">
         <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Rule reference
       </nav>
       <span class="kicker">Rule reference</span>
-      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">The guardrail rule reference</h1>
-      <p class="lede" style="max-width:70ch;">One row per rule the two packages ship: the id that appears in the build output, what fails the build, and which package contains it. The ids are read from the shipped packages themselves, not from a plan.</p>
-
-      <h2 id="free" style="margin-top:36px;">Free package: AgenticArchitect.Guardrails 1.0.1</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The free package on NuGet.org ships <code>Microsoft.VisualStudio.Threading.Analyzers</code> and a global config that pins four third-party rule ids at error severity. We did not write those analyzers and do not claim to.</p>
-      <div class="doc-table-wrap">
+      <h1>The guardrail rule reference</h1>
+      <p class="lede">One row per rule the two packages ship: the id that appears in the build output, what fails the build, and which package contains it. The ids are read from the shipped packages themselves, not from a plan.</p>
+<h2 id="free">Free package: AgenticArchitect.Guardrails 1.0.1</h2>
+      <p>The free package on NuGet.org ships <code>Microsoft.VisualStudio.Threading.Analyzers</code> and a global config that pins four third-party rule ids at error severity. We did not write those analyzers and do not claim to.</p>
+      <div class="post-table-wrap">
       <table class="doc-table">
         <thead><tr><th>Id</th><th>What fails the build</th><th>Ships in</th></tr></thead>
         <tbody>
@@ -78,11 +76,11 @@
         </tbody>
       </table>
       </div>
-      <p class="doc-note">VSTHRD100 and VSTHRD110 are the analyzer's own titles, read from the assembly inside the free package. CA2012 and CA2016 are .NET SDK analyzer rules; the free package pins their severity at error in its global config.</p>
+      <p class="doc-note aa-note">VSTHRD100 and VSTHRD110 are the analyzer's own titles, read from the assembly inside the free package. CA2012 and CA2016 are .NET SDK analyzer rules; the free package pins their severity at error in its global config.</p>
 
-      <h2 id="full" style="margin-top:36px;">Full package: AgenticArchitect.Guardrails.Full 1.0.1</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The Full package contains the two GUARD analyzers we wrote. Both run at build time, so the failure arrives in <code>dotnet build</code> with a compiler id the agent can read and act on.</p>
-      <div class="doc-table-wrap">
+      <h2 id="full">Full package: AgenticArchitect.Guardrails.Full 1.0.1</h2>
+      <p>The Full package contains the two GUARD analyzers we wrote. Both run at build time, so the failure arrives in <code>dotnet build</code> with a compiler id the agent can read and act on.</p>
+      <div class="post-table-wrap">
       <table class="doc-table">
         <thead><tr><th>Id</th><th>What fails the build</th><th>Ships in</th></tr></thead>
         <tbody>
@@ -91,18 +89,24 @@
         </tbody>
       </table>
       </div>
-      <p class="doc-note">Compiler ids in the build output are <code>GUARD0001</code> and <code>GUARD0002</code>. Each rule has a page in the rule catalogue of the <code>dotnet-guardrails</code> repository.</p>
+      <p class="doc-note aa-note">Compiler ids in the build output are <code>GUARD0001</code> and <code>GUARD0002</code>. Each rule has a page in the rule catalogue of the <code>dotnet-guardrails</code> repository.</p>
 
-      <h2 id="catalogue" style="margin-top:36px;">Ids that are in neither package</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The <code>dotnet-guardrails</code> repository also documents <code>GUARD-0003</code> to <code>GUARD-0008</code> in its <code>docs/rules</code> directory. They are catalogue entries: neither shipped package contains them, so they do not fail a build today. Treat them as the design record until a package ships one.</p>
+      <h2 id="catalogue">Ids that are in neither package</h2>
+      <p>The <code>dotnet-guardrails</code> repository also documents <code>GUARD-0003</code> to <code>GUARD-0008</code> in its <code>docs/rules</code> directory. They are catalogue entries: neither shipped package contains them, so they do not fail a build today. Treat them as the design record until a package ships one.</p>
 
-      <h2 id="install" style="margin-top:36px;">Install and buy</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The free package installs with one command and needs no account: <code>dotnet add package AgenticArchitect.Guardrails</code>. The <a href="../docs/install.html">install and verify page</a> walks through the command, what each package holds, and a build that fails on a guardrail rule then passes after the fix.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">The Full package is AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer, with a 30-day refund and no licence key. The <a href="../terms-of-service.html">prices and terms page</a> states the licence; the <a href="../guardrails.html">guardrail suite page</a> has the FAQ and the free starter.</p>
-      <p style="margin-top:18px;"><a class="btn btn-accent btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
-    </div>
-  </section>
-
+      <h2 id="install">Install and buy</h2>
+      <p>The free package installs with one command and needs no account: <code>dotnet add package AgenticArchitect.Guardrails</code>. The <a href="../docs/install.html">install and verify page</a> walks through the command, what each package holds, and a build that fails on a guardrail rule then passes after the fix.</p>
+      <p>The Full package is AgenticArchitect.Guardrails.Full, &pound;39 one-time for one developer, with a 30-day refund and no licence key. The <a href="../terms-of-service.html">prices and terms page</a> states the licence; the <a href="../guardrails.html">guardrail suite page</a> has the FAQ and the free starter.</p>
+      <p><a class="btn btn-accent btn-lg" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
+    </article>
+    <aside class="aa-doctoc" aria-label="On this page">
+      <p class="aa-toc__title">On this page</p>
+      <a href="#free">Free package: AgenticArchitect.Guardrails 1.0.1</a>
+      <a href="#full">Full package: AgenticArchitect.Guardrails.Full 1.0.1</a>
+      <a href="#catalogue">Ids that are in neither package</a>
+      <a href="#install">Install and buy</a>
+    </aside>
+  </div>
 </main>
 
 <footer class="footer" data-aa-global>

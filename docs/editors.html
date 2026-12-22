@@ -19,21 +19,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
   <link rel="stylesheet" href="../styles.css" />
-  <style>
-    .doc-table { width: 100%; min-width: 720px; border-collapse: collapse; margin: 20px 0 8px; font-size: 0.92rem; }
-    .doc-table th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.12); background: var(--bg-3); }
-    .doc-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; color: var(--text-dim); }
-    .doc-table td:first-child { color: var(--text); white-space: nowrap; }
-    .doc-table tr:last-child td { border-bottom: none; }
-    .doc-table-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .doc-table td code { overflow-wrap: anywhere; }
-    h1, h2, h3, .lede, p, li { overflow-wrap: anywhere; }
-    .doc-code { max-width: 100%; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; padding: 14px 18px; overflow-x: auto; margin: 14px 0 18px; font-size: 0.86rem; line-height: 1.6; color: var(--text-dim); }
-    .doc-code code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .doc-note { font-size: 0.86rem; color: var(--text-muted); max-width: 70ch; }
-    .red-label { color: var(--bad); font-weight: 600; }
-    .green-label { color: var(--good); font-weight: 600; }
-  </style>
 </head>
 <body>
 
@@ -55,22 +40,35 @@
 </header>
 
 <main data-theme="light">
-
-  <section class="section">
-    <div class="container">
+  <div class="aa-subnav"><div class="container aa-subnav__in">
+      <a href="install.html">Install &amp; verify</a>
+      <a href="ci.html">CI</a>
+      <a aria-current="page" href="editors.html">Where the analyzer runs</a>
+      <a href="suppress.html">Suppressing a rule</a>
+      <a href="../rules/">Rule reference</a>
+  </div></div>
+  <div class="container aa-docgrid">
+    <aside class="aa-docside" aria-label="Docs">
+      <p class="aa-side__title">Guardrail suite</p>
+      <a class="aa-side__link" href="install.html">Install &amp; verify</a>
+      <a class="aa-side__link" href="ci.html">CI</a>
+      <a class="aa-side__link" aria-current="page" href="editors.html">Where the analyzer runs</a>
+      <a class="aa-side__link" href="suppress.html">Suppressing a rule</a>
+      <a class="aa-side__link" href="../rules/">Rule reference</a>
+    </aside>
+    <article class="aa-prose">
       <nav class="trust-breadcrumb" aria-label="Breadcrumb">
         <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Where the analyzer runs
       </nav>
       <span class="kicker">Editors and tools</span>
-      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Where the analyzer runs: Visual Studio, Rider, VS Code, Cursor</h1>
-      <p class="lede" style="max-width:70ch;">The GUARD analyzers are Roslyn compiler diagnostics that ship inside the NuGet package. There is no editor extension to install: the analyzer arrives with the package reference and reports through the C# compiler, so it runs wherever <code>dotnet build</code> runs in your solution &mdash; including the build an AI agent runs inside Cursor. Product facts on this page come from the live <a href="../guardrails.html">guardrail suite</a> FAQ and the package README.</p>
+      <h1>Where the analyzer runs: Visual Studio, Rider, VS Code, Cursor</h1>
+      <p class="lede">The GUARD analyzers are Roslyn compiler diagnostics that ship inside the NuGet package. There is no editor extension to install: the analyzer arrives with the package reference and reports through the C# compiler, so it runs wherever <code>dotnet build</code> runs in your solution &mdash; including the build an AI agent runs inside Cursor. Product facts on this page come from the live <a href="../guardrails.html">guardrail suite</a> FAQ and the package README.</p>
+<h2 id="tested">What is actually tested</h2>
+      <p>The suite is built and verified on <strong>.NET 10</strong>. The analyzers target <code>netstandard2.0</code> so they load into older projects, but only .NET 10 is the tested configuration. The README also requires the .NET 10 SDK even when your solution targets .NET 9.</p>
+      <p>We have not tested any editor's UI ourselves. What we test is the compiler's output: a violation fails <code>dotnet build</code> with a <code>GUARD-xxxx</code> id, the file and the line. How each editor displays a compiler diagnostic is that editor's own behaviour.</p>
 
-      <h2 id="tested" style="margin-top:36px;">What is actually tested</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The suite is built and verified on <strong>.NET 10</strong>. The analyzers target <code>netstandard2.0</code> so they load into older projects, but only .NET 10 is the tested configuration. The README also requires the .NET 10 SDK even when your solution targets .NET 9.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">We have not tested any editor's UI ourselves. What we test is the compiler's output: a violation fails <code>dotnet build</code> with a <code>GUARD-xxxx</code> id, the file and the line. How each editor displays a compiler diagnostic is that editor's own behaviour.</p>
-
-      <h2 id="tools" style="margin-top:36px;">What the package gives each tool</h2>
-      <div class="doc-table-wrap">
+      <h2 id="tools">What the package gives each tool</h2>
+      <div class="post-table-wrap">
       <table class="doc-table">
         <thead><tr><th>Tool</th><th>How the analyzer reaches it</th></tr></thead>
         <tbody>
@@ -81,19 +79,25 @@
         </tbody>
       </table>
       </div>
-      <p class="doc-note">The analyzer is a compiler plug-in (diagnostics only). The README states there is no code fix, no IDE extension, no licence server and no telemetry.</p>
+      <p class="doc-note aa-note">The analyzer is a compiler plug-in (diagnostics only). The README states there is no code fix, no IDE extension, no licence server and no telemetry.</p>
 
-      <h2 id="agent" style="margin-top:36px;">Cursor and the agent loop</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">Cursor runs the same .NET toolchain you already use, so nothing extra is needed on the site side: if <code>dotnet build</code> fails in your terminal on that machine, it fails in the agent's shell too. What makes that useful is that the failure is a compiler error with an id, not a style hint: the agent's next build attempt is checked by exactly the same rule. The suite's agent contract tells an agent never to suppress a GUARD diagnostic without a comment naming the id.</p>
+      <h2 id="agent">Cursor and the agent loop</h2>
+      <p>Cursor runs the same .NET toolchain you already use, so nothing extra is needed on the site side: if <code>dotnet build</code> fails in your terminal on that machine, it fails in the agent's shell too. What makes that useful is that the failure is a compiler error with an id, not a style hint: the agent's next build attempt is checked by exactly the same rule. The suite's agent contract tells an agent never to suppress a GUARD diagnostic without a comment naming the id.</p>
 
-      <h2 id="install" style="margin-top:36px;">Install</h2>
+      <h2 id="install">Install</h2>
       <pre class="doc-code"><code>dotnet add package AgenticArchitect.Guardrails</code></pre>
-      <p style="max-width:70ch;color:var(--text-dim);">The free package is MIT and needs no account. When a violation fails the build, the next two pages are <a href="ci.html">making the red build block the merge</a> and <a href="suppress.html">suppressing a GUARD rule, and when that is legitimate</a>.</p>
+      <p>The free package is MIT and needs no account. When a violation fails the build, the next two pages are <a href="ci.html">making the red build block the merge</a> and <a href="suppress.html">suppressing a GUARD rule, and when that is legitimate</a>.</p>
 
-      <p style="max-width:70ch;color:var(--text-dim);margin-top:28px;"><a href="../guardrails.html">Next: the guardrail suite page, with what each rule catches, the packages and the pricing &rarr;</a></p>
-    </div>
-  </section>
-
+      <p><a href="../guardrails.html">Next: the guardrail suite page, with what each rule catches, the packages and the pricing &rarr;</a></p>
+    </article>
+    <aside class="aa-doctoc" aria-label="On this page">
+      <p class="aa-toc__title">On this page</p>
+      <a href="#tested">What is actually tested</a>
+      <a href="#tools">What the package gives each tool</a>
+      <a href="#agent">Cursor and the agent loop</a>
+      <a href="#install">Install</a>
+    </aside>
+  </div>
 </main>
 
 <footer class="footer" data-aa-global>
