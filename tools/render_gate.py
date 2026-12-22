@@ -55,12 +55,15 @@ PROBE_JS = r"""
     const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     const inViewport = cy >= 0 && cy <= innerHeight && cx >= 0 && cx <= iw;
     let hit = false;
+    let hitBy = null;
     if (inViewport) {
       const el = document.elementFromPoint(cx, cy);
       hit = !!(el && (el === a || a.contains(el) || el.contains(a)));
+      if (el) hitBy = el.tagName + (el.id ? '#' + el.id : '') +
+        (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
     }
     out.push({text: a.textContent.trim().slice(0, 40), right: Math.round(b.right),
-              left: Math.round(b.left), hit: hit, inViewport: inViewport});
+              left: Math.round(b.left), hit: hit, inViewport: inViewport, hitBy: hitBy});
   }
   return JSON.stringify({iw: iw, scrollWidth: document.documentElement.scrollWidth,
     headerH: Math.round(hdr.getBoundingClientRect().height), anchors: out});
@@ -197,32 +200,212 @@ class CDP:
             if m.get("id") == mid:
                 return m
 
-    def eval(self, expr):
-        r = self.send("Runtime.evaluate", {"expression": expr, "returnByValue": True})
+    def eval(self, expr, await_promise=False):
+        params = {"expression": expr, "returnByValue": True}
+        if await_promise:
+            params["awaitPromise"] = True
+        r = self.send("Runtime.evaluate", params)
         res = r.get("result", {})
         if "exceptionDetails" in res:
             raise RuntimeError("page script error: %s" % json.dumps(res["exceptionDetails"])[:300])
         return res.get("result", {}).get("value")
 
 
+# A render gate must give the same verdict on repeated runs of one head. Fixed
+# sleeps did not: index.html never reaches readyState "complete" here because
+# its absolute https favicon/OG links are blocked by Network.setBlockedURLs, so
+# the old 20s loop fell through to a 0.6s sleep; and .nav-toggle is built by
+# the deferred script.js, so a 375 probe could click a toggle that was not
+# there yet (or before its handler was bound), find no visible header anchor
+# and fail with "no header anchor is visible". We now wait for
+# DOMContentLoaded (deferred scripts have run by then), for fonts, and for two
+# consecutive identical geometry samples across animation frames, and we zero
+# CSS transition and animation durations after load so the panel snaps to its
+# final geometry instead of being measured mid-transition.
+# Site-wide cookie-consent bar (#cookie-consent) is mounted asynchronously by
+# script.js after its consent timer (TCF_DECIDE_MS = 2500 ms), so one run probes
+# before it appears and another after; when it appears it covers the opened nav
+# panel links and, under mobile emulation, shifts the visual viewport so
+# elementFromPoint hits the wrong elements for the header anchors too. It is
+# site chrome, not the header nav under test: hide it so every run measures the
+# same layout.
+FREEZE_CSS = ("*,*::before,*::after{transition-duration:0s!important;"
+              "transition-delay:0s!important;animation-duration:0s!important;"
+              "animation-delay:0s!important;scroll-behavior:auto!important}"
+              "#cookie-consent{display:none!important}")
+
+DCL_FLAG_JS = ("window.__gate_dcl = false;"
+               "document.addEventListener('DOMContentLoaded', function () { window.__gate_dcl = true; });")
+
+STABLE_JS = r"""
+(async () => {
+  const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await frame();
+  const hdr = document.querySelector('header');
+  const links = hdr ? [].map.call(hdr.querySelectorAll('a'), a => {
+    const b = a.getBoundingClientRect();
+    return [a.textContent.trim(), Math.round(b.left), Math.round(b.top),
+            Math.round(b.width), Math.round(b.height)];
+  }) : [];
+  const t = document.querySelector('.nav-toggle');
+  const tb = t ? t.getBoundingClientRect() : null;
+  const toggleVisible = !!(tb && tb.width > 0 && tb.height > 0);
+  const sig = JSON.stringify([links, window.innerWidth,
+    document.documentElement.scrollWidth,
+    hdr ? Math.round(hdr.getBoundingClientRect().height) : 0, toggleVisible]);
+  return JSON.stringify({sig: sig, ready: document.readyState,
+    dcl: window.__gate_dcl === true,
+    fonts: document.fonts ? document.fonts.status : 'none', toggle: toggleVisible});
+})()
+"""
+
+
+WAIT_NAV_JS = r"""
+(() => {
+  const t = document.querySelector('.nav-toggle');
+  const b = t ? t.getBoundingClientRect() : null;
+  return JSON.stringify({
+    toggle: !!(b && b.width > 0 && b.height > 0),
+    dcl: window.__gate_dcl === true,
+    complete: document.readyState === 'complete'
+  });
+})()
+"""
+
+
+def wait_nav(cdp, timeout=10.0):
+    """Wait until script.js has built the nav toggle, or DCL/load fired.
+
+    index.html never reaches DOMContentLoaded here (its blocked ad scripts
+    hold it), so DCL alone is not enough; the .nav-toggle is created by the
+    deferred script.js in the same run that binds its click handler.
+    """
+    deadline = time.time() + timeout
+    r = {}
+    while time.time() < deadline:
+        try:
+            r = json.loads(cdp.eval(WAIT_NAV_JS) or "{}")
+        except Exception:
+            r = {}
+        if r.get("toggle") or r.get("dcl") or r.get("complete"):
+            return r
+        time.sleep(0.1)
+    return r
+
+
+def freeze_styles(cdp):
+    """Stop CSS transitions/animations so the panel is measured at rest."""
+    expr = ("(() => { if (document.getElementById('__gate_settle')) return true;"
+            " const s = document.createElement('style'); s.id = '__gate_settle';"
+            " s.textContent = %s;"
+            " (document.head || document.documentElement).appendChild(s); return true; })()"
+            % json.dumps(FREEZE_CSS))
+    cdp.eval(expr)
+
+
+def settle(cdp, timeout=10.0, diag=None):
+    """Wait for DOMContentLoaded, fonts and two consecutive identical samples."""
+    deadline = time.time() + timeout
+    last = None
+    stable = 0
+    r = {}
+    while time.time() < deadline:
+        try:
+            r = json.loads(cdp.eval(STABLE_JS, await_promise=True) or "{}")
+        except Exception as e:
+            r = {"err": str(e)[:120]}
+        sig = r.get("sig")
+        ok = (r.get("ready") in ("interactive", "complete")
+              and r.get("fonts") == "loaded")
+        if ok and sig is not None and sig == last:
+            stable += 1
+            if stable >= 2:
+                return True
+        else:
+            stable = 0
+        last = sig
+        time.sleep(0.15)
+    if diag is not None:
+        diag.update({"settle_ready": r.get("ready"), "settle_dcl": r.get("dcl"),
+                     "settle_fonts": r.get("fonts"), "settle_stable": stable,
+                     "settle_err": r.get("err")})
+    return False
+
+
+
+TOGGLE_VISIBLE_JS = r"""
+(() => {
+  const t = document.querySelector('.nav-toggle');
+  if (!t) return false;
+  const b = t.getBoundingClientRect();
+  return b.width > 0 && b.height > 0;
+})()
+"""
+
+# Open the mobile nav panel by applying the exact DOM state script.js's own
+# openNav() applies (aria-expanded, panel/backdrop .open, body.nav-open) instead
+# of t.click(). The button is injected by the deferred script.js, and a
+# programmatic click raced its click listener: some runs left the panel shut
+# (2 anchors, closed header) and some opened it (4 anchors), so two runs of one
+# head gave different output at 375. With CSS transitions frozen by
+# freeze_styles() and the open state set directly, the panel geometry is the
+# same on every run.
+OPEN_PANEL_JS = r"""
+(() => {
+  const t = document.querySelector('.nav-toggle');
+  const p = document.querySelector('.nav-links-panel');
+  if (!t || !p) return false;
+  let b = document.querySelector('.nav-backdrop');
+  if (!b) {
+    b = document.createElement('div');
+    b.className = 'nav-backdrop';
+    b.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(b);
+  }
+  t.setAttribute('aria-expanded', 'true');
+  t.setAttribute('aria-label', 'Close menu');
+  p.classList.add('open');
+  b.classList.add('open');
+  document.body.classList.add('nav-open');
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  return true;
+})()
+"""
+
+
 def render_page(cdp, html_path, width, out_dir, page_label):
     url = "file:///" + urllib.parse.quote(html_path.replace("\\", "/"))
     cdp.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": 900, "deviceScaleFactor": 1, "mobile": width < 500})
     cdp.send("Page.navigate", {"url": url})
+    # wait for the NEW document: the first readyState read after navigate can
+    # still answer for the previous page (about:blank), which has no DCL flag.
+    want = urllib.parse.unquote(url).lower()
     deadline = time.time() + 20
     while time.time() < deadline:
-        time.sleep(0.25)
-        if cdp.eval("document.readyState") == "complete":
-            break
-    time.sleep(0.6)
+        try:
+            if cdp.eval("decodeURI(location.href).toLowerCase() === %s and document.readyState !== 'loading'"
+                        % json.dumps(want)):
+                break
+        except Exception:
+            pass
+        time.sleep(0.1)
+    freeze_styles(cdp)
+    diag = {}
+    settled = settle(cdp, diag=diag)
     raw = cdp.eval(PROBE_JS)
     rec = json.loads(raw) if raw else {"noHeader": True, "iw": width}
     rec["page"] = page_label
     rec["width"] = width
     rec["panelOpened"] = False
+    rec["settled"] = settled
+    rec["settle_diag"] = diag
     if not rec.get("noHeader"):
-        if cdp.eval("(() => { const t = document.querySelector('.nav-toggle'); if (!t) return false; const b = t.getBoundingClientRect(); if (!(b.width > 0 && b.height > 0)) return false; t.click(); return true; })()"):
-            time.sleep(0.5)
+        wait_nav(cdp)
+        if cdp.eval(TOGGLE_VISIBLE_JS):
+            cdp.eval(OPEN_PANEL_JS)
+            rec["settled"] = settle(cdp) and rec["settled"]
             rec2 = json.loads(cdp.eval(PROBE_JS))
             rec2["panelOpened"] = True
             rec["panelOpened"] = True
@@ -233,8 +416,11 @@ def render_page(cdp, html_path, width, out_dir, page_label):
     data = (m.get("result") or {}).get("data")
     if data:
         open(shot, "wb").write(base64.b64decode(data))
-    rec["screenshot"] = shot
+    rec["screenshot"] = os.path.basename(shot)  # relative: report.json stays byte-stable across --out dirs
     rec["problems"] = verdict(rec)
+    if not rec.get("settled"):
+        rec["problems"].append("layout did not settle within the timeout; verdict is not repeatable %s"
+                               % json.dumps(rec.get("settle_diag") or {}, sort_keys=True))
     return rec
 
 
@@ -256,6 +442,7 @@ def run(site, pages, widths, out_dir, label, chrome):
     try:
         cdp = CDP.connect(port)
         cdp.send("Page.enable")
+        cdp.send("Page.addScriptToEvaluateOnNewDocument", {"source": DCL_FLAG_JS})
         cdp.send("Network.enable")
         cdp.send("Network.setBlockedURLs", {"urls": ["http://*", "https://*"]})
         for page in pages:
@@ -270,9 +457,9 @@ def run(site, pages, widths, out_dir, label, chrome):
                 report["pages"].append(rec)
                 state = "FAIL" if rec["problems"] else "PASS"
                 failed = failed or bool(rec["problems"])
-                print("%s %s @%d headerH=%s anchors=%d panelOpened=%s scrollWidth=%s innerWidth=%s shot=%s" % (
+                print("%s %s @%d headerH=%s anchors=%d panelOpened=%s settled=%s scrollWidth=%s innerWidth=%s shot=%s" % (
                     state, page, w, rec.get("headerH"), len(rec.get("anchors", [])), rec.get("panelOpened"),
-                    rec.get("scrollWidth"), rec.get("iw"), rec.get("screenshot")))
+                    rec.get("settled"), rec.get("scrollWidth"), rec.get("iw"), rec.get("screenshot")))
                 for p in rec["problems"]:
                     print("     - " + p)
     finally:
