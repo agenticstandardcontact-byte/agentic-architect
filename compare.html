@@ -42,11 +42,11 @@
   </div>
 </header>
 
-<main>
+<main data-theme="light">
 
   <section class="section">
     <div class="container">
-      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> Cursor rules vs Roslyn analyzers for .NET guardrails</nav>
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> Cursor rules vs Roslyn analyzers for .NET guardrails</nav>
       <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Cursor rules vs Roslyn analyzers for .NET guardrails</h1>
       <div class="copy-block">
         <p style="max-width:70ch;color:var(--text-dim);font-size:1.08rem;line-height:1.75;">A Cursor rule is an instruction to the model. A Roslyn analyzer is a compiler diagnostic that fails <code>dotnet build</code>. If the goal is "an agent cannot ship this mistake", only the second one is an enforcement gate; the first is advice, and advice is worth having only when something else stops the case where it is ignored.</p>

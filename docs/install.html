@@ -55,11 +55,11 @@
   </div>
 </header>
 
-<main>
+<main data-theme="light">
 
   <section class="section">
     <div class="container">
-      <nav class="trust-breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">
+      <nav class="trust-breadcrumb" aria-label="Breadcrumb">
         <a href="https://agentic-architect.dev/">Home</a> <span>/</span> <a href="../guardrails.html">Guardrail suite</a> <span>/</span> Install and verify
       </nav>
       <span class="kicker">Install &amp; verify</span>
@@ -77,7 +77,7 @@
         </tbody>
       </table>
       </div>
-      <p class="doc-note" style="margin-top:12px;">No GUARD id comes from the free package. Only GUARD-0001 and GUARD-0002 ship in the Full package; the wider GUARD catalogue documented in the dotnet-guardrails repository does not ship in the package.</p>
+      <p class="doc-note aa-note" style="margin-top:12px;">No GUARD id comes from the free package. Only GUARD-0001 and GUARD-0002 ship in the Full package; the wider GUARD catalogue documented in the dotnet-guardrails repository does not ship in the package.</p>
 
       <h2 id="free-install" style="margin-top:36px;">1. Install the free package</h2>
       <pre class="doc-code"><code>dotnet add package AgenticArchitect.Guardrails</code></pre>
@@ -95,7 +95,7 @@
         </tbody>
       </table>
       </div>
-      <p class="doc-note" style="margin-top:12px;">GUARD-0002 decides what counts as a deterministic layer from the assembly name; the <code>guardrails_ambient_layers</code> setting changes it.</p>
+      <p class="doc-note aa-note" style="margin-top:12px;">GUARD-0002 decides what counts as a deterministic layer from the assembly name; the <code>guardrails_ambient_layers</code> setting changes it.</p>
 
       <h2 id="red-green" style="margin-top:36px;">3. See a rule fire, then pass</h2>
       <p style="max-width:70ch;color:var(--text-dim);">Here is GUARD-0002 on a small domain class. The build stops on the rule before any test runs.</p>
