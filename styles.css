@@ -84,6 +84,11 @@ html{--surface:var(--paper);--surface-alt:var(--paper-2);--surface-band:var(--pa
 [data-theme="dark"]{--surface:var(--char-900);--surface-alt:var(--char-950);--surface-band:var(--char-700);--card:var(--char-800);--border:var(--char-600);--border-strong:var(--steel-500);--fg:#ffffff;--fg-2:var(--steel-100);--fg-muted:var(--steel-300);--link:var(--cobalt-300);--kicker:var(--cobalt-300);--focus:#ffffff;--cta-edge:var(--cobalt-300);--ghost-bg:rgba(255,255,255,.10);--ghost-bd:var(--steel-500);--ghost-fg:#ffffff;--ghost-bg-h:rgba(255,255,255,.18);--ghost-bd-h:var(--steel-300);--ghost-fg-h:#ffffff;--chip-bg:rgba(255,255,255,.08);--th-bg:var(--char-800);--row-alt:var(--char-800);--row-hover:var(--char-650);--code-inline-fg:#ffffff;--code-inline-bg:rgba(255,255,255,.08);--note-bg:var(--char-800);--note-rule:var(--amber-400);--input-bg:var(--char-950);--input-bd:var(--steel-500);--input-fg:#ffffff;--placeholder:var(--steel-300);--good:var(--mint-300);--bad:var(--red-300);--warn:var(--amber-400);color:var(--fg-2);background:var(--surface)}
 [data-theme="light"]{--surface:var(--paper);--surface-alt:var(--paper-2);--surface-band:var(--paper-2);--card:var(--paper);--border:var(--line);--border-strong:var(--line-strong);--fg:var(--ink);--fg-2:var(--ink-2);--fg-muted:var(--ink-muted);--link:var(--cobalt-600);--kicker:var(--cobalt-600);--focus:var(--cobalt-600);--cta-edge:transparent;--ghost-bg:var(--paper);--ghost-bd:var(--ink);--ghost-fg:var(--ink);--ghost-bg-h:var(--ink);--ghost-bd-h:var(--ink);--ghost-fg-h:#ffffff;--chip-bg:var(--paper-3);--th-bg:var(--paper-2);--row-alt:var(--paper-2);--row-hover:var(--cobalt-50);--code-inline-fg:var(--cobalt-800);--code-inline-bg:var(--cobalt-50);--note-bg:var(--amber-50);--note-rule:var(--amber-700);--input-bg:var(--paper);--input-bd:var(--line-strong);--input-fg:var(--ink);--placeholder:var(--ink-muted);--good:var(--green-700);--bad:var(--red-700);--warn:var(--amber-700);color:var(--fg-2);background:var(--surface)}
 [data-theme="light"]{--bg:#ffffff;--bg-2:#f5f7fa;--bg-3:#ebeef3;--bg-muted:#ebeef3;--panel:#ffffff;--panel-2:#f5f7fa;--line:#d7dce4;--line-strong:#7b8595;--text:#12161c;--text-dim:#3a4350;--text-muted:#5a6473;--brand:#3566ee;--brand-2:#2a55d4;--brand-soft:#edf2fe;--accent:#2a55d4;--accent-soft:#edf2fe;--good:#17734f;--bad:#b3261e;--warn:#875907;--shadow-2:0 8px 24px rgba(18,22,28,.14)}
+/* QA #349: a legacy .section-dark band inside a light page stays dark (DESIGN.md 2.3 --char-700 band), so its dark text keeps its contrast. */
+[data-theme="light"] .section-dark{--bg-2:var(--char-700);--line:var(--char-600)}
+/* QA #349: hardcoded dark panels keep their light text in a light page: the code sample box and the email capture box. */
+[data-theme="light"] .post-cta-sample .post-sample-mdc{background:var(--code-bg);border-color:var(--code-line)}
+[data-theme="light"] .ml-capture{--text:var(--dark-text);--text-dim:var(--dark-text-dim);--text-muted:var(--dark-text-muted);--accent:var(--cobalt-300);--link:var(--cobalt-300);--line:var(--char-600)}
 
 
 input[type="checkbox"] { accent-color: #3566ee; }
@@ -2814,6 +2819,7 @@ html{overflow-x:clip}
 .btn-sm{height:36px;padding:0 16px;font-size:13px;line-height:18px;border-radius:999px}
 .btn-lg,.btn-xl{height:60px;padding:0 36px;font-size:16px;line-height:22px;min-width:240px;border-radius:999px}
 .btn-primary,.btn-accent{background:var(--cobalt-500);color:#fff;border-color:transparent;box-shadow:none}
+a.btn.btn-primary,.btn.btn-accent,.post a.btn.btn-primary,.post a.btn.btn-accent{color:#fff}
 .btn-primary:hover,.btn-accent:hover{background:var(--cobalt-600);border-color:var(--cta-edge,transparent);box-shadow:var(--shadow-2);transform:none}
 .btn-primary:active,.btn-accent:active{background:var(--cobalt-700);border-color:var(--cta-edge,transparent);box-shadow:none;transform:none}
 .btn[disabled],.btn-primary[disabled],.btn-accent[disabled]{opacity:.5;pointer-events:none}
@@ -2849,6 +2855,8 @@ html{overflow-x:clip}
 .post-table-wrap td,.hw-table-wrap td,[data-theme] table:not(.guard-table) td{padding:12px 16px;vertical-align:top;color:var(--fg-2);border-bottom:1px solid var(--border)}
 .post-table-wrap tr:last-child td,.hw-table-wrap tr:last-child td,[data-theme] table:not(.guard-table) tr:last-child td{border-bottom:0}
 .post-table-wrap td:first-child,.hw-table-wrap td:first-child,[data-theme] table:not(.guard-table) td:first-child{color:var(--fg);font-weight:600}
+/* QA #349: code panels keep the dark panel and its light code text in both scopes (blog.css .post code would take the light --accent). */
+.post pre,.post pre code{color:var(--code-text)}
 :not(pre)>code{font-size:.9em;color:var(--code-inline-fg);background:var(--code-inline-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
 .post-table-wrap code,.hw-table-wrap code,[data-theme] table:not(.guard-table) code{white-space:nowrap;overflow-wrap:normal}
 pre{margin:16px 0;padding:16px 20px;border-radius:8px;background:var(--code-bg);color:var(--code-text);font-size:14px;line-height:24px;overflow-x:auto;box-shadow:0 0 0 1px var(--code-line)}
