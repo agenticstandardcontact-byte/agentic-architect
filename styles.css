@@ -88,7 +88,7 @@ html{--surface:var(--paper);--surface-alt:var(--paper-2);--surface-band:var(--pa
 [data-theme="light"] .section-dark{--bg-2:var(--char-700);--line:var(--char-600)}
 /* QA #349: hardcoded dark panels keep their light text in a light page: the code sample box and the email capture box. */
 [data-theme="light"] .post-cta-sample .post-sample-mdc{background:var(--code-bg);border-color:var(--code-line)}
-[data-theme="light"] .ml-capture{--text:var(--dark-text);--text-dim:var(--dark-text-dim);--text-muted:var(--dark-text-muted);--accent:var(--cobalt-300);--link:var(--cobalt-300);--line:var(--char-600)}
+[data-theme="light"] .ml-capture{--text:var(--ink);--text-dim:var(--ink-2);--text-muted:var(--ink-muted);--accent:var(--cobalt-600);--link:var(--cobalt-600);--line:var(--line)}
 
 
 input[type="checkbox"] { accent-color: #3566ee; }
