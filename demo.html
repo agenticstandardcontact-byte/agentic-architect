@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://agentic-architect.dev/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="https://agentic-architect.dev/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: the guardrail fails the build — Agentic Architect</title>
+  <meta name="description" content="A simulated dotnet build replay: the GUARD-0001 service-locator and GUARD-0002 ambient clock errors from AgenticArchitect.Guardrails.Full 1.0.1, the one-line fix, and a clean build. Simulated, not a recording of a real run.">
+  <link rel="canonical" href="https://agentic-architect.dev/demo.html">
+  <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-term { background: #0d1117; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d6dde6; margin: 18px 0 10px; }
+    .demo-line { display: block; }
+    .demo-term.is-stepping .demo-line { display: none; }
+    .demo-term.is-stepping .demo-line.is-shown { display: block; }
+    .demo-cmd { color: #9fd6a8; }
+    .demo-dim { color: #8b98a8; }
+    .demo-err { color: #ff8b8b; }
+    .demo-fix { color: #8fc7ff; }
+    .demo-ok { color: #9fd6a8; }
+    .demo-controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 16px 0 6px; }
+    .demo-progress { font-size: 0.86rem; color: var(--text-muted, #9aa7b4); }
+    .demo-note { font-size: 0.86rem; color: var(--text-muted, #9aa7b4); }
+    .demo-price { border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 24px; background: var(--bg-3, #14181d); max-width: 520px; margin-top: 28px; }
+    .demo-price p { color: var(--text-dim, #b9c2cc); font-size: 0.95rem; line-height: 1.7; }
+    .demo-posts { margin: 12px 0 0; padding-left: 18px; color: var(--text-dim, #b9c2cc); font-size: 0.95rem; line-height: 1.8; }
+    @media (max-width: 520px) { .demo-term { font-size: 0.72rem; padding: 14px 14px; } }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner" data-site-nav>
+    <a href="https://agentic-architect.dev/" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name brand-full">agentic-architect</span><span class="brand-name brand-short">aa</span><span class="brand-bracket">]</span></span></a>
+    <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
+      <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+      <a href="blog/">Blog</a>
+      <a href="hardware/">Hardware</a>
+      <a href="learn/">Quick Fixes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <div class="container">
+      <h1>See the guardrail fail the build</h1>
+      <p>A simulated replay of <code>dotnet build</code> on a sample solution with the Full package installed. The Full package, <code>AgenticArchitect.Guardrails.Full</code> 1.0.1, contains two Roslyn analyzers: <b>GUARD-0001</b> (service locator) and <b>GUARD-0002</b> (ambient clock and randomness). Each error line below is the measured compiler output from the shipped package. The surrounding build lines are a simulated transcript, not a recording of a real run.</p>
+
+      <div class="demo-controls">
+        <button type="button" id="demoReplay" class="btn btn-accent">Replay</button>
+        <span class="demo-progress" id="demoProgress" role="status" aria-live="polite">29 lines. Press Replay to step through the output.</span>
+      </div>
+
+      <pre class="demo-term" id="demoTerm" tabindex="0" aria-label="Simulated build output"><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Determining projects to restore...</span><span class="demo-line demo-dim">  All projects are up-to-date for restore.</span><span class="demo-line demo-dim">  Contoso.Domain -&gt; Contoso.Domain.dll</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span><span class="demo-line demo-err">OrdersController.cs(26,23): error GUARD0001: GUARD-0001 service locator: 'Contoso.Application.Features.PlaceOrder.PlaceOrderHandler' is resolved from the container inside 'OrdersController'. Inject it as a constructor parameter so the dependency is visible in the type. Only the composition root (Program/Startup/CompositionRoot) may resolve services. Fix: add the service to the constructor and let DI supply it. See docs/rules/GUARD-0001.md.</span><span class="demo-line demo-err">Build FAILED.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    1 Error(s)</span><span class="demo-line demo-dim">Time Elapsed 00:00:01.84</span><span class="demo-line demo-fix">  Fix: add the service to the constructor and let DI supply it.</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Api -&gt; Contoso.Api.dll</span><span class="demo-line demo-ok">Build succeeded.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    0 Error(s)</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-err">Order.cs(18,40): error GUARD0002: GUARD-0002 ambient clock/randomness: 'DateTime.UtcNow' in 'Order' makes behaviour time- or machine-dependent. Inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge. Domain and Application code must be deterministic. See docs/rules/GUARD-0002.md.</span><span class="demo-line demo-err">Build FAILED.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    1 Error(s)</span><span class="demo-line demo-fix">  Fix: inject a clock (IClock/TimeProvider) or a Guid factory, or pass the value in from the edge.</span><span class="demo-line demo-cmd">$ dotnet build Contoso.sln</span><span class="demo-line demo-dim">  Contoso.Application -&gt; Contoso.Application.dll</span><span class="demo-line demo-ok">Build succeeded.</span><span class="demo-line demo-dim">    0 Warning(s)</span><span class="demo-line demo-dim">    0 Error(s)</span></pre>
+      <p class="demo-note">With JavaScript off or <code>prefers-reduced-motion</code> set, the full output is shown as plain text above.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>What you just saw</h2>
+      <p><b>GUARD-0001, service locator.</b> A controller resolves a handler from the container instead of taking it in its constructor. <code>dotnet build</code> fails with <code>error GUARD0001</code>. The one-line fix: add the service to the constructor and let DI supply it. The next build is clean.</p>
+      <p><b>GUARD-0002, ambient clock and randomness.</b> Domain and Application code reads <code>DateTime.UtcNow</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> directly. <code>dotnet build</code> fails with <code>error GUARD0002</code>. The one-line fix: inject a clock (<code>IClock</code> or <code>TimeProvider</code>) or a GUID factory, or pass the value in from the edge. The next build is clean.</p>
+      <p>Both rules run at error by default. Diagnostics only, no code fixes, and no licence key: nothing here phones home, expires or needs a key.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Install and buy</h2>
+      <p>Free package: <code>dotnet add package AgenticArchitect.Guardrails</code> &mdash; the four pinned Microsoft async analyzers as a package. The Full package adds the two GUARD analyzers above.</p>
+      <ul class="demo-posts">
+        <li><a href="docs/install.html">Install the Full package</a></li>
+        <li><a href="rules/index.html">Guardrail rule reference</a></li>
+        <li><a href="guardrails.html">The .NET Guardrail Suite</a></li>
+      </ul>
+      <div class="demo-price" id="pricing">
+        <h3>AgenticArchitect.Guardrails.Full 1.0.1</h3>
+        <p>&pound;39 one-time for one developer. 30-day refund. No licence key, no seat server.</p>
+        <a class="btn btn-accent btn-lg" style="display:block;text-align:center;margin-top:18px;" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>
+      <p>Guardrails for AI coding agents in C#/.NET environments.</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="https://agentic-architect.dev/#kit">What's Inside</a>
+        <a href="guardrails.html#pricing">Guardrail suite</a>
+        <a href="https://agentic-architect.dev/#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="mailto:agenticstandardcontact@gmail.com">Email Support</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Prices &amp; Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+      <div>
+        <h4>Start free</h4>
+        <a href="guardrails.html#free-starter">Get the free starter</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect &middot; Free starter, MIT</span>
+    <span>One-time prices &middot; 30-day refund</span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+<script>
+(function () {
+  var term = document.getElementById('demoTerm');
+  var btn = document.getElementById('demoReplay');
+  var prog = document.getElementById('demoProgress');
+  if (!term || !btn) return;
+  var lines = Array.prototype.slice.call(term.querySelectorAll('.demo-line'));
+  var total = lines.length;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+
+  function showAll() {
+    if (timer) { clearInterval(timer); timer = null; }
+    term.classList.remove('is-stepping');
+    lines.forEach(function (l) { l.classList.add('is-shown'); });
+    prog.textContent = 'Full output shown (' + total + ' lines).';
+  }
+
+  function replay() {
+    if (reduce) { showAll(); return; }
+    if (timer) clearInterval(timer);
+    lines.forEach(function (l) { l.classList.remove('is-shown'); });
+    term.classList.add('is-stepping');
+    var i = 0;
+    prog.textContent = 'Line 0 of ' + total;
+    timer = setInterval(function () {
+      if (i >= total) { clearInterval(timer); timer = null; term.classList.remove('is-stepping'); prog.textContent = 'Replay finished (' + total + ' lines).'; return; }
+      lines[i].classList.add('is-shown');
+      i++;
+      prog.textContent = 'Line ' + i + ' of ' + total;
+    }, 220);
+  }
+
+  btn.addEventListener('click', replay);
+})();
+</script>
+</body>
+</html>
