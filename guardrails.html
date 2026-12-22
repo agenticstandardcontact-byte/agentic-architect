@@ -58,7 +58,7 @@
   </div>
 </header>
 
-<main data-theme="dark">
+<main data-theme="dark" class="guardrails-page">
 
   <section class="section">
     <div class="container">
@@ -66,7 +66,7 @@
         <a href="https://agentic-architect.dev/">Home</a> <span>/</span> Guardrail suite
       </nav>
       <span class="kicker">.NET guardrail suite</span>
-      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Prompting asks. The compiler enforces.</h1>
+      <h1>Prompting asks. The compiler enforces.</h1>
       <p class="lede" style="max-width:70ch;">A Roslyn analyzer for C#/.NET that makes <code>dotnet build</code> fail when an AI agent breaks an architectural rule, and prints the failure as a GUARD id the agent can read and fix itself.</p>
       <p style="max-width:70ch;color:var(--text-dim);">Every AI coding tool now ships project rules and memories for free. What none of them ships is enforcement: a red build the agent cannot argue with, and a diagnostic written for the agent rather than the human.</p>
       <p style="max-width:70ch;color:var(--text-dim);">The value is not another rules file. It is two build-time rules in one package: <code>GUARD-0001</code> fails the build on a service locator outside the composition root, <code>GUARD-0002</code> fails it on <code>DateTime.Now</code>, <code>new Random()</code> or <code>Guid.NewGuid()</code> in Domain or Application, and each failure carries a stable GUARD id an agent can read and fix.</p>

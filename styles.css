@@ -2945,9 +2945,6 @@ header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
 .aa-t2 .trust-header h1{font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin: 0 0 0.5rem;}
 .aa-t2 .trust-meta{color: var(--text-dim); font-size: 0.875rem;}
 .aa-t2 .trust-lede{font-size: 1.1rem; line-height: 1.7; color: var(--text); margin-bottom: 2rem;}
-.aa-t2 h2{font-size: 1.25rem; font-weight: 700; color: var(--text); margin: 2.5rem 0 0.85rem;}
-.aa-t2 h3{font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 1.75rem 0 0.6rem;}
-.aa-t2 p{margin-bottom: 1rem; line-height: 1.7;}
 .aa-t2 a{color: var(--accent);}
 .aa-t2 a.btn-accent,.aa-t2 a.btn-accent-stack,.aa-t2 a.btn-stack{color: #fff;}
 .aa-t2 a:hover{text-decoration: underline;}
@@ -2984,5 +2981,11 @@ header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
 .stack-page .back-link{color:var(--link)}
 .stack-page .stack-signup.ml-capture{--text:var(--fg);--text-dim:var(--fg-2);--text-muted:var(--fg-muted);--accent:var(--link);--link:var(--link);--line:var(--border);--code-bg:var(--surface-alt)}
 .stack-page .stack-signup__headline,.stack-page .stack-signup__eyebrow,.stack-page .stack-signup .ml-capture__eyebrow,.stack-page .stack-signup .ml-capture__sub,.stack-page .stack-signup .ml-capture__headline{color:var(--fg)}
-.stack-page .stack-signup .ml-capture__download-link{color:var(--link)}
+.stack-page .stack-signup .ml-capture__download, .stack-page .stack-signup .ml-capture__download a, .stack-page .stack-signup .ml-capture__download-link{color:var(--cobalt-600)}
 .stack-page .stack-signup__disclaimer{color:var(--fg-muted)}
+
+/* #352 QA fix (QA on e1e1320): T2 column capped at 760px when the aside is hidden; guardrails dark T2 hero H1 48/58 and section H2 32/40 700 per DESIGN.md 2.2 / 6.2. */
+.t2-grid>.aa-t2{max-width:760px}
+.guardrails-page h1{font-size:48px;line-height:58px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
+.guardrails-page h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
+@media (max-width:720px){.guardrails-page h2{font-size:26px;line-height:34px}}
