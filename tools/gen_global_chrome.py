@@ -83,13 +83,13 @@ def footer_html(p):
                      ('#faq', 'FAQ'), ('compare.html', 'Cursor rules vs analyzers'), ('trust.html', 'Trust and provenance'),
                      ('hardware/', 'Hardware'), ('learn/', 'Quick Fixes'), ('#resources', 'Guides')]),
         ('Support', [('mailto:agenticstandardcontact@gmail.com', 'Email Support')]),
-        ('Legal', [('privacy-policy.html', 'Privacy Policy'), ('terms-of-service.html', 'Terms of Service'),
+        ('Legal', [('privacy-policy.html', 'Privacy Policy'), ('#', 'Cookie settings'), ('terms-of-service.html', 'Terms of Service'),
                    ('affiliate-disclosure.html', 'Affiliate Disclosure')]),
         ('Install', [('#free-kit-signup', 'Free package'), ('docs/install.html', 'Install &amp; verify')]),
     ]
     cs = []
     for name, links in cols:
-        cs.append('<div><h4>%s</h4>%s</div>' % (name, ''.join('<a href="%s">%s</a>' % (h, t) for h, t in links)))
+        cs.append('<div><h4>%s</h4>%s</div>' % (name, ''.join('<a href="%s"%s>%s</a>' % (h, ' data-cookie-settings' if h == '#' else '', t) for h, t in links)))
     return ('<footer class="footer" data-aa-global>\n'
             '  <div class="container aa-foot-brand">%s<p>Build-time guardrails for AI-written C#/.NET.</p></div>\n'
             '  <div class="container foot-cols">%s</div>\n'
