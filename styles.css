@@ -2894,3 +2894,23 @@ pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-siz
   .hero-copy-center .hero-title { font-size: 17px; line-height: 26px; }
   .hero-cta-row-center { gap: 12px; }
 }
+/* #351 (DESIGN.md 6.3): T3 docs layout - side nav, article, On this page; sub-nav strip under the header at <=1023px. */
+.aa-subnav{display:none;border-bottom:1px solid var(--border);background:var(--surface)}
+.aa-subnav__in{display:flex;gap:20px;overflow-x:auto;padding-block:10px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+.aa-subnav a{color:var(--fg-2);text-decoration:none}
+.aa-subnav a[aria-current]{color:var(--kicker);font-weight:700}
+.aa-docgrid{display:grid;grid-template-columns:240px minmax(0,760px) 200px;justify-content:space-between;gap:32px;padding-block:32px 64px}
+.aa-docside{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.aa-side__title{font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--link);margin:0 0 8px}
+.aa-docside a.aa-side__link{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--fg-2);padding:8px 12px;border-left:2px solid var(--border);text-decoration:none}
+.aa-docside a.aa-side__link:hover{color:var(--kicker);border-left-color:var(--border-strong)}
+.aa-docside a.aa-side__link[aria-current]{color:var(--fg);font-weight:700;background:var(--surface-alt);border-left-color:var(--kicker)}
+.aa-doctoc{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.aa-toc__title{font-size:14px;line-height:20px;font-weight:700;color:var(--fg);margin:0 0 8px}
+.aa-doctoc a{display:block;font-size:13px;line-height:18px;color:var(--fg-muted);padding:6px 0;text-decoration:none}
+.aa-doctoc a:hover{color:var(--link)}
+.aa-docgrid h1{font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--fg)}
+.aa-docgrid .aa-prose > p{max-width:70ch}
+.aa-docgrid .aa-prose > h2{margin-top:36px}
+@media (max-width:1199px){.aa-docgrid{grid-template-columns:240px minmax(0,1fr)}.aa-doctoc{display:none}}
+@media (max-width:1023px){.aa-subnav{display:block}.aa-docgrid{grid-template-columns:minmax(0,1fr);padding-top:24px}.aa-docside{display:none}}
