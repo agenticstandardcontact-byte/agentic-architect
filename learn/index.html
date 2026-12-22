@@ -22,9 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../blog/blog.css" />
   <script src="../uet-head.js"></script>
@@ -112,14 +109,14 @@
 </header>
 
   <main data-theme="light">
-    <section class="blog-hero">
+    <section class="t4-hero" data-theme="dark">
       <div class="container">
         <span class="kicker">Quick fixes for working engineers</span>
         <h1>Cursor + .NET — direct answers</h1>
         <p class="lede">Short, scannable pages that answer the specific Cursor problems senior C#/.NET engineers actually hit. Each page links to the long-form essay for the full reasoning.</p>
 
         <p>The product: <code>AgenticArchitect.Guardrails.Full</code> &mdash; two build-time guardrails for AI-written C#, &pound;39 one-time for one developer, 30-day refund, no licence key.</p>
-        <p><a class="btn btn-accent btn-sm" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
+        <p><a class="btn btn-primary" href="https://payhip.com/b/iBgnh">Buy the Full package &mdash; &pound;39 &rarr;</a></p>
 
         <p>If you want to check the arithmetic rather than take it, the reproducible version is public: <a href="../blog/data/context-tax/">the context-tax benchmark</a> ships the frozen task list, the 29-column session schema and the harness.</p>
       </div>
@@ -127,7 +124,7 @@
 
     <section class="section">
       <div class="container">
-        <ul class="post-list">
+        <ul class="post-list t4-cards">
           <li class="post-card">
             <a href="cursor-rules-dotnet.html" class="post-link">
               <div class="post-meta">
@@ -209,7 +206,7 @@
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-dark t4-closing" data-theme="dark">
       <div class="container container-center">
         <h2>Looking for the long-form?</h2>
         <p>The <a href="../blog/">Agentic Architect blog</a> has the full essays plus a daily senior rule for Cursor + .NET, published every weekday.</p>

@@ -2996,3 +2996,59 @@ header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
 .guardrails-page h1{font-size:48px;line-height:58px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
 .guardrails-page h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
 @media (max-width:720px){.guardrails-page h2{font-size:26px;line-height:34px}}
+
+/* #353 (DESIGN.md 6.4): A7 T4 list pages - dark hero band, 760px prose, essay link list, post-card grid, light FAQ, dark CTA. Tokens only. */
+main .t4-hero{padding:48px 0;text-align:left;background:var(--surface)}
+main .t4-hero .kicker{display:block;font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--kicker);margin-bottom:12px}
+main .t4-hero h1{font-size:36px;line-height:44px;font-weight:800;letter-spacing:-.01em;color:var(--fg);margin:0 0 16px}
+main .t4-hero .lede{font-size:18px;line-height:28px;color:var(--fg-2);max-width:640px;margin:0 0 24px}
+main .t4-hero .btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:15px;line-height:20px;font-weight:700;text-decoration:none;border:2px solid transparent;margin:0 12px 12px 0}
+main .t4-hero .btn-primary{background:var(--cobalt-500);color:#fff}
+main .t4-hero .btn-primary:hover{background:var(--cobalt-600)}
+main .t4-hero .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+main .t4-hero .btn-ghost:hover{background:#fff;color:var(--cobalt-700)}
+main .t4-hero p{font-size:16px;line-height:28px;color:var(--fg-2);margin:0 0 12px}
+main .t4-hero a:not(.btn){color:var(--link);text-decoration:underline}
+main .t4-hero code{background:var(--code-inline-bg);color:var(--code-inline-fg)}
+.grad{background:none;-webkit-text-fill-color:currentColor;color:inherit}
+main .t4-essays h2{font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.01em;color:var(--fg);margin:0 0 16px}
+main .t4-linklist{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+main .t4-linklist li{break-inside:avoid;border-bottom:1px solid var(--border)}
+main .t4-linklist a{display:flex;gap:10px;padding:12px 0;font-size:15px;line-height:24px;font-weight:600;color:var(--fg);text-decoration:none}
+main .t4-linklist a::before{content:"\203A";flex:none;color:var(--kicker);font-weight:800}
+main .t4-linklist a:hover{color:var(--link)}
+main .t4-alt{background:var(--surface-alt)}
+main .t4-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+main .t4-cards>li,main .t4-cards>article{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:20px;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cobalt-500);border-radius:12px;text-align:left}
+main .t4-cards h2,main .t4-cards h3{font-size:18px;line-height:26px;font-weight:800;color:var(--fg);margin:12px 0 0}
+main .t4-cards p{font-size:15px;line-height:24px;color:var(--fg-2);margin:8px 0 0}
+main .t4-cards .post-meta,main .t4-cards .card-meta{font-size:12px;line-height:16px;color:var(--fg-muted)}
+main .t4-cards .post-link{cursor:default}
+main .t4-cards .btn{margin-top:auto;align-self:flex-start}
+main .t4-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+main .blog-cta{background:var(--surface-band);border-radius:16px;padding:40px 32px;margin-top:40px;text-align:center}
+main .blog-cta h3{font-size:26px;line-height:34px;font-weight:700;color:var(--fg);margin:0 0 12px}
+main .blog-cta p{font-size:15px;line-height:24px;color:var(--fg-2);margin:0 auto 20px;max-width:640px}
+main .blog-cta code{background:var(--code-inline-bg);color:var(--code-inline-fg)}
+main .blog-cta a:not(.btn){color:var(--link);text-decoration:underline}
+main .blog-cta .btn-ghost{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+main .t4-closing{background:var(--surface-band)}
+main .t4-closing h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:0 0 16px}
+main .t4-closing p,main .t4-closing li{font-size:16px;line-height:28px;color:var(--fg-2)}
+main .t4-closing a:not(.btn){color:var(--link);text-decoration:underline}
+main .t4-closing code{background:var(--code-inline-bg);color:var(--code-inline-fg)}
+main .t4-prose .container{max-width:760px}
+main .t4-prose h2.section-title{font-size:28px;line-height:36px;font-weight:800;color:var(--fg)}
+main .t4-prose h3{font-size:20px;line-height:28px;font-weight:700;color:var(--fg);margin:28px 0 8px}
+main .t4-prose p,main .t4-prose li{font-size:16px;line-height:28px;color:var(--fg-2)}
+main .t4-faq .container{max-width:760px}
+main .t4-faq h2.section-title{font-size:28px;line-height:36px;font-weight:800;color:var(--fg)}
+main .t4-faq h3{font-size:18px;line-height:26px;font-weight:700;color:var(--fg);margin:24px 0 6px}
+main .t4-faq p{font-size:15px;line-height:24px;color:var(--fg-2);margin:0}
+@media (max-width:720px){
+  main .t4-hero{padding:40px 0 32px}
+  main .t4-hero h1{font-size:28px;line-height:36px}
+  main .t4-hero .btn{width:100%;max-width:320px;margin:0 0 12px}
+  main .t4-cards,main .t4-grid2{grid-template-columns:minmax(0,1fr)}
+  main .t4-linklist{columns:1}
+}

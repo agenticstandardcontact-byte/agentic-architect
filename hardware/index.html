@@ -22,9 +22,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://agentic-architect.dev/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="https://agentic-architect.dev/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://agentic-architect.dev/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="hardware.css" />
   <script src="../uet-head.js"></script>
@@ -105,12 +102,12 @@
 </header>
 
   <main data-theme="light">
-    <section class="hw-index-hero">
+    <section class="t4-hero" data-theme="dark">
       <div class="container">
         <span class="kicker">Hardware for local AI</span>
-        <h1>Choosing a mini PC for <span class="grad">local LLMs and .NET</span></h1>
+        <h1>Choosing a mini PC for local LLMs and .NET</h1>
         <p class="lede">A buyer's guide to the two numbers that decide how a small machine runs local models, memory size and memory bandwidth, followed by head-to-head comparisons for Ollama, LM Studio, Docker and C# workloads. No live prices on this site.</p>
-        <p><a class="btn btn-accent btn-sm" href="https://payhip.com/b/iBgnh">AgenticArchitect.Guardrails.Full &mdash; &pound;39 &rarr;</a></p>
+        <p><a class="btn btn-primary" href="https://payhip.com/b/iBgnh">AgenticArchitect.Guardrails.Full &mdash; &pound;39 &rarr;</a></p>
       </div>
     </section>
 
@@ -118,7 +115,7 @@
       <div class="container">
         <h2 class="section-title">Head-to-Head Comparisons</h2>
 
-        <div class="hw-index-grid">
+        <div class="hw-index-grid t4-cards t4-grid2">
 
           <!-- Comparison 1: HX99G vs Mac Mini M4 Pro -->
           <article class="hw-index-card">
@@ -168,8 +165,8 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container" style="max-width: 52rem;">
+    <section class="section t4-prose">
+      <div class="container">
         <h2 class="section-title">How to choose a mini PC for local LLMs</h2>
         <p>Spec sheets lead with CPU cores and NPU TOPS. For running language models locally, neither is what limits you. Two numbers do: <strong>how much memory the model can use</strong>, which decides what you can load at all, and <strong>how fast that memory is</strong>, which decides how quickly it answers.</p>
 
@@ -234,8 +231,8 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container" style="max-width: 52rem;">
+    <section class="section t4-faq">
+      <div class="container">
         <h2 class="section-title">FAQ</h2>
         <h3>How much RAM do I need to run a local LLM on a mini PC?</h3>
         <p>At 4-bit quantisation a model needs roughly 0.6 GB per billion parameters, plus room for context and the operating system. In practice 16 GB runs 7B&ndash;8B models, 32 GB runs 14B comfortably and 32B tightly, and 64 GB is the floor for 70B-class models.</p>
@@ -248,11 +245,11 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section t4-bloglinks">
       <div class="container">
         <h2 class="section-title">From the blog</h2>
-        <p class="lede" style="max-width: 52rem; margin-bottom: 1.25rem;">Hardware picks sit next to IDE and workflow comparisons. If you are shopping the software side too:</p>
-        <ul class="hw-coming-list">
+        <p class="lede">Hardware picks sit next to IDE and workflow comparisons. If you are shopping the software side too:</p>
+        <ul class="hw-coming-list t4-linklist">
           <li><a href="../blog/08-cursor-vs-copilot-dotnet.html"><strong>Cursor vs GitHub Copilot for C#/.NET</strong></a> — which second subscription pays off on agentic edits.</li>
           <li><a href="../blog/05-cursor-vs-rider-dotnet.html"><strong>Cursor vs JetBrains Rider</strong></a> — debugger vs agent mode, and running Cursor inside Rider.</li>
           <li><a href="../blog/11-cursor-csharp-dotnet-setup.html"><strong>Cursor for C# and .NET</strong></a> — extensions, debugging and Unity setup.</li>
