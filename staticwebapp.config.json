@@ -38,6 +38,21 @@
       "route": "/LICENSE",
       "redirect": "/LICENSE.txt",
       "statusCode": 301
+    },
+    {
+      "route": "/blog/daily-rules.html",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/downloads",
+      "redirect": "/guardrails.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/downloads/index.html",
+      "redirect": "/guardrails.html",
+      "statusCode": 301
     }
   ],
   "mimeTypes": {

@@ -1721,7 +1721,8 @@ p.byline, .post p.byline { font-size: .9rem; color: var(--text-dim); margin: 0 0
 .pricing-card .pricing-sub,
 .pricing-card .price-anchor,
 .pricing-card .pricing-fine,
-.pricing-card .pricing-reminder {
+.pricing-card .pricing-reminder,
+.pricing-card .pricing-buyline {
   max-width: none;
   margin-left: auto;
   margin-right: auto;
