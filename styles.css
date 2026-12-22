@@ -2732,8 +2732,8 @@ header.nav.aa-global{position:sticky;top:0;z-index:1000;display:block;height:61p
 @media (min-width:1024px){header.nav.aa-global{top:-40px;height:111px;--nav-h:70px}}
 .aa-topbar{display:none}
 @media (min-width:1024px){.aa-topbar{display:block;height:40px;background:#0b0e13}}
-.aa-topbar-inner{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 24px;max-width:var(--maxw);margin:0 auto}
-.aa-topbar-group{display:flex;align-items:center;gap:24px}
+.aa-topbar-inner{display:flex;align-items:center;justify-content:center;height:40px;padding:0 24px;max-width:var(--maxw);margin:0 auto}
+.aa-topbar-group{display:flex;align-items:center;gap:28px}
 .aa-topbar a{font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-decoration:none}
 .aa-topbar a:hover,.aa-topbar a[aria-current="page"]{color:#8fb0ff}
 .aa-navbar{height:60px;background:#fff}

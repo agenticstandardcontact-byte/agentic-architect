@@ -45,8 +45,6 @@ PRIM = [('docs/install.html', 'Install', 'install'), ('rules/', 'Rules', 'rules'
 def header_html(p, cur):
     def ac(key):
         return ' aria-current="page"' if key in cur else ''
-    top = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[:2])
-    top_r = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[2:])
     home_h = p or './'
     prim = ''.join('<a href="%s%s"%s>%s</a>' % (p, h, ac(k), t) for h, t, k in PRIM)
     meta = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR)
@@ -55,7 +53,6 @@ def header_html(p, cur):
     return ('<header class="nav aa-global">\n'
             '  <div class="aa-topbar">\n'
             '    <div class="container aa-topbar-inner">\n'
-            '      <div class="aa-topbar-group">%s</div>\n'
             '      <div class="aa-topbar-group">%s</div>\n'
             '    </div>\n'
             '  </div>\n'
@@ -69,7 +66,7 @@ def header_html(p, cur):
             '      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>\n'
             '    </div>\n'
             '  </div>\n'
-            '</header>') % (top, top_r, home_h, BRAND, prim, free, buy, meta, free, buy)
+            '</header>') % (meta, home_h, BRAND, prim, free, buy, meta, free, buy)
 
 def footer_html(p):
     def prod(h, t, **kw):
@@ -152,8 +149,8 @@ header.nav.aa-global{position:sticky;top:0;z-index:1000;display:block;height:61p
 @media (min-width:1024px){header.nav.aa-global{top:-40px;height:111px;--nav-h:70px}}
 .aa-topbar{display:none}
 @media (min-width:1024px){.aa-topbar{display:block;height:40px;background:#0b0e13}}
-.aa-topbar-inner{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 24px;max-width:var(--maxw);margin:0 auto}
-.aa-topbar-group{display:flex;align-items:center;gap:24px}
+.aa-topbar-inner{display:flex;align-items:center;justify-content:center;height:40px;padding:0 24px;max-width:var(--maxw);margin:0 auto}
+.aa-topbar-group{display:flex;align-items:center;gap:28px}
 .aa-topbar a{font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-decoration:none}
 .aa-topbar a:hover,.aa-topbar a[aria-current="page"]{color:#8fb0ff}
 .aa-navbar{height:60px;background:#fff}
