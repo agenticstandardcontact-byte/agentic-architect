@@ -3052,3 +3052,14 @@ main .t4-faq p{font-size:15px;line-height:24px;color:var(--fg-2);margin:0}
   main .t4-cards,main .t4-grid2{grid-template-columns:minmax(0,1fr)}
   main .t4-linklist{columns:1}
 }
+
+/* #355 T7 utility pages (DESIGN.md 6.6): dark scope, centred block, padding 80px 0, H1 36/44 800, primary button. Tokens only. */
+main.t7-util { padding: 80px 0; background: var(--bg); }
+main.t7-util .t7-center { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+main.t7-util .kicker { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--kicker); }
+main.t7-util h1 { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -.01em; color: var(--fg); margin: 0; }
+main.t7-util p { font-size: 16px; line-height: 28px; color: var(--fg-2); margin: 0; max-width: 560px; }
+main.t7-util .t7-note { font-size: 15px; line-height: 24px; }
+main.t7-util .t7-fine { font-size: 14px; line-height: 22px; color: var(--fg-muted); }
+main.t7-util a:not(.btn) { color: var(--link); text-decoration: underline; }
+main.t7-util code { font-family: var(--font-mono); font-size: 14px; color: var(--code-inline-fg); background: var(--code-inline-bg); padding: 2px 5px; border-radius: 4px; }
