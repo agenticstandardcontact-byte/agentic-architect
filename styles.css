@@ -2740,7 +2740,6 @@ header.nav.aa-global{position:sticky;top:0;z-index:1000;display:block;height:61p
 header.nav.aa-global .nav-inner{display:flex;align-items:center;justify-content:flex-start;height:100%;padding:0 24px;gap:0;max-width:var(--maxw);margin:0 auto}
 header.nav.aa-global .brand{margin-right:auto;display:flex;align-items:center;gap:0;text-decoration:none}
 header.nav.aa-global .brand .brand-mono{font-size:18px;line-height:24px;font-weight:500;color:#12161c}
-header.nav.aa-global .brand .brand-mono .brand-name{color:#12161c}
 header.nav.aa-global .brand .brand-bracket{color:#3566ee}
 @media (max-width:720px){header.nav.aa-global .brand .brand-mono{font-size:16px}}
 header.nav.aa-global .nav-links{display:none}
@@ -2759,14 +2758,17 @@ header.nav.aa-global .nav-links > a:hover,header.nav.aa-global .nav-links > a[ar
 .aa-docs-menu a:hover{background:#f5f7fa;color:#2a55d4}
 .aa-docs-menu a[aria-current="page"]{color:#2a55d4;font-weight:700}
 header.nav.aa-global .nav-ctas{margin-left:28px;display:flex;align-items:center}
+header.nav.aa-global .nav-cta-free{height:50px;display:inline-flex;align-items:center;padding:0 18px;font-size:15px;line-height:20px;font-weight:700;border-radius:8px;border:2px solid #d7dce4;color:#12161c;background:#fff;text-decoration:none;margin-right:10px}
+header.nav.aa-global .nav-cta-free:hover{border-color:#12161c;background:#f5f7fa;color:#12161c}
 header.nav.aa-global .nav-cta-buy{height:50px;display:inline-flex;align-items:center;padding:0 20px;font-size:15px;line-height:20px;font-weight:700;border-radius:8px}
 header.nav.aa-global .nav-toggle{display:none}
 .aa-mobile-meta{display:none}
+.aa-mobile-ctas{display:none}
 @media (max-width:1023px){
   header.nav.aa-global .nav-inner{padding:0 16px}
-  header.nav.aa-global .nav-toggle{display:flex;width:44px;height:44px;margin-left:8px;color:#12161c;background:#fff;border:1px solid #7b8595}
+  header.nav.aa-global .nav-toggle{display:flex;width:44px;height:44px;margin-left:8px;color:#12161c;background:#fff;border:1px solid #d7dce4}
   header.nav.aa-global .nav-ctas{margin-left:0}
-  header.nav.aa-global .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;bottom:auto;background:#fff;border-bottom:1px solid #d7dce4;padding:8px 24px 24px;max-height:calc(100vh - 61px);overflow-y:auto;z-index:1000;box-shadow:var(--shadow-1)}
+  header.nav.aa-global .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #d7dce4;padding:8px 24px 24px;max-height:calc(100vh - 61px);overflow-y:auto;z-index:1000;box-shadow:var(--shadow-1)}
   header.nav.aa-global .nav-links.open > a{font-size:16px;line-height:24px;font-weight:600;color:#12161c;padding:12px 0;border-bottom:1px solid #d7dce4;text-decoration:none}
   .aa-docs{position:static}
   .aa-docs-btn{width:100%;justify-content:space-between;padding:12px 0;font-size:16px;line-height:24px;font-weight:600;border-bottom:1px solid #d7dce4}
@@ -2775,13 +2777,16 @@ header.nav.aa-global .nav-toggle{display:none}
   .aa-docs-menu a{font-size:14px;line-height:20px;font-weight:500;padding:8px 0}
   .aa-mobile-meta{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:8px}
   .aa-mobile-meta a{font-size:14px;line-height:20px;font-weight:500;color:#3a4350;padding:10px 0;text-decoration:none}
+  header.nav.aa-global .nav-links.open .aa-mobile-ctas{display:flex;flex-direction:column;gap:12px;padding:16px 0 4px}
+  header.nav.aa-global .nav-links.open .aa-mobile-ctas a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-size:16px;line-height:22px;font-weight:700;text-decoration:none}
+  header.nav.aa-global .aa-mobile-ctas .nav-cta-buy{background:#3566ee;color:#fff}
+  header.nav.aa-global .aa-mobile-ctas .nav-cta-free{background:#fff;color:#12161c;border:2px solid #d7dce4}
 }
 @media (max-width:1023px) and (min-width:721px){header.nav.aa-global .nav-cta-buy{height:40px;padding:0 14px}}
 @media (max-width:720px){header.nav.aa-global .nav-ctas{display:none}}
 footer.footer[data-aa-global]{background:#0b0e13;color:#dbe0e7;border-top:0;padding:48px 0 64px}
 .aa-foot-brand{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 24px 40px}
 .aa-foot-brand .brand-mono{font-size:20px;line-height:28px;font-weight:500;color:#fff}
-.aa-foot-brand .brand-mono .brand-name{color:#fff}
 .aa-foot-brand .brand-bracket{color:#8fb0ff}
 .aa-foot-brand p{font-size:15px;line-height:24px;color:#dbe0e7;margin:0;max-width:none}
 .footer[data-aa-global] .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:0 24px}
@@ -2807,114 +2812,3 @@ footer.footer[data-aa-global]{background:#0b0e13;color:#dbe0e7;border-top:0;padd
 .modal-close:hover{color:#12161c}
 .modal-dismiss{color:#5a6473}
 @media (max-width:720px){.modal-card{padding:24px}}
-@media (max-width:720px){table.guard-table{display:table;width:100%;table-layout:fixed}table.guard-table th,table.guard-table td,table.guard-table .nw{white-space:normal;word-break:break-word}}
-html{overflow-x:clip}
-
-/* =========================================================
-   SHARED COMPONENTS v2 (DESIGN.md section 5, build step 3)
-   ========================================================= */
-/* Button */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 28px;border-radius:999px;border:2px solid transparent;font-size:15px;line-height:20px;font-weight:700;white-space:nowrap;text-align:center;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
-.btn.btn-stack,.btn:has(.btn-sub){height:auto;padding-top:10px;padding-bottom:10px;flex-direction:column}
-.btn-sm{height:36px;padding:0 16px;font-size:13px;line-height:18px;border-radius:999px}
-.btn-lg,.btn-xl{height:60px;padding:0 36px;font-size:16px;line-height:22px;min-width:240px;border-radius:999px}
-.btn-primary,.btn-accent{background:var(--cobalt-500);color:#fff;border-color:transparent;box-shadow:none}
-a.btn.btn-primary,.btn.btn-accent,.post a.btn.btn-primary,.post a.btn.btn-accent{color:#fff}
-.btn-primary:hover,.btn-accent:hover{background:var(--cobalt-600);border-color:var(--cta-edge,transparent);box-shadow:var(--shadow-2);transform:none}
-.btn-primary:active,.btn-accent:active{background:var(--cobalt-700);border-color:var(--cta-edge,transparent);box-shadow:none;transform:none}
-.btn[disabled],.btn-primary[disabled],.btn-accent[disabled]{opacity:.5;pointer-events:none}
-.btn-ghost{background:var(--ghost-bg);border-color:var(--ghost-bd);color:var(--ghost-fg);box-shadow:none}
-.btn-ghost:hover{background:var(--ghost-bg-h);border-color:var(--ghost-bd-h);color:var(--ghost-fg-h)}
-.section-dark .btn-ghost{background:var(--ghost-bg);border-color:var(--ghost-bd);color:var(--ghost-fg)}
-.section-dark .btn-ghost:hover{background:var(--ghost-bg-h);border-color:var(--ghost-bd-h);color:var(--ghost-fg-h)}
-/* Section head */
-.section-head,.section-head.center{max-width:760px;margin:0 auto 40px;text-align:center}
-.section-head p{margin-left:auto;margin-right:auto}
-.kicker{display:block;font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--kicker);margin-bottom:12px}
-.lede{font-size:16px;line-height:26px;color:var(--fg-2);margin-top:12px}
-/* FAQ */
-.faq{max-width:976px;margin-inline:auto;padding:8px 24px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px}
-.faq details{border:0;border-radius:0;background:transparent;margin:0;padding:0}
-.faq details+details{border-top:1px solid var(--border)}
-.faq details[open]{border-color:var(--border)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:16px;line-height:24px;font-weight:600;color:var(--fg);cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:24px;margin:0;text-align:center;font-size:22px;line-height:24px;font-weight:500;color:var(--kicker)}
-.faq details[open] summary::after{content:"\2212"}
-.faq summary:hover{color:var(--kicker)}
-.faq details p{font-size:15px;line-height:24px;color:var(--fg-2);padding:0 40px 16px 0}
-.faq a{color:var(--link)}
-/* Breadcrumb */
-.trust-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;line-height:20px;color:var(--fg-muted);margin-bottom:20px}
-.trust-breadcrumb a{color:var(--link)}
-.trust-breadcrumb a:hover{text-decoration:underline}
-/* Table */
-.post-table-wrap,.hw-table-wrap{margin:16px 0;border:1px solid var(--border);border-radius:8px;overflow-x:auto}
-.post-table-wrap table,.hw-table-wrap table,[data-theme] table:not(.guard-table){width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:24px}
-.post-table-wrap th,.hw-table-wrap th,[data-theme] table:not(.guard-table) th{text-align:left;font-size:14px;line-height:20px;font-weight:700;color:var(--fg);background:var(--th-bg);padding:12px 16px;border-bottom:2px solid var(--border);white-space:nowrap}
-.post-table-wrap td,.hw-table-wrap td,[data-theme] table:not(.guard-table) td{padding:12px 16px;vertical-align:top;color:var(--fg-2);border-bottom:1px solid var(--border)}
-.post-table-wrap tr:last-child td,.hw-table-wrap tr:last-child td,[data-theme] table:not(.guard-table) tr:last-child td{border-bottom:0}
-.post-table-wrap td:first-child,.hw-table-wrap td:first-child,[data-theme] table:not(.guard-table) td:first-child{color:var(--fg);font-weight:600}
-/* QA #349: code panels keep the dark panel and its light code text in both scopes (blog.css .post code would take the light --accent). */
-.post pre,.post pre code{color:var(--code-text)}
-:not(pre)>code{font-size:.9em;color:var(--code-inline-fg);background:var(--code-inline-bg);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
-.post-table-wrap code,.hw-table-wrap code,[data-theme] table:not(.guard-table) code{white-space:nowrap;overflow-wrap:normal}
-pre{margin:16px 0;padding:16px 20px;border-radius:8px;background:var(--code-bg);color:var(--code-text);font-size:14px;line-height:24px;overflow-x:auto;box-shadow:0 0 0 1px var(--code-line)}
-pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-size:inherit;overflow-wrap:normal}
-/* Note */
-.aa-note{margin:16px 0;padding:12px 16px;border-left:4px solid var(--note-rule);background:var(--note-bg);border-radius:0 4px 4px 0;font-size:15px;line-height:24px;color:var(--fg)}
-/* Exit modal: scope-aware tokens (section 4.4 copy/behaviour unchanged) */
-.modal-eyebrow{color:var(--kicker)}
-@media(max-width:720px){
-.section-head,.section-head.center{margin-bottom:24px}
-.faq{padding:4px 16px}
-.faq details p{padding-right:0}
-.btn-lg,.btn-xl{height:60px;padding:0 24px;font-size:16px;min-width:0}
-.post-table-wrap table,.hw-table-wrap table,[data-theme] table:not(.guard-table){font-size:14px;line-height:22px}
-.post-table-wrap th,.hw-table-wrap th,[data-theme] table:not(.guard-table) th,.post-table-wrap td,.hw-table-wrap td,[data-theme] table:not(.guard-table) td{padding:10px 12px}
-}
-
-/* #350 (DESIGN.md 6.1, 9.6): the audience line is the hero eyebrow, then the CTAs, then the value paragraph as four icon points. */
-.hero .hero-copy-center p.hero-audience { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--kicker); max-width: none; margin: 0 0 16px; }
-.hero-points { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1040px; margin: 32px auto 0; padding: 0; text-align: left; }
-.hero-points li { display: flex; gap: 12px; font-size: 15px; line-height: 22px; color: var(--dark-text-dim); }
-.hero-points b { font-weight: 700; color: var(--dark-text); }
-.hero-points .hero-point-icon { flex: none; width: 32px; height: 32px; margin-top: 2px; color: var(--kicker); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 1024px) { .hero-points { grid-template-columns: repeat(2, 1fr); max-width: 720px; gap: 16px 32px; } }
-@media (max-width: 640px) { .hero-points { grid-template-columns: 1fr; gap: 16px; } }
-
-/* #350 QA fix: hero geometry per DESIGN.md 6.1 / mockup.css (.aa-hero): 56/48 padding (40/32 at <=720), h1 48/58 800, title 20/30 max 640, CTA gap 24 (12 at <=720); content-height, not full viewport. */
-.hero { padding: 56px 0 48px; min-height: 0; }
-.hero .hero-brand, .hero-copy-center .hero-brand { font-size: 48px; line-height: 58px; font-weight: 800; letter-spacing: -.01em; }
-.hero-copy-center .hero-title { font-size: 20px; line-height: 30px; max-width: 640px; }
-.hero-cta-row-center { gap: 24px; }
-@media (max-width: 720px) {
-  .hero { padding: 40px 0 32px; }
-  .hero .hero-brand, .hero-copy-center .hero-brand { font-size: 32px; line-height: 40px; }
-  .hero-copy-center .hero-title { font-size: 17px; line-height: 26px; }
-  .hero-cta-row-center { gap: 12px; }
-}
-/* #351 (DESIGN.md 6.3): T3 docs layout - side nav, article, On this page; sub-nav strip under the header at <=1023px. */
-.aa-subnav{display:none;border-bottom:1px solid var(--border);background:var(--surface)}
-.aa-subnav__in{display:flex;gap:20px;overflow-x:auto;padding-block:10px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
-.aa-subnav a{color:var(--fg-2);text-decoration:none}
-.aa-subnav a[aria-current]{color:var(--kicker);font-weight:700}
-.aa-docgrid{display:grid;grid-template-columns:240px minmax(0,760px) 200px;justify-content:space-between;gap:32px;padding-block:32px 64px}
-.aa-docside{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
-.aa-side__title{font-size:13px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--link);margin:0 0 8px}
-.aa-docside a.aa-side__link{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--fg-2);padding:8px 12px;border-left:2px solid var(--border);text-decoration:none}
-.aa-docside a.aa-side__link:hover{color:var(--kicker);border-left-color:var(--border-strong)}
-.aa-docside a.aa-side__link[aria-current]{color:var(--fg);font-weight:700;background:var(--surface-alt);border-left-color:var(--kicker)}
-.aa-doctoc{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
-.aa-toc__title{font-size:14px;line-height:20px;font-weight:700;color:var(--fg);margin:0 0 8px}
-.aa-doctoc a{display:block;font-size:13px;line-height:18px;color:var(--fg-muted);padding:6px 0;text-decoration:none}
-.aa-doctoc a:hover{color:var(--link)}
-.aa-docgrid h1{font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--fg)}
-.aa-docgrid .aa-prose > p{max-width:70ch}
-.aa-docgrid .aa-prose > h2{margin-top:36px}
-@media (max-width:1199px){.aa-docgrid{grid-template-columns:240px minmax(0,1fr)}.aa-doctoc{display:none}}
-@media (max-width:1023px){.aa-subnav{display:block}.aa-docgrid{grid-template-columns:minmax(0,1fr);padding-top:24px}.aa-docside{display:none}}
-
-/* gate 13 (A5): the shared header's focus ring follows its surface - cobalt-600 on the white navbar and panel (.aa-navbar), white on the #12161c topbar strip. */
-header.nav.aa-global a:focus-visible, header.nav.aa-global button:focus-visible { outline-color: var(--cobalt-600); }
-header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }

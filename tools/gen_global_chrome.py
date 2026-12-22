@@ -11,7 +11,7 @@ def esc(s):
 BRAND = ('<span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span>'
          '<span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span>')
 
-TOPBAR = [('blog/', 'Blog', 'blog'), ('learn/', 'Quick Fixes', 'learn'), ('hardware/', 'Hardware', 'hardware'),
+TOPBAR = [('learn/', 'Quick Fixes', 'learn'), ('hardware/', 'Hardware', 'hardware'),
           ('about.html', 'About', 'about'), ('contact.html', 'Contact', 'contact'), ('feed.xml', 'RSS', 'rss')]
 DOCS = [('docs/install.html', 'Install &amp; verify', 'docs/install.html'),
         ('docs/ci.html', 'CI', 'docs/ci.html'),
@@ -30,7 +30,7 @@ def cur_for(rel):
     for d in ('blog', 'learn', 'hardware'):
         if rel.startswith(d + '/'): return {d}
     if rel in ('docs/install.html', 'docs/ci.html', 'docs/editors.html', 'docs/suppress.html', 'rules/index.html', 'rules/'):
-        return {'docs', 'docs:' + rel}
+        return {'docs', 'docs:' + rel, 'install' if rel == 'docs/install.html' else 'rules'}
     if rel.startswith('docs/') or rel.startswith('rules/'):
         return {'docs'}
     return set()
@@ -39,24 +39,19 @@ def prefix_for(rel):
     depth = rel.count('/')
     return '' if depth == 0 else '../' * depth
 
+PRIM = [('docs/install.html', 'Install', 'install'), ('rules/', 'Rules', 'rules'),
+        ('compare.html', 'Compare', 'compare'), ('faq.html', 'FAQ', 'faq'), ('blog/', 'Blog', 'blog')]
+
 def header_html(p, cur):
-    href = lambda h: h if h.startswith(('http', 'mailto:', '#')) else p + h
     def ac(key):
         return ' aria-current="page"' if key in cur else ''
-    top = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[:4])
-    top_r = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[4:])
+    top = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[:2])
+    top_r = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR[2:])
     home_h = p or './'
-    prim = []
-    prim.append('<a href="%s"%s>Home</a>' % (home_h, ' aria-current="page"' if 'home' in cur else ''))
-    prim.append('<a href="%sguardrails.html"%s>Guardrail suite</a>' % (p, ac('guardrails')))
-    prim.append('<a href="%s#pricing">Pricing</a>' % p)
-    docs_ac = ' aria-current="true"' if 'docs' in cur else ''
-    menu = ''.join('<a href="%s%s"%s>%s</a>' % (p, h, ' aria-current="page"' if ('docs:' + h) in cur else '', t) for h, t, _ in DOCS)
-    prim.append('<div class="aa-docs"><button type="button" class="aa-docs-btn" aria-expanded="false" aria-controls="docsMenu"%s>Docs<span class="aa-chev" aria-hidden="true">&#9662;</span></button>'
-                '<div id="docsMenu" class="aa-docs-menu">%s</div></div>' % (docs_ac, menu))
-    prim.append('<a href="%scompare.html"%s>Compare</a>' % (p, ac('compare')))
-    prim.append('<a href="%sfaq.html"%s>FAQ</a>' % (p, ac('faq')))
+    prim = ''.join('<a href="%s%s"%s>%s</a>' % (p, h, ac(k), t) for h, t, k in PRIM)
     meta = ''.join('<a href="%s"%s>%s</a>' % (p + h, ac(k), t) for h, t, k in TOPBAR)
+    free = '<a href="https://www.nuget.org/packages/AgenticArchitect.Guardrails" class="btn btn-ghost btn-sm nav-cta-free">Free package</a>'
+    buy = '<a href="https://payhip.com/b/iBgnh" class="btn btn-primary btn-sm nav-cta-buy">Buy for &pound;39</a>'
     return ('<header class="nav aa-global">\n'
             '  <div class="aa-topbar">\n'
             '    <div class="container aa-topbar-inner">\n'
@@ -68,12 +63,13 @@ def header_html(p, cur):
             '    <div class="container nav-inner">\n'
             '      <a href="%s" class="brand" aria-label="Agentic Architect home">%s</a>\n'
             '      <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">%s'
+            '<div class="aa-mobile-ctas">%s%s</div>'
             '<div class="aa-mobile-meta">%s</div></nav>\n'
-            '      <div class="nav-ctas"><a href="%s#pricing" class="btn btn-primary btn-sm nav-cta-buy">Buy for &pound;39</a></div>\n'
+            '      <div class="nav-ctas">%s%s</div>\n'
             '      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>\n'
             '    </div>\n'
             '  </div>\n'
-            '</header>') % (top, top_r, home_h, BRAND, ''.join(prim), meta, p)
+            '</header>') % (top, top_r, home_h, BRAND, prim, free, buy, meta, free, buy)
 
 def footer_html(p):
     def prod(h, t, **kw):
@@ -105,8 +101,8 @@ def sticky_html(p):
             '<span class="sticky-text">Free package on NuGet.org \u00b7 Paid package one-time</span>'
             '<span class="sticky-arrow">Packages from free \u2193</span></a>') % p
 
-HDR_RE = re.compile(r'<header class="(?:nav nav-skip-inject|nav|trust-header|legal-header)">[\s\S]*?</header>')
-FOOT_RE = re.compile(r'<footer class="[^"]*">[\s\S]*?</footer>')
+HDR_RE = re.compile(r'<header class="(?:nav nav-skip-inject|nav|trust-header|legal-header)(?: aa-global)?">[\s\S]*?</header>')
+FOOT_RE = re.compile(r'<footer class="[^"]*"[^>]*>[\s\S]*?</footer>')
 STICKY_RE = re.compile(r'<a id="stickyCTA"[\s\S]*?</a>')
 
 files = sorted(f.replace(chr(92), '/') for f in glob.glob('**/*.html', recursive=True) if not f.replace(chr(92), '/').startswith(('tools/', 'node_modules/')))
@@ -180,9 +176,12 @@ header.nav.aa-global .nav-links > a:hover,header.nav.aa-global .nav-links > a[ar
 .aa-docs-menu a:hover{background:#f5f7fa;color:#2a55d4}
 .aa-docs-menu a[aria-current="page"]{color:#2a55d4;font-weight:700}
 header.nav.aa-global .nav-ctas{margin-left:28px;display:flex;align-items:center}
+header.nav.aa-global .nav-cta-free{height:50px;display:inline-flex;align-items:center;padding:0 18px;font-size:15px;line-height:20px;font-weight:700;border-radius:8px;border:2px solid #d7dce4;color:#12161c;background:#fff;text-decoration:none;margin-right:10px}
+header.nav.aa-global .nav-cta-free:hover{border-color:#12161c;background:#f5f7fa;color:#12161c}
 header.nav.aa-global .nav-cta-buy{height:50px;display:inline-flex;align-items:center;padding:0 20px;font-size:15px;line-height:20px;font-weight:700;border-radius:8px}
 header.nav.aa-global .nav-toggle{display:none}
 .aa-mobile-meta{display:none}
+.aa-mobile-ctas{display:none}
 @media (max-width:1023px){
   header.nav.aa-global .nav-inner{padding:0 16px}
   header.nav.aa-global .nav-toggle{display:flex;width:44px;height:44px;margin-left:8px;color:#12161c;background:#fff;border:1px solid #d7dce4}
@@ -196,6 +195,10 @@ header.nav.aa-global .nav-toggle{display:none}
   .aa-docs-menu a{font-size:14px;line-height:20px;font-weight:500;padding:8px 0}
   .aa-mobile-meta{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:8px}
   .aa-mobile-meta a{font-size:14px;line-height:20px;font-weight:500;color:#3a4350;padding:10px 0;text-decoration:none}
+  header.nav.aa-global .nav-links.open .aa-mobile-ctas{display:flex;flex-direction:column;gap:12px;padding:16px 0 4px}
+  header.nav.aa-global .nav-links.open .aa-mobile-ctas a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;font-size:16px;line-height:22px;font-weight:700;text-decoration:none}
+  header.nav.aa-global .aa-mobile-ctas .nav-cta-buy{background:#3566ee;color:#fff}
+  header.nav.aa-global .aa-mobile-ctas .nav-cta-free{background:#fff;color:#12161c;border:2px solid #d7dce4}
 }
 @media (max-width:1023px) and (min-width:721px){header.nav.aa-global .nav-cta-buy{height:40px;padding:0 14px}}
 @media (max-width:720px){header.nav.aa-global .nav-ctas{display:none}}
