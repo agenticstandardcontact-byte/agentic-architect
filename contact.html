@@ -13,7 +13,6 @@
   <link rel="canonical" href="https://agentic-architect.dev/contact.html">
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="trust.css" />
 </head>
 <body>
 
@@ -34,15 +33,16 @@
   </div>
 </header>
 
-<main data-theme="light" class="trust-page">
-
+<main data-theme="light">
+  <div class="container t2-grid">
+    <article class="aa-t2">
   <nav class="trust-breadcrumb" aria-label="Breadcrumb">
     <a href="https://agentic-architect.dev/">Home</a> <span>/</span> Contact
   </nav>
 
   
 
-  <p class="trust-lede">One inbox, read by the person who builds the kit. No ticket portal, no chatbot, no phone line.</p>
+  <p class="lede">One inbox, read by the person who builds the kit. No ticket portal, no chatbot, no phone line.</p>
 
   <div class="trust-address">
     <p class="trust-address-label">Email</p>
@@ -50,9 +50,9 @@
       <p class="trust-address-note">We aim to reply within two working days (UK time), usually sooner. Refunds on paid purchases are processed through the checkout provider and normally complete within one working day of your email.</p>
   </div>
 
-  <h2>What to include</h2>
+  <h2 id="d1">What to include</h2>
 
-  <table class="trust-table">
+  <div class="post-table-wrap"><table class="trust-table">
     <thead>
       <tr><th>Reason</th><th>What to send</th></tr>
     </thead>
@@ -78,9 +78,9 @@
         <td>We do not sell sponsored posts or paid placement. For press questions, licensing, procurement or an invoice with business details, email us and say exactly what you need.</td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
 
-  <h2>Before you email</h2>
+  <h2 id="d2">Before you email</h2>
 
   <ul>
     <li>The free sample and the paid kit install the same way: drop the <code>.mdc</code> files into <code>.cursor/rules/</code> and commit them. Most "rule not loading" reports are a file outside that folder, or a workspace that has not reloaded.</li>
@@ -89,14 +89,21 @@
     <li>Never send credentials, API keys, customer data or full database dumps. A minimal reproduction is enough.</li>
   </ul>
 
-  <h2>Post and legal notices</h2>
+  <h2 id="d3">Post and legal notices</h2>
 
   <p>We do not publish a postal address. If you need one for a contract, an invoice or a legal notice, email the address above and we will provide the correct business details for that purpose.</p>
 
   <div class="trust-callout">
     <p><strong>Not sure if it is covered?</strong> Email anyway. A short question costs less than a refund.</p>
   </div>
-
+    </article>
+    <aside class="aa-doctoc" aria-label="On this page">
+      <p class="aa-toc__title">On this page</p>
+      <a href="#d1">What to include</a>
+      <a href="#d2">Before you email</a>
+      <a href="#d3">Post and legal notices</a>
+    </aside>
+  </div>
 </main>
 
 <footer class="footer" data-aa-global>

@@ -13,14 +13,6 @@
   <link rel="canonical" href="https://agentic-architect.dev/faq.html">
   <link rel="alternate" type="application/rss+xml" title="Agentic Architect" href="https://agentic-architect.dev/feed.xml">
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .copy-block p, .copy-block li { max-width: 70ch; color: var(--text-dim); line-height: 1.75; }
-    .copy-block h2 { font-size: 1.35rem; margin: 34px 0 10px; color: var(--text); }
-    .copy-block code { font-size: 0.88em; overflow-wrap: anywhere; }
-    .copy-block a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
-    .copy-block p.faq-source { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-top: -2px; }
-    h1, h2, .lede, p, li { overflow-wrap: anywhere; }
-  </style>
 </head>
 <body>
 
@@ -42,11 +34,11 @@
 </header>
 
 <main data-theme="light">
+  <div class="container t2-grid">
+    <article class="aa-t2 aa-t2-faq">
 
-  <section class="section">
-    <div class="container">
       <nav class="trust-breadcrumb" aria-label="Breadcrumb"><a href="https://agentic-architect.dev/">Home</a> <span>/</span> FAQ</nav>
-      <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">FAQ</h1>
+      <h1>FAQ</h1>
       <div class="copy-block">
         <h2 id="q-what-is-the-free-package-and-what-does-it-alread">What is the free package, and what does it already enforce?</h2>
         <p><code>AgenticArchitect.Guardrails</code> 1.0.1 is a NuGet package that pins four third-party analyzers at error severity: VSTHRD100, VSTHRD110, CA2012 and CA2016. Source: AgenticArchitect.Guardrails 1.0.1 <code>.nupkg</code> global config <code>build/agenticarchitect.guardrails.globalconfig</code>, lines 3-6; read 2026-12-21.</p>
@@ -97,9 +89,8 @@
         <h2 id="q-should-i-buy-the-full-package-if-my-solution-is-">Should I buy the Full package if my solution is a single project?</h2>
         <p>Consider whether two build-time diagnostics are worth GBP 39 to you. GUARD-0001 needs a composition root to allow resolving from; GUARD-0002 needs Domain or Application layers to target (its defaults are <code>Domain,Application</code>). Source: Full package <code>README.md</code> lines 7-8 and 30-31 (<code>guardrails_composition_root_types</code> default <code>Program,Startup,CompositionRoot</code>; <code>guardrails_ambient_layers</code> default <code>Domain,Application</code>). The free package is the same async rules at no cost, so start there. Source: terms-of-service.html table.</p>
       </div>
-    </div>
-  </section>
-
+    </article>
+  </div>
 </main>
 
 
