@@ -405,6 +405,7 @@
 
   const mountSiteNav = () => {
     const header = document.querySelector('header.nav');
+    if (header && header.classList.contains('aa-global')) return; /* aa-global static header */
     if (!header || header.classList.contains('nav-skip-inject')) return;
 
     const mount = header.querySelector('[data-site-nav]') || header.querySelector('.nav-inner');
@@ -434,6 +435,7 @@
 
   /* ---------- Trust links in the shared footer (About / Contact) ---------- */
   const mountFooterTrustLinks = () => {
+    if (document.querySelector('footer.footer[data-aa-global]')) return; /* aa-global static footer */
     const footer = document.querySelector('footer.footer');
     if (!footer) return;
     const cols = footer.querySelector('.foot-cols');
@@ -634,6 +636,16 @@
     requestAnimationFrame(() => requestAnimationFrame(apply));
     window.addEventListener('load', apply, { once: true });
   }
+
+  /* ---------- A2 docs menu (aa-global) ---------- */
+  document.querySelectorAll('.aa-docs').forEach((wrap) => {
+    const btn = wrap.querySelector('.aa-docs-btn');
+    if (!btn) return;
+    const setOpen = (open) => { wrap.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    btn.addEventListener('click', (e) => { e.preventDefault(); setOpen(!wrap.classList.contains('open')); });
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  });
 
   /* ---------- Sticky CTA visibility ---------- */
   const sticky = document.getElementById('stickyCTA');

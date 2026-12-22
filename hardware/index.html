@@ -87,32 +87,20 @@
 </head>
 <body>
 
-  <header class="nav">
-  <div class="container nav-inner" data-site-nav>
-      <a href="../" class="brand" aria-label="Agentic Architect home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2L3 9v14l13 7 13-7V9L16 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 14h12M10 18h12M10 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
-      </a>
-      <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary">
-        <a href="../#problem">The Problem</a>
-        <a href="../#kit">What's Inside</a>
-        <a href="../#proof">Proof</a>
-        <a href="../#pricing">Pricing</a>
-        <a href="../#faq">FAQ</a>
-        <a href="../blog/">Blog</a>
-        <a href="./" aria-current="page">Hardware</a>
-        <a href="../learn/">Quick Fixes</a>
-        <a href="../#resources">Guides</a>
-        <div class="nav-menu-ctas">
-          <a href="../#free-kit-signup" class="btn btn-ghost btn-sm">Get the free kit</a>
-          <a href="../downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm" download>Free sample rules</a>
-        </div>
-      </nav>
-      <div class="nav-ctas">
-        <a href="../#free-kit-signup" class="btn btn-ghost btn-sm nav-cta-free">Get the free kit</a>
-        <a href="../downloads/agentic-architect-starter.zip" class="btn btn-ghost btn-sm nav-cta-buy" download>Free sample rules</a>
-      </div>
+  <header class="nav aa-global">
+  <div class="aa-topbar">
+    <div class="container aa-topbar-inner">
+      <div class="aa-topbar-group"><a href="../blog/">Blog</a><a href="../learn/">Quick Fixes</a><a href="../hardware/" aria-current="page">Hardware</a><a href="../about.html">About</a></div>
+      <div class="aa-topbar-group"><a href="../contact.html">Contact</a><a href="../feed.xml">RSS</a></div>
+    </div>
+  </div>
+  <div class="aa-navbar">
+    <div class="container nav-inner">
+      <a href="../" class="brand" aria-label="Agentic Architect home"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span></a>
+      <nav id="navMenu" class="nav-links nav-links-panel" aria-label="Primary"><a href="../">Home</a><a href="../guardrails.html">Guardrail suite</a><a href="../#pricing">Pricing</a><div class="aa-docs"><button type="button" class="aa-docs-btn" aria-expanded="false" aria-controls="docsMenu">Docs<span class="aa-chev" aria-hidden="true">&#9662;</span></button><div id="docsMenu" class="aa-docs-menu"><a href="../docs/install.html">Install &amp; verify</a><a href="../docs/ci.html">CI</a><a href="../docs/editors.html">Where the analyzer runs</a><a href="../docs/suppress.html">Suppressing a rule</a><a href="../rules/">Rule reference</a></div></div><a href="../compare.html">Compare</a><a href="../faq.html">FAQ</a><div class="aa-mobile-meta"><a href="../blog/">Blog</a><a href="../learn/">Quick Fixes</a><a href="../hardware/" aria-current="page">Hardware</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../feed.xml">RSS</a></div></nav>
+      <div class="nav-ctas"><a href="../#pricing" class="btn btn-primary btn-sm nav-cta-buy">Buy for &pound;39</a></div>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
   </div>
 </header>
 
@@ -284,25 +272,17 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="foot-brand">
-        <span class="brand-text">Agentic<span class="brand-accent">Architect</span></span>
-        <p>The persistence framework for serious Cursor users in C#/.NET environments.</p>
-      </div>
-      <div class="foot-cols">
-        <div><h4>Product</h4><a href="../#kit">What's Inside</a><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></div>
-        <div><h4>Resources</h4><a href="../blog/">Blog</a><a href="./">Hardware Comparisons</a></div>
-        <div><h4>Legal</h4><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms-of-service.html">Terms of Service</a><a href="../affiliate-disclosure.html">Affiliate Disclosure</a><a href="mailto:agenticstandardcontact@gmail.com">Contact</a></div>
-        <div><h4>Packages</h4><a href="../#pricing">Free and paid packages &rarr;</a><a href="https://agentic-architect.dev/downloads/agentic-architect-starter.zip">Free sample rules &rarr;</a></div>
-      </div>
-    </div>
-    <div class="container foot-bottom">
-      <span>&copy; <span id="year">2026</span> Agentic Architect.</span>
-      <span>MIT-licensed rules &middot; No signup</span>
-    </div>
-  </footer>
+  <footer class="footer" data-aa-global>
+  <div class="container aa-foot-brand"><span class="brand-mono" aria-hidden="true"><span class="brand-bracket">[</span><span class="brand-name">agentic-architect</span><span class="brand-bracket">]</span></span><p>Build-time guardrails for AI-written C#/.NET.</p></div>
+  <div class="container foot-cols"><div><h4>Product</h4><a href="#rules">The Two Rules</a><a href="guardrails.html">Guardrail suite</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="compare.html">Cursor rules vs analyzers</a><a href="trust.html">Trust and provenance</a><a href="hardware/">Hardware</a><a href="learn/">Quick Fixes</a><a href="#resources">Guides</a></div><div><h4>Support</h4><a href="mailto:agenticstandardcontact@gmail.com">Email Support</a></div><div><h4>Legal</h4><a href="privacy-policy.html">Privacy Policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="terms-of-service.html">Terms of Service</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a></div><div><h4>Install</h4><a href="#free-kit-signup">Free package</a><a href="docs/install.html">Install &amp; verify</a></div></div>
+  <div class="container foot-bottom">
+    <span>&copy; <span id="year">2026</span> Agentic Architect. Build-time guardrails for C#/.NET</span>
+    <span>Free package on NuGet.org · Paid package one-time</span>
+    <span>Published by Agentic Architect · Last reviewed 19 December 2026</span>
+  </div>
+</footer>
 
   <script src="../script.js" defer></script>
+<a id="stickyCTA" class="sticky-cta" href="../#pricing" aria-label="See both packages"><span class="sticky-text">Free package on NuGet.org · Paid package one-time</span><span class="sticky-arrow">Packages from free ↓</span></a>
 </body>
 </html>

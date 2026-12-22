@@ -45,6 +45,8 @@
 }
 .trust-page p { margin-bottom: 1rem; line-height: 1.7; }
 .trust-page a { color: var(--accent); }
+/* A2: button labels stay white on cobalt buttons (DESIGN.md 2.8 rule 2) */
+.trust-page a.btn-primary, .trust-page a.btn-accent, .trust-page a.btn-accent-stack, .trust-page a.btn-stack { color: #fff; }
 .trust-page a:hover { text-decoration: underline; }
 .trust-page ul, .trust-page ol { margin: 0 0 1.25rem 1.25rem; line-height: 1.75; }
 .trust-page li { margin-bottom: 0.5rem; }
