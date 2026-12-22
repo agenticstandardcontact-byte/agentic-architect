@@ -1,6 +1,21 @@
 {
   "routes": [
     {
+      "route": "/blog/daily-rules.html",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "route": "/downloads/",
+      "redirect": "/guardrails.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/downloads/index.html",
+      "redirect": "/guardrails.html",
+      "statusCode": 301
+    },
+    {
       "route": "/blog/09-glm-5-2-vs-claude-fable-5.html",
       "redirect": "/blog/glm-5-2-vs-claude-fable-5-comparison.html",
       "statusCode": 301
