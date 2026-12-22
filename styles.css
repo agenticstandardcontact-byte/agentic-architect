@@ -2734,6 +2734,7 @@ header.nav.aa-global{position:sticky;top:0;z-index:1000;display:block;height:61p
 header.nav.aa-global .nav-inner{display:flex;align-items:center;justify-content:flex-start;height:100%;padding:0 24px;gap:0;max-width:var(--maxw);margin:0 auto}
 header.nav.aa-global .brand{margin-right:auto;display:flex;align-items:center;gap:0;text-decoration:none}
 header.nav.aa-global .brand .brand-mono{font-size:18px;line-height:24px;font-weight:500;color:#12161c}
+header.nav.aa-global .brand .brand-mono .brand-name{color:#12161c}
 header.nav.aa-global .brand .brand-bracket{color:#3566ee}
 @media (max-width:720px){header.nav.aa-global .brand .brand-mono{font-size:16px}}
 header.nav.aa-global .nav-links{display:none}
