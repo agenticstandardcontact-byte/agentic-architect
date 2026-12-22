@@ -3052,3 +3052,15 @@ main .t4-faq p{font-size:15px;line-height:24px;color:var(--fg-2);margin:0}
   main .t4-cards,main .t4-grid2{grid-template-columns:minmax(0,1fr)}
   main .t4-linklist{columns:1}
 }
+
+/* A9 utility pages (DESIGN.md v2 6.6): T7 centred block */
+.aa-util { text-align: center; padding: 80px 0; max-width: 760px; margin: 0 auto; }
+.aa-util .aa-kicker { display: inline-block; font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.aa-util h1 { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -.01em; color: var(--text); margin: 12px 0 16px; }
+.aa-util p { font-size: 16px; line-height: 28px; color: var(--text-dim); margin: 0 auto 24px; max-width: 60ch; }
+.aa-util p.aa-util-note { font-size: 14px; line-height: 22px; color: var(--text-muted); margin: 16px auto 0; }
+.aa-util .aa-util-code { display: inline-block; font-family: var(--mono); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; margin-bottom: 16px; }
+@media (max-width: 720px) {
+  .aa-util { padding: 48px 0; }
+  .aa-util h1 { font-size: 28px; line-height: 36px; }
+}
