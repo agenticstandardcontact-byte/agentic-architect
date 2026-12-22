@@ -42,7 +42,17 @@
   </div>
 </header>
 
-<main data-theme="light">
+<main data-theme="light" class="aa-t2">
+<div class="aa-t2wrap">
+  <nav class="aa-t2toc" aria-label="On this page"><p class="aa-t2toc__title">On this page</p>
+    <a href="#what-a-cursor-rule-can-and-cannot-do">What a Cursor rule can and cannot do</a>
+    <a href="#what-a-roslyn-analyzer-does">What a Roslyn analyzer does</a>
+    <a href="#what-the-free-package-covers">What the free package covers</a>
+    <a href="#what-the-full-package-adds">What the Full package adds</a>
+    <a href="#where-general-analyzers-and-architecture-tools-cover-more">Where general analyzers and architecture tools cover more</a>
+    <a href="#do-not-buy-the-full-package-if">Do not buy the Full package if</a>
+  </nav>
+  
 
   <section class="section">
     <div class="container">
@@ -50,17 +60,17 @@
       <h1 style="font-size:2.4rem;line-height:1.15;margin:14px 0 18px;color:var(--text);">Cursor rules vs Roslyn analyzers for .NET guardrails</h1>
       <div class="copy-block">
         <p style="max-width:70ch;color:var(--text-dim);font-size:1.08rem;line-height:1.75;">A Cursor rule is an instruction to the model. A Roslyn analyzer is a compiler diagnostic that fails <code>dotnet build</code>. If the goal is "an agent cannot ship this mistake", only the second one is an enforcement gate; the first is advice, and advice is worth having only when something else stops the case where it is ignored.</p>
-        <h2>What a Cursor rule can and cannot do</h2>
+        <h2 id="what-a-cursor-rule-can-and-cannot-do">What a Cursor rule can and cannot do</h2>
         <p>Cursor rules are scoped instruction files (<code>.mdc</code>) that tell the model how to write code in part of a repository: which patterns to prefer, which to avoid, what conventions to follow. A model can ignore a rule, apply it inconsistently across a session, or write the forbidden call anyway when the task pulls it there, and nothing in the build stops it; a Cursor rule produces no diagnostic, no exit code and no error. Cursor rules are still useful: they improve first-draft code and cut review noise, which is why the free starter on this site is a set of them. They are the front half of the guardrail; they are not the gate.</p>
-        <h2>What a Roslyn analyzer does</h2>
+        <h2 id="what-a-roslyn-analyzer-does">What a Roslyn analyzer does</h2>
         <p>A Roslyn analyzer runs inside the C# compiler, on every <code>dotnet build</code> and in the IDE, and reports a diagnostic id at a severity you configure. At error severity a finding stops the build with a non-zero exit code, with the file and line in the compiler output, and the same check runs on a developer's machine and in CI. It is deterministic: same source, same finding, no model in the loop.</p>
-        <h2>What the free package covers</h2>
+        <h2 id="what-the-free-package-covers">What the free package covers</h2>
         <p><code>dotnet add package AgenticArchitect.Guardrails</code> installs a severity configuration that pins four third-party analyzer ids at error severity (VSTHRD100, VSTHRD110, CA2012, CA2016), per the dotnet-guardrails README. Source: dotnet-guardrails README. It costs nothing, is MIT licensed, and needs the network once for package restore. Source: terms-of-service.html.</p>
-        <h2>What the Full package adds</h2>
+        <h2 id="what-the-full-package-adds">What the Full package adds</h2>
         <p>The Full package contains two Roslyn analyzers, GUARD-0001 and GUARD-0002, both shipped at error by default with no code fixes. Source: Full package README. GUARD-0001 flags service-locator use (<code>IServiceProvider</code>, <code>GetRequiredService</code>, <code>GetService</code>) outside the composition root. Source: Full package README. GUARD-0002 flags ambient clock and randomness (<code>DateTime.Now</code>, <code>DateTime.UtcNow</code>, <code>new Random()</code>, <code>Guid.NewGuid()</code>) in Domain or Application code. Source: Full package README. The package is AgenticArchitect.Guardrails.Full 1.0.1, GBP 39 one-time for one developer with a 30-day refund, delivered as a package file from Payhip and not published on NuGet.org; the install command is quoted on <a href="trust.html">/trust.html</a>. Source: terms-of-service.html; Full package README.</p>
-        <h2>Where general analyzers and architecture tools cover more</h2>
+        <h2 id="where-general-analyzers-and-architecture-tools-cover-more">Where general analyzers and architecture tools cover more</h2>
         <p>The .NET SDK analyzers and the third-party analyzers the free package pins cover API-usage and async/threading categories that the two GUARD analyzers do not. Source: dotnet-guardrails README (free package contents). Architecture-test kits check layer and dependency rules over compiled assemblies, which is a wider net than a per-call diagnostic. This is a general statement about that category of tool, not a claim about any vendor's product. This page names no vendor's product: whether a particular tool catches a given pattern depends on its own rules and its configuration, so test any candidate on your own solution before choosing it. The comparison here is by category only. The GUARD analyzers are narrower on purpose: they check two patterns that fail in production but compile cleanly, at the point the call is written.</p>
-        <h2>Do not buy the Full package if</h2>
+        <h2 id="do-not-buy-the-full-package-if">Do not buy the Full package if</h2>
         <ul>
           <li>You need enforcement of layer boundaries or dependency-direction rules across projects: an architecture-test kit is the right tool, the two GUARD analyzers do not do that.</li>
           <li>You want automatic fixes: GUARD-0001 and GUARD-0002 are diagnostics only, with no code fixes. Source: Full package README.</li>
@@ -78,6 +88,8 @@
     </div>
   </section>
 
+
+</div>
 </main>
 
 <footer class="footer" data-aa-global>

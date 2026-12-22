@@ -2918,3 +2918,48 @@ pre code{background:transparent;color:inherit;padding:0;border-radius:0;font-siz
 /* gate 13 (A5): the shared header's focus ring follows its surface - cobalt-600 on the white navbar and panel (.aa-navbar), white on the #12161c topbar strip. */
 header.nav.aa-global a:focus-visible, header.nav.aa-global button:focus-visible { outline-color: var(--cobalt-600); }
 header.nav.aa-global .aa-topbar a:focus-visible { outline-color: #fff; }
+
+/* #352 (DESIGN.md 6.2): A6 T2 product / long pages - light centred column, On this page, FAQ question h2s; guardrails.html dark T2 bands, plan cards and table. Tokens only. */
+main.aa-t2 .aa-t2wrap{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;padding-block:32px 64px}
+main.aa-t2 .aa-t2wrap .container{max-width:none;width:auto;margin:0;padding:0}
+main.aa-t2 h1{font-size:36px;line-height:44px;letter-spacing:-.01em;margin:12px 0 16px;color:var(--fg)}
+main.aa-t2 h2{font-size:26px;line-height:34px;font-weight:800;margin:32px 0 12px;color:var(--fg)}
+main.aa-t2 p,main.aa-t2 li{font-size:17px;line-height:28px;color:var(--fg-2)}
+main.aa-t2 .lede,main.aa-t2 .trust-lede{font-size:20px;line-height:30px;color:var(--fg-2)}
+.aa-t2toc{display:none}
+@media (min-width:1200px){
+  main.aa-t2 .aa-t2wrap{grid-template-columns:minmax(0,760px) 200px;column-gap:40px;max-width:1000px;margin:0 auto}
+  .aa-t2toc{display:block;grid-column:2;grid-row:1 / span 80;position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+  .aa-t2toc__title{font-size:14px;line-height:20px;font-weight:700;color:var(--fg);margin:0 0 8px}
+  .aa-t2toc a{display:block;font-size:13px;line-height:18px;color:var(--fg-muted);padding:6px 0;text-decoration:none}
+  .aa-t2toc a:hover{color:var(--link)}
+}
+main.aa-t2-faq .copy-block h2{font-size:22px;line-height:30px;font-weight:800;border-top:1px solid var(--border);padding-top:24px;margin:24px 0 10px}
+main.aa-t2-dark .section{background:var(--surface);padding:56px 0}
+main.aa-t2-dark .section-alt{background:var(--surface-alt)}
+main.aa-t2-dark h1{font-size:48px;line-height:58px;letter-spacing:-.015em;margin:14px 0 18px;color:var(--fg)}
+main.aa-t2-dark h2{font-size:32px;line-height:40px;font-weight:800;margin:0 0 14px;color:var(--fg)}
+main.aa-t2-dark .lede{font-size:20px;line-height:30px;color:var(--fg-2)}
+main.aa-t2-dark .tier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1040px;margin-top:32px}
+main.aa-t2-dark .tier-card{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--border-strong);border-radius:8px;padding:24px}
+main.aa-t2-dark .tier-card h3{font-size:20px;line-height:28px;font-weight:700;color:var(--fg);margin:0 0 6px}
+main.aa-t2-dark .tier-card:nth-of-type(2){border-top-color:var(--accent)}
+main.aa-t2-dark .tier-price{font-size:40px;line-height:48px;font-weight:800;color:var(--fg);margin:8px 0}
+main.aa-t2-dark .tier-card ul{margin:16px 0 0;padding:0;list-style:none}
+main.aa-t2-dark .tier-card li{font-size:15px;line-height:24px;color:var(--fg-2);margin-bottom:8px}
+main.aa-t2-dark .guard-table-wrap,main.aa-t2-dark .aa-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+main.aa-t2-dark table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card)}
+main.aa-t2-dark th{background:var(--card);color:var(--fg);text-align:left;padding:12px 16px;font-size:14px;line-height:20px;font-weight:700;border-bottom:2px solid var(--border)}
+main.aa-t2-dark td{padding:12px 16px;font-size:15px;line-height:24px;border-bottom:1px solid var(--border);color:var(--fg-2);vertical-align:top}
+main.aa-t2-dark td:first-child{color:var(--fg);font-weight:600}
+main.aa-t2-dark tr:last-child td{border-bottom:0}
+main.aa-t2-dark .guard-note{font-size:13px;line-height:20px;color:var(--fg-muted)}
+main.aa-t2-dark .faq-item{border-bottom:1px solid var(--border);padding:18px 0}
+main.aa-t2-dark .faq-item h3{font-size:16px;line-height:24px;font-weight:600;color:var(--fg);margin:0 0 8px}
+main.aa-t2-dark .faq-item p{font-size:15px;line-height:24px;color:var(--fg-2);margin:0}
+@media (max-width:720px){
+  main.aa-t2 .aa-t2wrap{padding:24px 16px 48px}
+  main.aa-t2 h1{font-size:30px;line-height:38px}
+  main.aa-t2-dark h1{font-size:34px;line-height:42px}
+  main.aa-t2-dark .tier-grid{grid-template-columns:minmax(0,1fr)}
+}
