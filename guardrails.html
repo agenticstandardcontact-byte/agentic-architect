@@ -163,9 +163,8 @@
           <h3>Free starter</h3>
           <p class="tier-price">&pound;0</p>
           <ul>
-            <li><b>Seven files</b>, one zip</li>
-            <li>MIT licensed: commit the rules and the log for your team</li>
-            <li>No account, no email address</li>
+            <li><b>One NuGet package</b>: the curated .NET async analyzers at error severity, <code>dotnet add package AgenticArchitect.Guardrails</code></li>
+            <li>MIT licensed, no account, no email address</li>
             <li>Needs the network once, to restore one analyzer package</li>
           </ul>
         </div>
@@ -201,18 +200,14 @@
   </section>
 
   <section class="section section-alt" id="free-starter">
-    <div class="container">
-      <span class="kicker">Start free</span>
-      <h2>The free starter is the entry point</h2>
-      <p style="max-width:70ch;color:var(--text-dim);">The free starter is seven files: <code>README.md</code>, an MIT <code>LICENSE</code>, <code>.editorconfig</code>, <code>Directory.Build.props</code>, <code>agents/AGENTS.md</code>, and a two-file sample project. It is the workspace the paid rules drop into, and it is the honest way to see whether any of this fits how you work.</p>
-      <p style="max-width:70ch;color:var(--text-dim);">Run <code>dotnet build src/Sample/Sample.csproj</code> and read the README. The starter is distributed as one zip, and it is MIT licensed with no email gate and no account.</p>
-      <p style="max-width:70ch;color:var(--text-dim);"><strong>The free package is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The Full package is one package file carrying the GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code> and the preset; that is the difference the money buys.</p>
-      <p style="margin-top:18px;"><a class="btn btn-primary" href="downloads/guardrails-free-1.0.0.zip" download="guardrails-free-1.0.0.zip">Download guardrails-free-1.0.0.zip</a></p>
-      <p class="buy-dark-note" style="margin-top:12px;max-width:70ch;">Size <strong>4,604 B</strong> (4.5 KB), SHA-256 <code style="overflow-wrap:anywhere;word-break:break-all;">ca1c886cb1a63b18300d8df20bf0aea6a1468361dc30e515f2fd836c3ed75737</code>. Seven files, MIT licensed, no email gate, no account.</p>
-      <p class="guard-note" style="margin-top:12px;max-width:70ch;">The zip is served from this site at <code>/downloads/guardrails-free-1.0.0.zip</code>. The size and SHA-256 above are the published file's own, so you can verify the archive you downloaded is the one described here.</p>
-      <p class="guard-note" style="margin-top:8px;max-width:70ch;"><strong>SHA-256</strong> is a fingerprint of a file's exact contents: one byte different and the 64-character value comes out completely different.</p>
-    </div>
-  </section>
+      <div class="container">
+        <span class="kicker">Start free</span>
+        <h2>The free starter is the entry point</h2>
+        <p style="max-width:70ch;color:var(--text-dim);">The free starter is one NuGet package: install it with <code>dotnet add package AgenticArchitect.Guardrails</code>. It is MIT licensed with no email gate and no account.</p>
+        <p style="max-width:70ch;color:var(--text-dim);"><strong>The free package is not offline.</strong> A build with an empty package cache restores one public package, <code>Microsoft.VisualStudio.Threading.Analyzers</code> 17.14.15, so it needs the network once. The Full package is one package file carrying the GUARD analyzer with <code>GUARD-0001</code> and <code>GUARD-0002</code>; that is the difference the money buys.</p>
+        <p style="margin-top:18px;"><a class="btn btn-primary" href="https://www.nuget.org/packages/AgenticArchitect.Guardrails">Get the free package on NuGet.org</a></p>
+      </div>
+    </section>
 
   <section class="section">
     <div class="container">

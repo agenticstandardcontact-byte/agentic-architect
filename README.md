@@ -6,7 +6,7 @@
 
 ### Cursor rules and build-time guardrails for senior C#/.NET engineers
 
-[![Free starter — nine rules, no card](https://img.shields.io/badge/Free_starter-9_rules-6ee7ff?style=for-the-badge&logo=github&logoColor=white)](https://agentic-architect.dev/#free-kit-signup)
+[![Free starter — NuGet package](https://img.shields.io/badge/Free_starter-NuGet_package-6ee7ff?style=for-the-badge&logo=nuget&logoColor=white)](https://www.nuget.org/packages/AgenticArchitect.Guardrails)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4ade80?style=for-the-badge)](LICENSE.txt)
 
 #### 🌐 **[agentic-architect.dev →](https://agentic-architect.dev/)**
@@ -17,35 +17,13 @@
 
 ## What this repository is
 
-The source of [agentic-architect.dev](https://agentic-architect.dev/): a static site on Azure Static Web Apps, the essays, the free starter download in `downloads/`, and the CI checks that keep the pages honest.
+The source of [agentic-architect.dev](https://agentic-architect.dev/): a static site on Azure Static Web Apps, the essays, the free starter package (`dotnet add package AgenticArchitect.Guardrails`), and the CI checks that keep the pages honest.
 
 ## The free starter
 
-Nine Cursor rules, a learning-log template, an ADR template with three worked examples, the hydrate prompt and the QUICKSTART, under the MIT licence. Free, no card:
+The free starter is one NuGet package, MIT licensed, no card: `dotnet add package AgenticArchitect.Guardrails` ([AgenticArchitect.Guardrails on NuGet.org](https://www.nuget.org/packages/AgenticArchitect.Guardrails)).
 
-```
-agentic-architect-starter/
-├── .cursor/rules/             # nine directory-scoped .mdc rules
-│   ├── api-conventions.mdc
-│   ├── arch-core.mdc
-│   ├── bug-breaker.mdc
-│   ├── di-scoping.mdc
-│   ├── dotnet-di.mdc
-│   ├── ef-core-reads.mdc
-│   ├── persistence.mdc
-│   ├── result-pattern.mdc
-│   └── xunit-conventions.mdc
-├── QUICKSTART.md              # setup, about three minutes
-├── prompts/hydrate-learning-log.md
-├── templates/                 # LEARNING_LOG.md, ADR-template.md, 3 worked ADR examples
-└── LICENSE                    # MIT
-```
-
-- **[Download the starter zip](https://agentic-architect.dev/downloads/agentic-architect-starter.zip)** — 17 files, nothing else in the archive
-- **[Free sample: `arch-core-lite.mdc`](arch-core-lite.mdc)** — a single boundary rule, no signup
-- **[Setup guide](https://agentic-architect.dev/#free-kit-signup)** — the same nine rules
-
-The exact file list of the zip is defined in one manifest, and the build reproduces the shipped archive: 18,090 B, sha256 `ed32023331fe…`. If a page or a listing names a rule file that is not in `downloads/agentic-architect-starter.zip`, that page is out of date.
+What the free package contains: the curated .NET async analyzers at error severity, installed with `dotnet add package AgenticArchitect.Guardrails` ([AgenticArchitect.Guardrails on NuGet.org](https://www.nuget.org/packages/AgenticArchitect.Guardrails)).
 
 ### Tiers
 
