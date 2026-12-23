@@ -104,6 +104,9 @@ def sticky_html(p):
 HDR_RE = re.compile(r'<header class="(?:nav nav-skip-inject|nav|trust-header|legal-header)(?: aa-global)?">[\s\S]*?</header>')
 FOOT_RE = re.compile(r'<footer class="[^"]*"[^>]*>[\s\S]*?</footer>')
 STICKY_RE = re.compile(r'<a id="stickyCTA"[\s\S]*?</a>')
+CF_BEACON = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"fc1af782db854e1da82058d1582557f9\"}'></script><!-- End Cloudflare Web Analytics -->"
+CF_BEACON_RE = re.compile(r'<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->\n?\s*')
+GC_RE = re.compile(r'<script data-goatcounter="[^"]*"[^>]*></script>')
 
 files = sorted(f.replace(chr(92), '/') for f in glob.glob('**/*.html', recursive=True) if not f.replace(chr(92), '/').startswith(('tools/', 'node_modules/')))
 report = []
@@ -134,6 +137,15 @@ for rel in files:
         idx = t.rfind('</body>')
         if idx >= 0:
             t = t[:idx] + stk + '\n' + t[idx:]
+    # Cloudflare Web Analytics beacon: exactly once in <head>, next to the GoatCounter script
+    t = CF_BEACON_RE.sub('', t)
+    he = t.find('</head>')
+    if he >= 0:
+        gc = GC_RE.search(t[:he])
+        if gc:
+            t = t[:gc.end()] + '\n  ' + CF_BEACON + t[gc.end():]
+        else:
+            t = t[:he] + '  ' + CF_BEACON + '\n' + t[he:]
     if t != orig:
         with open(rel, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(t)
