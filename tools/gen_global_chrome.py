@@ -105,6 +105,27 @@ HDR_RE = re.compile(r'<header class="(?:nav nav-skip-inject|nav|trust-header|leg
 FOOT_RE = re.compile(r'<footer class="[^"]*"[^>]*>[\s\S]*?</footer>')
 STICKY_RE = re.compile(r'<a id="stickyCTA"[\s\S]*?</a>')
 
+# AA#226: Cloudflare Web Analytics. agentic-architect.dev is a DNS-only CNAME to Azure SWA,
+# so Cloudflare never proxies the request and automatic setup cannot inject the beacon.
+# The manual snippet goes once in every page head, just before </head>.
+CF_BEACON = ("<!-- Cloudflare Web Analytics -->"
+             "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+             "data-cf-beacon='{\"token\": \"fc1af782db854e1da82058d1582557f9\"}'></script>"
+             "<!-- End Cloudflare Web Analytics -->")
+BEACON_RE = re.compile(r"[ \t]*<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->[ \t]*\n?", re.S)
+BEACON_SCRIPT_RE = re.compile(r"[ \t]*<script[^>]*data-cf-beacon=[^>]*></script>[ \t]*\n?", re.S)
+
+def put_beacon(t):
+    # idempotent: strip any existing beacon (comment-wrapped or bare), then insert one copy
+    t = BEACON_RE.sub('', t)
+    t = BEACON_SCRIPT_RE.sub('', t)
+    i = t.find('</head>')
+    if i < 0:
+        return t
+    if i > 0 and t[i - 1] != '\n':
+        return t[:i] + '\n' + CF_BEACON + '\n' + t[i:]
+    return t[:i] + CF_BEACON + '\n' + t[i:]
+
 files = sorted(f.replace(chr(92), '/') for f in glob.glob('**/*.html', recursive=True) if not f.replace(chr(92), '/').startswith(('tools/', 'node_modules/')))
 report = []
 for rel in files:
@@ -134,6 +155,8 @@ for rel in files:
         idx = t.rfind('</body>')
         if idx >= 0:
             t = t[:idx] + stk + '\n' + t[idx:]
+    if '</head>' in t:
+        t = put_beacon(t)
     if t != orig:
         with open(rel, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(t)
