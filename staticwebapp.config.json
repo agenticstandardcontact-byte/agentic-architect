@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/.well-known/security.txt",
+      "rewrite": "/security.txt"
+    },
+    {
       "route": "/blog/09-glm-5-2-vs-claude-fable-5.html",
       "redirect": "/blog/glm-5-2-vs-claude-fable-5-comparison.html",
       "statusCode": 301
@@ -60,6 +64,7 @@
     ".xml": "application/xml",
     ".md": "text/markdown; charset=utf-8",
     ".mdc": "text/plain; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
     ".zip": "application/zip"
   },
   "responseOverrides": {

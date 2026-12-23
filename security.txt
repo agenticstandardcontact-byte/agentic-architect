@@ -1,0 +1,4 @@
+Contact: mailto:news@agentic-architect.dev
+Expires: 2027-12-23T00:00:00Z
+Preferred-Languages: en
+Canonical: https://agentic-architect.dev/.well-known/security.txt
