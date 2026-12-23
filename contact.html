@@ -61,8 +61,8 @@
         <td>Email from the address you bought with, or paste your receipt. Put "refund" in the subject. You do not need to justify it: the 30-day refund applies to paid purchases.</td>
       </tr>
       <tr>
-        <td><strong>Bug or rule not loading</strong></td>
-        <td>Cursor version, operating system, .NET version, which <code>.mdc</code> file and rule, what you expected, what happened, and the smallest code or prompt that reproduces it. A pasted transcript beats a description.</td>
+        <td><strong>Bug or build error</strong></td>
+        <td>Package and version, operating system, .NET version, the build error code and message from <code>dotnet build</code>, what you expected, what happened, and the smallest code or command that reproduces it. A pasted build log beats a description.</td>
       </tr>
       <tr>
         <td><strong>Rule request or correction</strong></td>
@@ -82,7 +82,7 @@
   <h2 id="d2">Before you email</h2>
 
   <ul>
-    <li>The free sample and the paid kit install the same way: drop the <code>.mdc</code> files into <code>.cursor/rules/</code> and commit them. Most "rule not loading" reports are a file outside that folder, or a workspace that has not reloaded.</li>
+    <li>Install the free package with <code>dotnet add package AgenticArchitect.Guardrails</code> from NuGet.org. The paid <code>AgenticArchitect.Guardrails.Full</code> package is bought through Payhip, is not on NuGet.org, and comes with its own install notes. The starter ZIP is a free sample of the retired Cursor rule files: a sample, not the product and not the install. If <code>dotnet build</code> fails, copy the error code and message from the build output into your report.</li>
     <li>Refund terms are in the <a href="terms-of-service.html">Terms of Service</a>. The 30-day window starts at purchase, not at first use.</li>
     <li>Affiliate and advertising relationships are listed in the <a href="affiliate-disclosure.html">affiliate disclosure</a>.</li>
     <li>Never send credentials, API keys, customer data or full database dumps. A minimal reproduction is enough.</li>
