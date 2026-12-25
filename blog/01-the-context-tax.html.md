@@ -1,5 +1,7 @@
 # The Context Tax: Why every Cursor session costs you 15 minutes
 
+Published: May 18, 2026 · 7 min read
+
 Written by Agentic Architect, an independent publisher and small software studio. Last reviewed 18 May 2026.
 
 There's a hidden cost senior engineers pay every morning when they open Cursor. It compounds quietly, it doesn't show up on any dashboard, and at a typical senior billing rate it's worth thousands of pounds a year. I call it the Context Tax. Below: why it happens, what it costs, and the four-rule setup I use to cut it down.
@@ -38,6 +40,8 @@ This is what I call AI drift, and on a long project it's the single biggest reas
 Let's do the uncomfortable math.
 
 On a five-engineer team that's the cost of a junior hire.
+
+The 15-minute figure above is my own working week, not a measurement. So I am measuring it in public instead: the context-tax benchmark dataset carries the frozen task list, the 29-column session schema and the harness that turns raw sessions into summary.json. It is published with no results in it yet, and it will publish whatever the sessions find.
 
 
 ## The instinct that doesn't work
@@ -80,9 +84,9 @@ Free download
 
 Seven MIT licensed files and a two-file sample project, no account needed: the download is open, and this form only emails you the same link so you can find it again.
 
-Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
-Published: May 18, 2026
+Download the seven-file starter (guardrails-free-1.0.0.zip)
 
+Free. No spam. Unsubscribe any time. By subscribing you agree to the Privacy Policy and Terms of Service.
 
 ---
 

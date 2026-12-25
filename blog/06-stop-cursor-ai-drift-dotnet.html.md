@@ -118,7 +118,7 @@ These aren't hypothetical. These are the specific regressions the framework catc
 3. Run the hydrate prompt once — the AI reads your codebase, seeds the Learning Log with existing patterns, and starts tracking from there.
 
 
-## All seven starter files, free
+## All nine specialist rules, free
 
 
 The free starter ships all 9 production-tested .mdc rules — the 4 described above plus 5 more covering Result pattern discipline, EF Core performance patterns, MediatR conventions, and more. MIT-licensed. Commit them. Share them with your team. Modify them. They're yours.

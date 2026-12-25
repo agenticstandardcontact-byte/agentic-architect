@@ -159,7 +159,7 @@ A schema digest tells the agent what exists. It doesn't tell it why, and the why
 ```
 
 
-Combined with the query guardrails in How to use Cursor AI with EF Core (AsNoTracking on reads, no N+1, bounded Include depth), that's the whole data layer covered: what the schema is, how to query it, and which decisions are settled. The underlying problem, paying to re-explain your system every session, is the one described in The Context Tax. The context-tax harness puts the same question to measurement: a fixed task list, a 29-column session schema and no published results until the sessions produce them.
+Combined with the query guardrails in How to use Cursor AI with EF Core (AsNoTracking on reads, no N+1, bounded Include depth), that's the whole data layer covered: what the schema is, how to query it, and which decisions are settled. The underlying problem, paying to re-explain your system every session, is the one described in The Context Tax.
 
 
 ## Checklist
